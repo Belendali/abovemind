@@ -124,6 +124,29 @@ header{position:sticky;top:0;z-index:15;height:88px;margin-bottom:-88px;padding:
 .av.lg{width:84px;height:84px;font-size:26px}
 .av.ph{object-fit:cover;background:#eee}
 .av.xl{width:120px;height:120px;font-size:34px;box-shadow:0 0 0 4px #fff,0 0 0 5px #e7dff2}
+/* landing animations */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .wrap>:not(.scrim){animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>.eyebrow{animation-delay:.05s}
+.hero .wrap>h1{animation-delay:.15s}
+.hero .wrap>.lead{animation-delay:.3s}
+.hero .wrap>.search{animation:spinb 7s linear infinite,rise .9s .42s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>.search.open{animation-duration:2.5s,.9s}
+.hero .wrap>.chips{animation-delay:.56s}
+.hero .wrap>.terms{animation-delay:.66s}
+.trustin span{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.trustin span:nth-child(1){animation-delay:.75s}.trustin span:nth-child(2){animation-delay:.83s}.trustin span:nth-child(3){animation-delay:.91s}.trustin span:nth-child(4){animation-delay:.99s}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.fc.rv.in:hover,.qc.rv.in:hover{transform:translateY(-4px);transition-delay:0s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mock.in>.card{animation:floaty 6s ease-in-out infinite}
+.mock.in>.card:nth-child(2){animation-delay:-3s}
+@keyframes knob{from{left:2%}}
+.mock.in .meter i{animation:knob 1.4s .35s cubic-bezier(.2,.7,.2,1) both}
+.step .art{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.step:hover .art{transform:translateY(-6px) scale(1.03)}
+@media (prefers-reduced-motion:reduce){.hero .wrap>*,.trustin span,.mock.in>.card,.mock.in .meter i{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
 .flow.wide{max-width:1040px}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:8px}
 .startc{position:sticky;top:84px;padding:26px;box-shadow:0 20px 50px -28px rgba(46,16,101,.35)}
@@ -575,11 +598,19 @@ const initPx=()=>{if(pxStop){pxStop();pxStop=null}
 const ini=()=>((st.name||'A')[0]+(st.last||'')[0]||'').toUpperCase();
 const NAVHI=()=>NAVH.replace('<button class="btn cta" data-act="fresh">Get started</button>',`<button class="acct" data-go="account"><span class="ava">${ini()}</span>${esc(st.name)}</button>`);
 const NAVH='<button class="nl hide" data-scroll="how">How it works</button><button class="nl hide" data-scroll="why">Why NewCo</button><button class="nl hide" data-scroll="stories">Stories</button><button class="nl hide" data-scroll="faq">FAQ</button><button class="btn cta" data-act="fresh">Get started</button>',NAVF='<button class="nl" >Help</button><button class="btn line cta" data-go="home">Exit</button>';
+const initReveal=()=>{
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+  const b=el.querySelector&&el.querySelector('.sst b');if(b&&!b.dataset.done){b.dataset.done=1;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(48*(1-Math.pow(1-k,3)))+'h';if(k<1)requestAnimationFrame(tick)};b.textContent='0h';requestAnimationFrame(tick)}
+ }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+ ['#how h2','#how .step','#how .center','.bandin>div','#why .shead','#why .fc','#stories .shead','#stories .stories>*','#stories .snote','#faq h2','#faq details'].forEach(sel=>
+  document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*0.09).toFixed(2)+'s');io.observe(el)}));
+};
 const render=()=>{
  let h=location.hash.slice(1);if(!V[h]||h==='paying'||h==='finishing')h='home';
  if((h==='test'||h==='profile')&&!st.paid&&st.qn>FREE)st.qn=FREE;
  if(h==='book'&&!st.slot)st.slot=SLOTS[0].d+' · '+SLOTS[0].t[1];
- app.innerHTML=V[h]();
+ app.innerHTML=V[h]();if(h==='home')initReveal();
  nav.innerHTML=(h==='home'||h==='account')?(st.paid?NAVHI():NAVH):NAVF;document.body.classList.toggle('inflow',h!=='home'&&h!=='account');
  const pf=document.getElementById('pf');
  if(pf)pf.addEventListener('submit',e=>{e.preventDefault();st.name=document.getElementById('fn').value.trim()||'there';st.last=document.getElementById('ln').value.trim();st.email=document.getElementById('em').value.trim()||st.email;st.qn=FREE+1;go('test')});
