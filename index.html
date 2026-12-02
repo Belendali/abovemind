@@ -118,8 +118,8 @@ box-shadow:0 22px 44px -22px rgba(46,16,101,.45),0 2px 6px rgba(46,16,101,.06);t
 .um{position:relative;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--m1),var(--m2) 55%,var(--m3))}
 .um i{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2.5px solid var(--ink)}
 .ui.uv{padding:8px}
-.vid{position:relative;height:118px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(20,8,40,.45)),url(img/dr-video.jpg) 50% 18%/cover #e9e6ef}
-.vav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(140deg,#a78bfa,#6d28d9);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.vid{position:relative;height:118px;border-radius:12px;background:radial-gradient(80% 90% at 50% 20%,#7c4dcc,#2e1065);display:grid;place-items:center}
+.vav{width:56px;height:56px;border-radius:50%;background:url(img/dr-video.jpg) 50% 12%/140% auto #e9e6ef;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 .vn{position:absolute;left:8px;bottom:7px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.28);padding:2px 7px;border-radius:99px}
 .self{position:absolute;right:7px;top:7px;width:34px;height:44px;border-radius:7px;background:linear-gradient(160deg,#f1e9fd,#d9c8f6);border:2px solid rgba(255,255,255,.8)}
 .ctl{display:flex;justify-content:center;gap:10px;padding:9px 0 3px}
@@ -464,7 +464,7 @@ const ART=[
 ${DOM.map(([n,l,v])=>`<div class="ur"><span>${n}</span><div class="um"><i style="left:${v}%"></i></div><em>${l}</em></div>`).join('')}</div>
 <span class="fchip f2">${ic('doc')}Full clinical report</span>`,
  `<span class="num">03</span><div class="ui uv">
-<div class="vid"><span class="vn">Dr. Elena Park</span><span class="self"></span></div>
+<div class="vid"><div class="vav"></div><span class="vn">Dr. Elena Park</span><span class="self"></span></div>
 <div class="ctl"><i>${MIC}</i><i>${ic('vid')}</i><i class="end">${HANG}</i></div></div>
 <span class="fchip f3">${ic('check')}Thu 11:30 AM</span>`];
 
