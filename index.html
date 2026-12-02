@@ -98,8 +98,39 @@ header{position:sticky;top:0;z-index:15;height:88px;margin-bottom:-88px;padding:
 .tile span.b svg{width:44px;height:44px;stroke-width:1.5}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .step{text-align:center}
-.art{height:200px;display:grid;place-items:center;margin-bottom:18px}
-.art svg{height:100%;width:auto}
+.art{position:relative;height:270px;display:grid;place-items:center;margin-bottom:22px;border-radius:28px;overflow:hidden;
+background:radial-gradient(120% 90% at 50% 0%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(160deg,#f4eefd,#e9defb);border:1px solid #ebe2f7}
+.art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(76,29,149,.09) 1px,transparent 1.2px);background-size:16px 16px;-webkit-mask:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.art .num{position:absolute;top:16px;left:20px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#a78bda}
+.ui{position:relative;width:min(232px,80%);background:#fff;border-radius:18px;padding:14px;text-align:left;font-size:12px;line-height:1.35;color:var(--ink);
+box-shadow:0 22px 44px -22px rgba(46,16,101,.45),0 2px 6px rgba(46,16,101,.06);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.uh{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:600}
+.uh b{color:var(--ink);font-size:13px}
+.free,.okp{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pale);color:var(--brand)}
+.okp{background:var(--okt);color:var(--ok)}
+.ubar{height:4px;border-radius:9px;background:#eee7f8;margin:8px 0 10px;overflow:hidden}.ubar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#4c1d95)}
+.uq{margin:0 0 9px;font-weight:600;font-size:12.5px}
+.uo{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);margin-top:5px;color:#4a4160}
+.uo.on{border-color:#8b5cf6;background:#f6f1fe;color:var(--brand);font-weight:600}
+.rd{width:10px;height:10px;border-radius:50%;border:3px solid var(--brand);background:#fff;flex:none}
+.ur{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;align-items:center;gap:8px;margin-top:10px;font-weight:600}
+.ur em{font-style:normal;color:var(--muted);font-weight:500;font-size:11px;text-align:right}
+.um{position:relative;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--m1),var(--m2) 55%,var(--m3))}
+.um i{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2.5px solid var(--ink)}
+.ui.uv{padding:8px}
+.vid{position:relative;height:118px;border-radius:12px;background:radial-gradient(80% 90% at 50% 20%,#7c4dcc,#2e1065);display:grid;place-items:center}
+.vav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(140deg,#a78bfa,#6d28d9);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.vn{position:absolute;left:8px;bottom:7px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.28);padding:2px 7px;border-radius:99px}
+.self{position:absolute;right:7px;top:7px;width:34px;height:44px;border-radius:7px;background:linear-gradient(160deg,#f1e9fd,#d9c8f6);border:2px solid rgba(255,255,255,.8)}
+.ctl{display:flex;justify-content:center;gap:10px;padding:9px 0 3px}
+.ctl i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--brand)}
+.ctl i svg.i{width:16px;height:16px}
+.ctl i.end{background:#e5484d}
+.fchip{position:absolute;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);
+padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46,16,101,.5);border:1px solid #efe8f9}
+.fchip svg.i{width:15px;height:15px;color:var(--brand)}
+.f1{right:9%;bottom:16px}.f2{left:8%;bottom:14px}.f3{right:8%;bottom:14px}
+.f3 svg.i{color:var(--ok)}
 .step .tag2{display:inline-block;font-weight:700;color:var(--brand);background:var(--pale);border-radius:99px;padding:4px 14px;margin-bottom:10px}
 .step h3{font-size:22px;margin-bottom:6px}
 .step p{color:var(--muted);max-width:22em;margin:0 auto}
@@ -144,8 +175,10 @@ header{position:sticky;top:0;z-index:15;height:88px;margin-bottom:-88px;padding:
 .mock.in>.card:nth-child(2){animation-delay:-3s}
 @keyframes knob{from{left:2%}}
 .mock.in .meter i{animation:knob 1.4s .35s cubic-bezier(.2,.7,.2,1) both}
-.step .art{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.step:hover .art{transform:translateY(-6px) scale(1.03)}
+.step.in .fchip{animation:floaty 5s ease-in-out infinite}
+.step:nth-child(2).in .fchip{animation-delay:-1.6s}.step:nth-child(3).in .fchip{animation-delay:-3.2s}
+.step:hover .ui{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.step .fchip{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.hero .wrap>*,.trustin span,.mock.in>.card,.mock.in .meter i{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
 .flow.wide{max-width:1040px}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:8px}
@@ -418,10 +451,22 @@ const resultCard=`<div class="card"><div class="k">Your MaiNDS™ results · Emo
 const cardPay=(amt,act)=>`<div class="pay"><button class="btn full black" data-act="${act}">Express checkout</button><div class="note" style="text-align:center">or pay with card</div>
 <div class="fake"><span>Card number</span><span>1234 1234 1234 1234</span></div><div class="row2"><div class="fake"><span>Expiry</span><span>MM / YY</span></div><div class="fake"><span>CVC</span><span>123</span></div></div>
 <button class="btn full" data-act="${act}">Pay $${amt}</button><p class="note" style="text-align:center">Secure payment by Stripe. You'll get an itemized receipt for insurance.</p></div>`;
+const MIC='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+const HANG='<svg viewBox="0 0 24 24" width="16" height="16"><path fill="#fff" d="M3 13.6c5-4.3 13-4.3 18 0l-2 2.9-3.4-1.1v-2.3a12 12 0 0 0-7.2 0v2.3L5 16.5z"/></svg>';
 const ART=[
- `<svg viewBox="0 0 220 200"><circle cx="110" cy="100" r="92" fill="#f0e8fb"/><rect x="70" y="30" width="80" height="140" rx="14" fill="#fff" stroke="#1c1233" stroke-width="3"/><rect x="84" y="56" width="52" height="14" rx="7" fill="#4c1d95"/>${[84,108,132].map(y=>`<rect x="84" y="${y}" width="52" height="16" rx="8" fill="#fff" stroke="#c4b0ef" stroke-width="2"/><circle cx="94" cy="${y+8}" r="3.5" fill="#4c1d95"/>`).join('')}</svg>`,
- `<svg viewBox="0 0 220 200"><circle cx="110" cy="100" r="92" fill="#f0e8fb"/><rect x="58" y="34" width="104" height="132" rx="10" fill="#fff" stroke="#1c1233" stroke-width="3"/><rect x="72" y="52" width="50" height="8" rx="4" fill="#1c1233"/><rect x="72" y="76" width="76" height="8" rx="4" fill="url(#g)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#3f9d6c"/><stop offset=".55" stop-color="#e0a020"/><stop offset="1" stop-color="#cf4a3c"/></linearGradient></defs><circle cx="112" cy="80" r="7" fill="#fff" stroke="#1c1233" stroke-width="3"/>${[100,114,128,142].map(y=>`<rect x="72" y="${y}" width="${y%28?76:56}" height="6" rx="3" fill="#ddd0f5"/>`).join('')}</svg>`,
- `<svg viewBox="0 0 220 200"><circle cx="110" cy="100" r="92" fill="#f0e8fb"/><rect x="40" y="46" width="140" height="96" rx="12" fill="#fff" stroke="#1c1233" stroke-width="3"/><circle cx="110" cy="84" r="16" fill="#4c1d95"/><path d="M80 142c4-20 16-30 30-30s26 10 30 30" fill="#4c1d95"/><rect x="138" y="54" width="34" height="24" rx="5" fill="#f0e8fb" stroke="#c4b0ef" stroke-width="2"/><rect x="90" y="150" width="40" height="8" rx="4" fill="#1c1233"/><rect x="74" y="160" width="72" height="6" rx="3" fill="#1c1233"/></svg>`];
+ `<span class="num">01</span><div class="ui">
+<div class="uh"><span>Question 3 of ${TOTAL}</span><span class="free">Free</span></div><div class="ubar"><i style="width:24%"></i></div>
+<p class="uq">How often have you felt down lately?</p>
+<div class="uo">Not at all</div><div class="uo on"><span class="rd"></span>Several days</div><div class="uo">Nearly every day</div></div>
+<span class="fchip f1">${ic('lock')}Private & secure</span>`,
+ `<span class="num">02</span><div class="ui">
+<div class="uh"><b>MaiNDS™ report</b><span class="okp">Complete</span></div>
+${DOM.map(([n,l,v])=>`<div class="ur"><span>${n}</span><div class="um"><i style="left:${v}%"></i></div><em>${l}</em></div>`).join('')}</div>
+<span class="fchip f2">${ic('doc')}Full clinical report</span>`,
+ `<span class="num">03</span><div class="ui uv">
+<div class="vid"><div class="vav">EP</div><span class="vn">Dr. Elena Park</span><span class="self"></span></div>
+<div class="ctl"><i>${MIC}</i><i>${ic('vid')}</i><i class="end">${HANG}</i></div></div>
+<span class="fchip f3">${ic('check')}Thu 11:30 AM</span>`];
 
 const V={
 home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i></i></div><div class="wrap">
