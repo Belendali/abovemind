@@ -308,15 +308,15 @@ footer .col span{display:block;margin-bottom:6px}
 .trust{border-bottom:1px solid var(--line);background:#fff}
 .trustin{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;padding:22px 0;color:var(--muted);font-size:15px}
 .trustin span{display:flex;align-items:center;gap:8px}.trustin svg{color:var(--brand);width:20px;height:20px}
-.btn,.go,.chip,.tile span.b,.opt{position:relative;overflow:hidden;isolation:isolate;--pxc:rgba(124,58,237,.22)}
+.btn,.go,.chip,.tile span.b{position:relative;overflow:hidden;isolation:isolate;--pxc:rgba(124,58,237,.22)}
 .btn:not(.line),.go{--pxc:rgba(255,255,255,.42)}
-.btn::after,.go::after,.chip::after,.tile span.b::after,.opt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;
+.btn::after,.go::after,.chip::after,.tile span.b::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;
  background:conic-gradient(var(--pxc) 25%,transparent 0 50%,var(--pxc) 0 75%,transparent 0) 0 0/6px 6px;
  -webkit-mask:linear-gradient(100deg,transparent 36%,#000 46%,#000 54%,transparent 64%) 100% 0/300% 100% no-repeat;
  mask:linear-gradient(100deg,transparent 36%,#000 46%,#000 54%,transparent 64%) 100% 0/300% 100% no-repeat}
-.btn:not(:disabled):hover::after,.go:hover::after,.chip:hover::after,.tile:hover span.b::after,.opt:hover::after{animation:pxs .75s steps(14) forwards}
+.btn:not(:disabled):hover::after,.go:hover::after,.chip:hover::after,.tile:hover span.b::after{animation:pxs .75s steps(14) forwards}
 @keyframes pxs{from{opacity:1;-webkit-mask-position:100% 0;mask-position:100% 0}to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
-@media (prefers-reduced-motion:reduce){.btn::after,.go::after,.chip::after,.tile span.b::after,.opt::after{display:none}}
+@media (prefers-reduced-motion:reduce){.btn::after,.go::after,.chip::after,.tile span.b::after{display:none}}
 .eyebrow{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7c3aed;margin-bottom:16px}
 .chosen{display:inline-block;background:var(--soft);border-radius:999px;padding:8px 14px;font-size:17px;margin-top:6px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
@@ -344,7 +344,7 @@ body.inflow .flow{padding-top:clamp(12px,2.5vw,28px)}
 .bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
 .back{background:none;border:0;cursor:pointer;color:var(--muted);font-weight:500;padding:8px 0}
 .opts{display:grid;gap:10px;margin:24px 0}
-.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 18px;cursor:pointer;min-height:56px;font-size:17px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 18px;cursor:pointer;min-height:56px;font-size:17px;transition:border-color .15s,background .15s}
 .opt svg{color:var(--brand)}
 .opt:hover,.opt.on{border-color:var(--brand);background:var(--soft)}
 .sub{color:var(--muted);margin-top:8px}
