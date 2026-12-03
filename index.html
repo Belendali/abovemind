@@ -509,6 +509,8 @@ const D=[
  {n:'Dr. Elena Park, MD',s:'Dr. Park',r:'Psychiatrist',i:'EP',c:'',cred:'Board-certified in psychiatry · Licensed in California',focus:'Depression, anxiety, panic, sleep',lang:'English, Korean',fee:45,len:'30 min',ph:'img/dr-video.jpg',exp:'12 years in practice',edu:'MD · Residency in psychiatry',appr:'Medication management with short, structured check-ins',why:'Your results show moderate emotional symptoms, mostly low mood and worry. Dr. Park focuses on depression and anxiety in adults.',bio:'I help adults who feel stuck in low mood or constant worry. We start from your MaiNDS™ report, agree on clear goals, and adjust treatment together at each visit.',rate:'4.9',rc:38,rv:'She had already read my report, so we spent the visit on a plan instead of starting from zero. I felt listened to.',rn:'Priya K.'},
  {n:'Jordan Reyes, PMHNP-BC',s:'Jordan Reyes',r:'Psychiatric nurse practitioner',i:'JR',c:'b',cred:'Board-certified PMHNP · Licensed in California',focus:'Depression, anxiety, trauma, sleep',lang:'English, Spanish',fee:39,len:'30 min',exp:'8 years in practice',edu:'MSN · Board-certified PMHNP',appr:'Medication management and supportive check-ins',why:'Your results show moderate emotional symptoms. Jordan treats depression, anxiety and trauma, and has openings this week.',bio:'I work with adults dealing with anxiety, low mood and the after-effects of hard experiences. I keep things practical and move at your pace.',rate:'4.8',rc:24,rv:'Easy to talk to and very clear about next steps. I had a prescription the same day.',rn:'Marco D.'}];
 const st={feel:'',concern:'Not sure yet',qn:1,acct:false,after:'checkout',paid:false,finished:false,booked:false,email:'alex.morgan@example.com',doc:0,slot:'',ins:"I'm paying for myself",name:'Alex',last:'Morgan'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('newco_st')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('newco_st',JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days=()=>{const out=[],d=new Date();while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(new Date(d))}return out};
 const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
@@ -599,7 +601,7 @@ test:()=>{const n=st.qn,[s,t]=qAt(n),free=n<=FREE;
 <div class="k" style="margin-bottom:6px">In the past two weeks, how often have you…</div><h2 style="font-size:26px;margin-bottom:20px">${t}</h2>
 <div class="opts" style="margin:0">${FREQ.map(f=>`<button class="opt" data-a="1">${f}</button>`).join('')}</div></div></div>
 <p class="note" style="margin-top:14px">If you're thinking about harming yourself, call or text 988 now.</p>
-<p style="display:flex;gap:20px;flex-wrap:wrap"><button class="link" data-act="pause">Save and finish later</button>${n>FREE&&n<TOTAL?'<button class="link" style="color:var(--muted);font-weight:500" data-act="skipend">Skip to last question (demo)</button>':''}</p></div>`},
+<p style="display:flex;gap:20px;flex-wrap:wrap"><button class="link" data-act="pause">Save and continue later</button>${n>FREE&&n<TOTAL?'<button class="link" style="color:var(--muted);font-weight:500" data-act="skipend">Skip to last question (demo)</button>':''}</p></div>`},
 
 unlock:()=>`<div class="flow">${top(FREE/TOTAL*100,'uback')}
 <div class="k">${FREE} of ${TOTAL} done · your answers are saved</div><h2 style="margin-top:6px">You've finished the free part</h2>
@@ -619,7 +621,7 @@ later:()=>`<div class="flow"><div class="done"></div><h2>Your progress is saved<
 <div class="panel" style="margin:22px 0"><h3>When you're ready</h3><ul class="list"><li>Finish the remaining ${TOTAL-FREE} questions, about ${MINS-2} minutes</li><li>See your full results</li><li>Get matched with a psychiatric clinician</li></ul>
 <button class="btn full" style="margin-top:18px" data-go="checkout">Continue for $${PRICE}</button></div>
 <div class="info">If you're struggling right now, call or text 988 anytime. It's free and confidential.</div>
-<p style="margin-top:18px"><button class="btn line" data-act="restart">Back to home</button></p></div>`,
+<p style="margin-top:18px"><button class="btn line" data-go="account">Go to my dashboard</button></p></div>`,
 
 signup:()=>{const save=st.after==='later';return `<div class="flow">${top(FREE/TOTAL*100,'toUnlock')}
 <h2>${save?'Save your progress':'Create your account'}</h2>
@@ -687,25 +689,28 @@ ${grp('Behavior',[['Anger',55,'69th'],['Alcohol use',54,'66th'],['Impulsivity',5
 
 <aside class="rside"><div class="panel rec"><div class="k">Recommended care</div><h3 style="margin:4px 0 14px">Psychiatric video visit</h3>
 <dl class="sum"><dt>Level of care</dt><dd>Outpatient</dd><dt>Focus</dt><dd>Depression, anxiety</dd><dt>Timing</dt><dd>Within the next 2 weeks</dd><dt>Format</dt><dd>Video visit · 30 min</dd></dl>
-<button class="btn full" style="margin-top:18px" data-go="match">See your matched clinician</button>
-<p class="fine">Your clinician gets the full report only if you agree. It's saved in <button class="link" style="padding:0" data-go="account">your account</button>.</p></div></aside>
+<button class="btn full" style="margin-top:18px" data-go="match">Next: book your clinician</button>
+<button class="btn line full" style="margin-top:10px" data-go="account">Finish for now</button>
+<p class="fine">Your report is saved in your dashboard, so you can book anytime. Your clinician sees the full report only if you agree.</p></div></aside>
 </div></div>`},
 
 account:()=>{const d=D[st.doc],today=fmt(new Date());
  const visit=st.booked?`<div class="k">Upcoming visit</div><div style="margin:12px 0 14px">${docCard(d)}</div><dl class="sum"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Report</dt><dd>Shared with ${d.s}</dd></dl><div class="abtn"><button class="btn" disabled>Join video visit</button><button class="link" data-go="match">Reschedule</button></div><p class="fine" style="text-align:left">The join button opens 10 minutes before your visit.</p>`
   :st.finished?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Book your first visit</h3><p style="margin:0 0 16px;color:#3e3552">You've been matched with ${d.s} based on your MaiNDS™ results.</p><button class="btn" data-go="match">See your clinician</button>`
-  :`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Finish your assessment</h3><p style="margin:0 0 16px;color:#3e3552">Complete MaiNDS™ to get your results and a matched clinician.</p><button class="btn" data-act="resume">Continue assessment</button>`;
+  :st.paid?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Finish your assessment</h3><p style="margin:0 0 16px;color:#3e3552">You're on question ${Math.min(st.qn,TOTAL)} of ${TOTAL}. About ${Math.max(1,Math.round((TOTAL-st.qn)/TOTAL*MINS))} min left. Pick up right where you stopped.</p><button class="btn" data-act="resume">Continue assessment</button>`
+  :st.qn>=FREE?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Unlock your full assessment</h3><p style="margin:0 0 16px;color:#3e3552">You finished the ${FREE} free questions. Continue for $${PRICE} to answer the rest and get your full report and a matched clinician.</p><button class="btn" data-go="checkout">Continue for $${PRICE}</button>`
+  :`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Finish the free questions</h3><p style="margin:0 0 16px;color:#3e3552">You're on question ${st.qn} of ${FREE} free questions.</p><button class="btn" data-act="resume">Continue assessment</button>`;
  const report=st.finished?`<div class="ah"><div><div class="k">MaiNDS™ report · Completed ${today}</div><h3 style="margin:4px 0 0">Your results</h3></div><span class="tag">${st.booked?'Shared with '+d.s:'Private to you'}</span></div>
 <div style="margin-top:14px">${DOM.map(([n,l,p])=>`<div class="drow"><b>${n}</b><div class="meter sm"><i style="left:${p}%"></i></div><span>${l}</span></div>`).join('')}</div>
 <div class="abtn"><button class="btn line" data-go="results">View results</button><button class="btn line" data-act="pdf">Download report (PDF)</button></div>`
-  :`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 10px">In progress</h3><div class="bar"><i style="width:${Math.round(Math.min(st.qn,TOTAL)/TOTAL*100)}%"></i></div><p class="fine" style="text-align:left">Question ${Math.min(st.qn,TOTAL)} of ${TOTAL} · your answers are saved</p>`;
- return `<div class="flow wide"><div class="acch"><span class="ava xl2">${ini()}</span><div style="flex:1"><h2 style="margin:0">Hi, ${esc(st.name)}</h2><div class="k">${esc(st.name+' '+(st.last||''))} · ${esc(st.email)}</div></div><button class="link" data-act="logout">Log out</button></div>
+  :`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 10px">In progress</h3><div class="bar"><i style="width:${Math.round(Math.min(st.qn,TOTAL)/TOTAL*100)}%"></i></div><p class="fine" style="text-align:left">${Math.max(0,Math.min(st.qn,TOTAL)-1)} of ${TOTAL} answered · your answers are saved</p>`;
+ return `<div class="flow wide"><div class="acch"><span class="ava xl2">${ini()}</span><div style="flex:1"><div class="k">My dashboard</div><h2 style="margin:0">Hi, ${esc(st.name)}</h2><div class="k">${esc(st.name+' '+(st.last||''))} · ${esc(st.email)}</div></div><button class="link" data-act="logout">Log out</button></div>
 <div class="agrid"><div class="acol"><div class="panel">${visit}</div><div class="panel">${report}</div></div>
 <div class="acol"><div class="panel"><h3 style="margin:0 0 4px">Receipts</h3><p class="fine" style="text-align:left;margin:0 0 6px">Itemized receipts you can submit to your insurance.</p>
-<div class="rrow"><div><b>MaiNDS™ assessment</b><div class="k">${today} · Card ending 4242</div></div><div class="rr"><b>$${PRICE}</b><button class="link" data-act="pdf">Receipt</button></div></div>
+${st.paid?`<div class="rrow"><div><b>MaiNDS™ assessment</b><div class="k">${today} · Card ending 4242</div></div><div class="rr"><b>$${PRICE}</b><button class="link" data-act="pdf">Receipt</button></div></div>`:'<div class="rrow"><span class="k">No payments yet</span></div>'}
 ${st.booked?`<div class="rrow"><div><b>Video visit · ${d.s}</b><div class="k">${today} · Card ending 4242</div></div><div class="rr"><b>$${d.fee}</b><button class="link" data-act="pdf">Receipt</button></div></div>`:''}</div>
 <div class="panel"><div class="ah"><h3 style="margin:0">Account details</h3><button class="link">Edit</button></div>
-<dl class="sum" style="margin-top:12px"><dt>Name</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>Email</dt><dd>${esc(st.email)}</dd><dt>State</dt><dd>California</dd><dt>Coverage</dt><dd>${esc(st.ins)}</dd><dt>Payment</dt><dd>Card ending 4242</dd></dl></div></div></div></div>`},
+<dl class="sum" style="margin-top:12px"><dt>Name</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>Email</dt><dd>${esc(st.email)}</dd><dt>State</dt><dd>California</dd><dt>Coverage</dt><dd>${esc(st.ins)}</dd><dt>Payment</dt><dd>${st.paid?'Card ending 4242':'Not added yet'}</dd></dl></div></div></div></div>`},
 
 match:()=>{const d=D[st.doc];
  const stars='<span class="stars">'+'★★★★★'+'</span>';
@@ -736,7 +741,7 @@ done:()=>{const d=D[st.doc];
 <div class="panel" style="margin:22px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · link in your email</dd><dt>Paid</dt><dd>$${d.fee}</dd></dl></div>
 <h3>What happens next</h3><ol class="next"><li>${d.s} reads your MaiNDS™ report before the visit.</li><li>Join from the link in your email. Check your camera a few minutes early.</li><li>If medication is prescribed, it's sent to the pharmacy you choose.</li></ol>
 <div class="info" style="margin-top:22px">Need to reschedule or cancel? Call the practice at (555) 013-4400 or reply to your confirmation email.</div>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my account</button><button class="btn line" data-go="results">View my results</button></div></div>`}
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my dashboard</button><button class="btn line" data-go="results">View my results</button></div></div>`}
 };
 
 let pxStop=null;
@@ -776,7 +781,7 @@ const render=()=>{
  if((h==='test'||h==='profile')&&!st.paid&&st.qn>FREE)st.qn=FREE;
  if(h==='book'&&!st.slot)st.slot=SLOTS[0].d+' · '+SLOTS[0].t[1];
  app.innerHTML=V[h]();if(h==='home')initReveal();
- nav.innerHTML=(h==='home'||h==='account')?(st.paid?NAVHI():NAVH):NAVF;document.body.classList.toggle('inflow',h!=='home'&&h!=='account');
+ save();nav.innerHTML=(h==='home'||h==='account')?(st.acct?NAVHI():NAVH):NAVF;document.body.classList.toggle('inflow',h!=='home'&&h!=='account');
  const pf=document.getElementById('pf');
  if(pf)pf.addEventListener('submit',e=>{e.preventDefault();st.name=document.getElementById('fn').value.trim()||'there';st.last=document.getElementById('ln').value.trim();st.qn=FREE+1;go('test')});
  const sf=document.getElementById('sf');
@@ -814,7 +819,7 @@ document.addEventListener('click',e=>{
  switch(ds.act){
   case 'fresh':{const hc=document.getElementById('hc');if(hc)hc.value='';toScale('','Not sure yet');break}
   case 'start':startFrom(document.getElementById('hc')?.value||'');break;
-  case 'begin':st.qn=st.paid?FREE+1:1;go('test');break;
+  case 'begin':if(st.finished)go('results');else if(st.paid){st.qn=Math.max(st.qn,FREE+1);go('test')}else if(st.qn>=FREE&&st.acct)go('unlock');else go('test');break;
   case 'tback':if(st.qn===FREE+1&&st.paid)go('profile');else if(st.qn>1){st.qn--;render()}else go('scale');break;
   case 'uback':st.qn=FREE;go('test');break;
   case 'home':go('home');break;
@@ -823,11 +828,11 @@ document.addEventListener('click',e=>{
   case 'toLater':if(st.acct)go('later');else{st.after='later';go('signup')}break;
   case 'sso':signupDone();break;
   case 'none':break;
-  case 'pause':t.textContent='Saved. We emailed you a link to continue.';break;
+  case 'pause':if(st.acct)go('account');else{st.after='later';go('signup')}break;
   case 'skipend':st.qn=TOTAL;render();break;
   case 'pay':show('paying');setTimeout(()=>{st.paid=true;go('profile')},1100);break;
   case 'book':if(document.getElementById('ok')?.checked){show('paying');setTimeout(()=>{st.booked=true;go('done')},1100)}break;
-  case 'resume':st.qn=Math.max(st.qn,FREE+1);go('test');break;
+  case 'resume':if(st.paid){st.qn=Math.max(st.qn,FREE+1);go('test')}else go(st.qn>=FREE?'unlock':'test');break;
   case 'pdf':t.textContent='Downloading… (demo)';setTimeout(()=>render(),1200);break;
   case 'logout':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,acct:false,paid:false,finished:false,booked:false,doc:0,slot:''});go('home');break;
   case 'swap':st.doc=st.doc?0:1;st.slot='';render();break;
