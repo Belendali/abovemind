@@ -510,6 +510,7 @@ const D=[
  {n:'Jordan Reyes, PMHNP-BC',s:'Jordan Reyes',r:'Psychiatric nurse practitioner',i:'JR',c:'b',cred:'Board-certified PMHNP · Licensed in California',focus:'Depression, anxiety, trauma, sleep',lang:'English, Spanish',fee:39,len:'30 min',exp:'8 years in practice',edu:'MSN · Board-certified PMHNP',appr:'Medication management and supportive check-ins',why:'Your results show moderate emotional symptoms. Jordan treats depression, anxiety and trauma, and has openings this week.',bio:'I work with adults dealing with anxiety, low mood and the after-effects of hard experiences. I keep things practical and move at your pace.',rate:'4.8',rc:24,rv:'Easy to talk to and very clear about next steps. I had a prescription the same day.',rn:'Marco D.'}];
 const st={feel:'',concern:'Not sure yet',qn:1,acct:false,after:'checkout',paid:false,finished:false,booked:false,email:'alex.morgan@example.com',doc:0,slot:'',ins:"I'm paying for myself",name:'Alex',last:'Morgan'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('newco_st')||'{}'))}catch(e){}
+const answered=()=>(!st.paid&&st.qn>=FREE)?FREE:Math.max(0,Math.min(st.qn,TOTAL)-1);
 const save=()=>{try{localStorage.setItem('newco_st',JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days=()=>{const out=[],d=new Date();while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(new Date(d))}return out};
@@ -703,7 +704,7 @@ account:()=>{const d=D[st.doc],today=fmt(new Date());
  const report=st.finished?`<div class="ah"><div><div class="k">MaiNDS™ report · Completed ${today}</div><h3 style="margin:4px 0 0">Your results</h3></div><span class="tag">${st.booked?'Shared with '+d.s:'Private to you'}</span></div>
 <div style="margin-top:14px">${DOM.map(([n,l,p])=>`<div class="drow"><b>${n}</b><div class="meter sm"><i style="left:${p}%"></i></div><span>${l}</span></div>`).join('')}</div>
 <div class="abtn"><button class="btn line" data-go="results">View results</button><button class="btn line" data-act="pdf">Download report (PDF)</button></div>`
-  :`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 10px">In progress</h3><div class="bar"><i style="width:${Math.round(Math.min(st.qn,TOTAL)/TOTAL*100)}%"></i></div><p class="fine" style="text-align:left">${Math.max(0,Math.min(st.qn,TOTAL)-1)} of ${TOTAL} answered · your answers are saved</p>`;
+  :`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 10px">In progress</h3><div class="bar"><i style="width:${Math.round(answered()/TOTAL*100)}%"></i></div><p class="fine" style="text-align:left">${answered()} of ${TOTAL} answered · your answers are saved</p>`;
  return `<div class="flow wide"><div class="acch"><span class="ava xl2">${ini()}</span><div style="flex:1"><div class="k">My dashboard</div><h2 style="margin:0">Hi, ${esc(st.name)}</h2><div class="k">${esc(st.name+' '+(st.last||''))} · ${esc(st.email)}</div></div><button class="link" data-act="logout">Log out</button></div>
 <div class="agrid"><div class="acol"><div class="panel">${visit}</div><div class="panel">${report}</div></div>
 <div class="acol"><div class="panel"><h3 style="margin:0 0 4px">Receipts</h3><p class="fine" style="text-align:left;margin:0 0 6px">Itemized receipts you can submit to your insurance.</p>
