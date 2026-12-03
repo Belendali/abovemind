@@ -206,6 +206,9 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 .rmeta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
 .rgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
 .rside{position:sticky;top:20px}
+.rdoc{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.rdoc .av{width:60px;height:60px;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px #e7dff2}
+.rdoc b{display:block;font-size:16px;margin:1px 0}
 .rec{background:linear-gradient(170deg,#f7f2fe,#fff 60%)}
 .rh{margin:28px 0 12px;font-size:19px}.rh small{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px}
 .kf{margin:0;padding-left:18px;display:grid;gap:6px;color:#3e3552}
@@ -690,7 +693,8 @@ ${grp('Behavior',[['Anger',55,'69th'],['Alcohol use',54,'66th'],['Impulsivity',5
 
 <aside class="rside"><div class="panel rec"><div class="k">Recommended care</div><h3 style="margin:4px 0 14px">Psychiatric video visit</h3>
 <dl class="sum"><dt>Level of care</dt><dd>Outpatient</dd><dt>Focus</dt><dd>Depression, anxiety</dd><dt>Timing</dt><dd>Within the next 2 weeks</dd><dt>Format</dt><dd>Video visit · 30 min</dd></dl>
-<button class="btn full" style="margin-top:18px" data-go="match">Next: book your clinician</button>
+<div class="rdoc">${avatar(D[st.doc],'')}<div><div class="k">Your matched clinician</div><b>${D[st.doc].n}</b><div class="k">${D[st.doc].r} · ${D[st.doc].exp}</div></div></div>
+<button class="btn full" style="margin-top:16px" data-go="match">Next: book your clinician</button>
 <button class="btn line full" style="margin-top:10px" data-go="account">Finish for now</button>
 <p class="fine">Your report is saved in your dashboard, so you can book anytime. Your clinician sees the full report only if you agree.</p></div></aside>
 </div></div>`},
