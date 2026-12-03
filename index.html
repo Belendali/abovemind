@@ -475,7 +475,7 @@ home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i>
 <p class="lead">A validated psychiatric assessment, then a clinician matched to your results.</p>
 <div class="scrim" id="scrim"></div><div class="search" id="sb">
 <div class="srow">${ic('search')}<input id="hc" type="text" autocomplete="off" placeholder="How have you been feeling?" aria-label="How have you been feeling?"><button class="go" data-act="start" aria-label="Find care">${ic('search')}</button></div>
-<div class="pills"><label class="pill">${ic('pin')}<select id="hs" aria-label="State"><option>California</option></select>${ic('chev')}</label><label class="pill">${ic('shield')}<select id="hi" aria-label="Insurance">${opts(["I'm paying for myself",...PLANS],st.ins)}</select>${ic('chev')}</label></div>
+<div class="pills"><label class="pill">${ic('shield')}<select id="hi" aria-label="Insurance">${opts(["I'm paying for myself","Pay with insurance"],st.ins)}</select>${ic('chev')}</label></div>
 <div class="dd"><div class="pop" id="pop">${popList('')}</div></div></div>
 <div class="chips">${C.map(([n,k])=>`<button class="chip" data-concern="${n}">${ic(k)}${n}</button>`).join('')}</div>
 <p class="terms">By continuing, you agree to NewCo's Terms of use and Privacy policy.</p></div></section>
