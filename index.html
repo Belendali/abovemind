@@ -185,7 +185,7 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 .ana details{border:1px solid var(--line);border-radius:20px;background:#fff;padding:0;transition:border-color .2s}
 .ana details[open]{border-color:#d9c8f7;box-shadow:0 14px 34px -26px rgba(76,29,149,.45)}
 .ana summary{font-size:16px;align-items:center;justify-content:flex-start;gap:10px;padding:16px 20px}
-.ana summary::after{content:none}
+.ana details summary::after,.ana details[open] summary::after{content:none;display:none}
 .ana .an{flex:1}
 .ana .chv{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--brand);transition:transform .25s}
 .ana .chv svg.i{width:16px;height:16px}
