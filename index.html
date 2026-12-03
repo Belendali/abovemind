@@ -181,6 +181,42 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 @media (prefers-reduced-motion:reduce){.step .fchip{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.hero .wrap>*,.trustin span,.mock.in>.card,.mock.in .meter i{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
 .flow.wide{max-width:1040px}
+.sso{display:grid;gap:10px;margin-top:22px}
+.gl{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)}
+.gl.ap{background:#000;border-radius:6px}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.rmeta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
+.rside{position:sticky;top:20px}
+.rec{background:linear-gradient(170deg,#f7f2fe,#fff 60%)}
+.rh{margin:28px 0 12px;font-size:19px}.rh small{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px}
+.kf{margin:0;padding-left:18px;display:grid;gap:6px;color:#3e3552}
+.lv{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.lv.n{background:#e6f4ec;color:#1f7a4c}.lv.m{background:#fbf1d9;color:#946200}.lv.mo{background:#fde7d6;color:#b4500e}.lv.s{background:#fbe1de;color:#b3261e}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dc{padding:18px}.dc p{margin:0;font-size:14.5px;color:var(--muted)}.dc.top1{border-color:#c9b4f2;box-shadow:0 12px 30px -22px rgba(76,29,149,.5)}
+.tpad{padding:8px 20px}
+.sct{width:100%;border-collapse:collapse;font-size:14.5px}
+.sct th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;padding:12px 8px 8px}
+.sct td{padding:9px 8px;border-top:1px solid #f1ecf8}
+.sct td:first-child{white-space:nowrap}
+.sct th:nth-child(2),.sct td:nth-child(2){width:42%}
+.sct .num{text-align:right;font-variant-numeric:tabular-nums}
+.sct tr.grp td{padding:14px 8px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);border-top:0}
+.tk{position:relative;display:block;height:14px}.tk i{position:absolute;left:0;transform:translateX(-50%);font-style:normal;font-size:11px}.tk i:first-child{transform:none}.tk i:last-child{transform:translateX(-100%)}
+.tb{position:relative;height:8px;border-radius:9px;background:#f1ecf8}
+.tb .z{position:absolute;left:50%;right:0;top:0;bottom:0;border-radius:0 9px 9px 0;background:repeating-linear-gradient(135deg,#fbefe6 0 4px,#fff6ef 4px 8px)}
+.tb b{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#9fd3b6}
+.tb b.m{background:#e7b84a}.tb b.mo{background:#e8854a}.tb b.s{background:#d9534a}
+.sup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.sup>div{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f1ecf8;font-size:14.5px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.r2 h3{display:flex;align-items:center;gap:8px;font-size:17px}.r2 h3 svg.i{color:var(--ok);width:20px;height:20px}
+.vq{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:14.5px}.vq li{display:flex;align-items:center;gap:8px}.vq svg.i{width:17px;height:17px;color:var(--ok)}
+.rhead .btn svg.i{width:18px;height:18px}
+@media(max-width:820px){.rgrid,.r2,.dgrid,.sup{grid-template-columns:minmax(0,1fr)}.rside{position:static}.rhead{flex-direction:column;align-items:flex-start}.sct th:nth-child(2),.sct td:nth-child(2){width:30%}}
+
 .sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:8px}
 .startc{position:sticky;top:84px;padding:26px;box-shadow:0 20px 50px -28px rgba(46,16,101,.35)}
 .sfree .big{font-size:17px;font-weight:600;margin:10px 0 2px}
@@ -433,11 +469,12 @@ const QS=[
  ['Behavior','used alcohol or drugs to cope with how you feel?']];
 const qAt=n=>n<=FREE?QS[n-1]:QS[FREE+(n-FREE-1)%(QS.length-FREE)];
 const FREQ=['Never','Rarely','Sometimes','Often','Almost always'];
-const DOM=[['Emotion','Moderate',55,'Low mood and worry are showing up most days. This is common, and it usually responds well to treatment.'],['Thought','Mild',32],['Behavior','Normal',12],['Functioning','Mild',36]];
+const DDESC=['Low mood and worry on most days.','No unusual thoughts or beliefs.','No concerns with anger, impulses or substance use.','Work, sleep and daily tasks are somewhat affected.'];
+const DOM=[['Emotion','Moderate',55,'Low mood and worry are showing up most days. This is common, and it usually responds well to treatment.'],['Thought','Normal',18],['Behavior','Normal',12],['Functioning','Mild',36]];
 const D=[
  {n:'Dr. Elena Park, MD',s:'Dr. Park',r:'Psychiatrist',i:'EP',c:'',cred:'Board-certified in psychiatry · Licensed in California',focus:'Depression, anxiety, panic, sleep',lang:'English, Korean',fee:45,len:'30 min',exp:'12 years in practice',edu:'MD · Residency in psychiatry',appr:'Medication management with short, structured check-ins',why:'Your results show moderate emotional symptoms, mostly low mood and worry. Dr. Park focuses on depression and anxiety in adults.',bio:'I help adults who feel stuck in low mood or constant worry. We start from your MaiNDS™ report, agree on clear goals, and adjust treatment together at each visit.',rate:'4.9',rc:38,rv:'She had already read my report, so we spent the visit on a plan instead of starting from zero. I felt listened to.',rn:'Priya K.'},
  {n:'Jordan Reyes, PMHNP-BC',s:'Jordan Reyes',r:'Psychiatric nurse practitioner',i:'JR',c:'b',cred:'Board-certified PMHNP · Licensed in California',focus:'Depression, anxiety, trauma, sleep',lang:'English, Spanish',fee:39,len:'30 min',exp:'8 years in practice',edu:'MSN · Board-certified PMHNP',appr:'Medication management and supportive check-ins',why:'Your results show moderate emotional symptoms. Jordan treats depression, anxiety and trauma, and has openings this week.',bio:'I work with adults dealing with anxiety, low mood and the after-effects of hard experiences. I keep things practical and move at your pace.',rate:'4.8',rc:24,rv:'Easy to talk to and very clear about next steps. I had a prescription the same day.',rn:'Marco D.'}];
-const st={feel:'',concern:'Not sure yet',qn:1,paid:false,finished:false,booked:false,email:'alex.morgan@example.com',doc:0,slot:'',ins:"I'm paying for myself",name:'Alex',last:'Morgan'};
+const st={feel:'',concern:'Not sure yet',qn:1,acct:false,after:'checkout',paid:false,finished:false,booked:false,email:'alex.morgan@example.com',doc:0,slot:'',ins:"I'm paying for myself",name:'Alex',last:'Morgan'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days=()=>{const out=[],d=new Date();while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(new Date(d))}return out};
 const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
@@ -540,17 +577,28 @@ unlock:()=>`<div class="flow">${top(FREE/TOTAL*100,'uback')}
 <tr><td>You get</td><td>A report for your provider</td><td class="us">Plain-language results, a full clinical report and a matched clinician</td></tr>
 <tr><td>Insurance</td><td>Depends on your plan</td><td class="us">Itemized receipt to submit to your insurance</td></tr></tbody></table>
 <div class="panel"><div class="price"><h3>Full MaiNDS™ assessment</h3><strong>$${PRICE}</strong></div>
-<button class="btn full" style="margin-top:16px" data-go="checkout">Continue for $${PRICE}</button>
-<p style="text-align:center;margin-top:8px"><button class="link" style="color:var(--muted);font-weight:500" data-go="later">Not now</button></p></div></div>`,
+<button class="btn full" style="margin-top:16px" data-act="toPay">Continue for $${PRICE}</button>
+<p style="text-align:center;margin-top:8px"><button class="link" style="color:var(--muted);font-weight:500" data-act="toLater">Not now</button></p></div></div>`,
 
 later:()=>`<div class="flow"><div class="done"></div><h2>Your progress is saved</h2>
-<p class="sub">You've answered ${FREE} of ${TOTAL} questions. We'll email you a link so you can pick up where you left off.</p>
+<p class="sub">You've answered ${FREE} of ${TOTAL} questions. We sent a link to <b>${esc(st.email)}</b> so you can pick up where you left off.</p>
 <div class="panel" style="margin:22px 0"><h3>When you're ready</h3><ul class="list"><li>Finish the remaining ${TOTAL-FREE} questions, about ${MINS-2} minutes</li><li>See your full results</li><li>Get matched with a psychiatric clinician</li></ul>
 <button class="btn full" style="margin-top:18px" data-go="checkout">Continue for $${PRICE}</button></div>
 <div class="info">If you're struggling right now, call or text 988 anytime. It's free and confidential.</div>
 <p style="margin-top:18px"><button class="btn line" data-act="restart">Back to home</button></p></div>`,
 
-checkout:()=>`<div class="flow">${top(FREE/TOTAL*100,'toUnlock')}<h2>Checkout</h2>
+signup:()=>{const save=st.after==='later';return `<div class="flow">${top(FREE/TOTAL*100,'toUnlock')}
+<h2>${save?'Save your progress':'Create your account'}</h2>
+<p class="sub">${save?`Create an account and we'll email you a link to continue from question ${FREE+1}.`:`Your answers, report and receipts are kept in your account. Next, you'll pay $${PRICE}.`}</p>
+<div class="sso"><button class="btn line full" data-act="sso"><b class="gl">G</b>Continue with Google</button><button class="btn line full" data-act="sso"><b class="gl ap"></b>Continue with Apple</button></div>
+<div class="or"><span>or with email</span></div>
+<form id="sf"><div class="f"><label for="se">Email</label><input id="se" type="email" autocomplete="off" value="${esc(st.email)}" required></div>
+<div class="f"><label for="sp">Password</label><input id="sp" type="password" autocomplete="new-password" value="demo-pass-1" required></div>
+<label class="check"><input id="sc" type="checkbox" checked required><span>I agree to the Terms of Use and Privacy Policy, and consent to NewCo keeping my health information to provide care.</span></label>
+<button class="btn full" style="margin-top:16px">${save?'Save and email me a link':'Create account and continue'}</button></form>
+<p class="fine">Already have an account? <button class="link" style="padding:0" data-act="sso">Log in</button></p></div>`},
+
+checkout:()=>`<div class="flow">${top(FREE/TOTAL*100,'toUnlock')}<h2>Checkout</h2><div class="k" style="margin-top:4px">Signed in as ${esc(st.email)}</div>
 <div class="panel" style="margin-top:20px"><div class="price"><div><h3>Full MaiNDS™ assessment</h3><div class="k">${TOTAL-FREE} questions left · results · clinical report · matched clinician</div></div><strong>$${PRICE}</strong></div>${cardPay(PRICE,'pay')}</div></div>`,
 
 paying:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Confirming payment…</h3></div>`,
@@ -559,18 +607,49 @@ profile:()=>`<div class="flow">${top(FREE/TOTAL*100,'none')}
 <div class="k">Payment confirmed</div><h2 style="margin-top:6px">A few details before you continue</h2><p class="sub">Your clinical report needs these. We keep them private.</p>
 <form id="pf" style="margin-top:22px"><div class="row2"><div class="f"><label for="fn">Legal first name</label><input id="fn" type="text" autocomplete="off" value="Alex" required></div><div class="f"><label for="ln">Legal last name</label><input id="ln" type="text" autocomplete="off" value="Morgan" required></div></div>
 <div class="row2"><div class="f"><label for="dob">Date of birth</label><input id="dob" type="text" autocomplete="off" value="04/18/1996" required></div><div class="f"><label for="sx">Sex assigned at birth</label><select id="sx"><option>Female</option><option>Male</option><option>Intersex</option><option>Prefer not to say</option></select></div></div>
-<div class="row2"><div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="off" value="alex.morgan@example.com" required></div><div class="f"><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="off" value="(555) 014-2290" required></div></div>
+<div class="f"><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="off" value="(555) 014-2290" required></div>
 <button class="btn full" style="margin-top:6px">Continue to question ${FREE+1}</button></form></div>`,
 
 finishing:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Scoring your assessment…</h3><p class="sub">This takes a few seconds.</p></div>`,
 
-results:()=>`<div class="flow"><div class="k">Assessment complete</div><h2 style="margin-top:6px">Your MaiNDS™ results</h2>
-<p class="sub">A summary of what your answers show. This is not a diagnosis. Your clinician will go through the full report with you.</p>
-<div class="res"><div class="panel"><div class="k">${DOM[0][0]} · Needs the most attention</div><div class="lvl">${DOM[0][1]}</div><div class="meter"><i style="left:${DOM[0][2]}%"></i></div><div class="scale"><span>Normal</span><span>Mild</span><span>Moderate</span><span>Severe</span></div>
-<p style="margin-top:12px">${DOM[0][3]}</p></div>
-<div class="panel">${DOM.slice(1).map(([n,l,p])=>`<div class="drow"><b>${n}</b><div class="meter sm"><i style="left:${p}%"></i></div><span>${l}</span></div>`).join('')}</div></div>
-<p class="note" style="margin:-4px 0 18px">Your clinician gets the full report with scores on every scale, only if you agree. Your report is saved in <button class="link" style="padding:0" data-go="account">your account</button>.</p>
-<div class="panel" style="background:var(--soft);border-color:transparent"><h3>Recommended next step</h3><p style="margin:6px 0 16px">A video visit with a psychiatric clinician who treats depression and anxiety.</p><button class="btn full" data-go="match">See your matched clinician</button></div></div>`,
+results:()=>{const today=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ const lv=t=>t>=70?['Severe','s']:t>=65?['Moderate','mo']:t>=60?['Mild','m']:['Normal','n'];
+ const pos=t=>Math.max(0,Math.min(100,(t-30)/60*100));
+ const bar=t=>`<div class="tb"><i class="z"></i><b class="${lv(t)[1]}" style="width:${pos(t)}%"></b></div>`;
+ const row=([n,t,pc])=>`<tr><td>${n}</td><td>${bar(t)}</td><td class="num">${t}</td><td class="num">${pc}</td><td><span class="lv ${lv(t)[1]}">${lv(t)[0]}</span></td></tr>`;
+ const grp=(g,rows)=>`<tr class="grp"><td colspan="5">${g}</td></tr>${rows.map(row).join('')}`;
+ return `<div class="flow wide"><div class="rhead"><div><div class="k">MaiNDS™ report · Assessment complete</div><h2 style="margin:6px 0 8px">Your MaiNDS™ results</h2>
+<div class="rmeta"><span>Completed ${today}</span><span>${TOTAL} items</span><span>13 clinical + 14 supplemental scales</span><span>Report ID MN-2612-0493</span></div></div>
+<button class="btn line" data-act="pdf">${ic('doc')}Download PDF</button></div>
+<div class="rgrid"><div class="rmain">
+<div class="panel"><div class="ah"><div><div class="k">Overall picture</div><div class="lvl" style="margin-top:2px">Moderate</div></div><span class="lv mo">Needs care</span></div>
+<p style="margin:10px 0 14px;color:#3e3552">Your answers point mainly to symptoms of depression and anxiety, at a level where treatment usually helps. Other areas look typical.</p>
+<ul class="kf"><li><b>Depression and anxiety</b> are in the moderate range, higher than about 95% of adults.</li><li><b>Sleep and stress</b> are also affected, and daily functioning is mildly impacted.</li><li><b>No signs</b> of psychosis, mania or substance-related problems.</li></ul></div>
+
+<h3 class="rh">By domain</h3>
+<div class="dgrid">${DOM.map(([n,l,p],i)=>`<div class="panel dc${i?'':' top1'}"><div class="ah"><b>${n}</b><span class="lv ${{Normal:'n',Mild:'m',Moderate:'mo',Severe:'s'}[l]}">${l}</span></div><div class="meter sm" style="margin:14px 0 10px"><i style="left:${p}%"></i></div><p>${DDESC[i]}</p></div>`).join('')}</div>
+
+<h3 class="rh">Clinical scales <small>T-score · 50 is average · 60+ is above typical</small></h3>
+<div class="panel tpad"><table class="sct"><thead><tr><th>Scale</th><th><span class="tk"><i>30</i><i style="left:50%">60</i><i style="left:66.7%">70</i><i style="left:100%">90</i></span></th><th class="num">T</th><th class="num">%ile</th><th>Level</th></tr></thead><tbody>
+${grp('Emotion',[['Depression',68,'96th'],['Anxiety',66,'95th'],['Social anxiety',61,'86th'],['Traumatic stress',57,'76th']])}
+${grp('Thought',[['Paranoid ideation',54,'66th'],['Grandiose ideation',46,'34th'],['Psychosis',45,'31st']])}
+${grp('Behavior',[['Anger',55,'69th'],['Alcohol use',54,'66th'],['Impulsivity',52,'58th'],['Manic activation',48,'42nd'],['Antisocial',43,'25th'],['Drug use',41,'18th']])}
+</tbody></table></div>
+
+<h3 class="rh">Supplemental scales <small>6 of 14 shown</small></h3>
+<div class="panel tpad"><div class="sup">${[['Perceived stress','Moderate','mo'],['Sleep problems','Mild','m'],['Daily functioning','Mild','m'],['Loneliness','Mild','m'],['Physical symptoms','Normal','n'],['Self-esteem','Normal','n']].map(([n,l,c])=>`<div><span>${n}</span><span class="lv ${c}">${l}</span></div>`).join('')}</div>
+<p class="fine" style="text-align:left;margin:12px 0 0">The other 8 scales and item-level answers are in your clinician's report.</p></div>
+
+<div class="r2"><div class="panel"><div class="k">Safety screen</div><h3 style="margin:4px 0 6px">${ic('check')} No current risk indicated</h3><p class="fine" style="text-align:left;margin:0">If that changes, call or text 988 anytime. It's free and confidential.</p></div>
+<div class="panel"><div class="k">Response quality</div><ul class="vq"><li>${ic('check')}Consistent answers</li><li>${ic('check')}Rare responses within range</li><li>${ic('check')}Completion time typical (${MINS} min)</li></ul></div></div>
+<p class="note" style="margin-top:18px">MaiNDS™ is a screening and assessment tool, not a diagnosis. A licensed clinician reviews your results with you before any treatment. Sample data shown in this demo.</p>
+</div>
+
+<aside class="rside"><div class="panel rec"><div class="k">Recommended care</div><h3 style="margin:4px 0 14px">Psychiatric video visit</h3>
+<dl class="sum"><dt>Level of care</dt><dd>Outpatient</dd><dt>Focus</dt><dd>Depression, anxiety</dd><dt>Timing</dt><dd>Within the next 2 weeks</dd><dt>Format</dt><dd>Video visit · 30 min</dd></dl>
+<button class="btn full" style="margin-top:18px" data-go="match">See your matched clinician</button>
+<p class="fine">Your clinician gets the full report only if you agree. It's saved in <button class="link" style="padding:0" data-go="account">your account</button>.</p></div></aside>
+</div></div>`},
 
 account:()=>{const d=D[st.doc],today=fmt(new Date());
  const visit=st.booked?`<div class="k">Upcoming visit</div><div style="margin:12px 0 14px">${docCard(d)}</div><dl class="sum"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Report</dt><dd>Shared with ${d.s}</dd></dl><div class="abtn"><button class="btn" disabled>Join video visit</button><button class="link" data-go="match">Reschedule</button></div><p class="fine" style="text-align:left">The join button opens 10 minutes before your visit.</p>`
@@ -651,6 +730,7 @@ const initReveal=()=>{
  ['#how h2','#how .step','#how .center','.bandin>div','#why .shead','#why .fc','#stories .shead','#stories .stories>*','#stories .snote','#faq h2','#faq details'].forEach(sel=>
   document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*0.09).toFixed(2)+'s');io.observe(el)}));
 };
+const signupDone=()=>{st.acct=true;go(st.after||'checkout')};
 const render=()=>{
  let h=location.hash.slice(1);if(!V[h]||h==='paying'||h==='finishing')h='home';
  if((h==='test'||h==='profile')&&!st.paid&&st.qn>FREE)st.qn=FREE;
@@ -658,7 +738,9 @@ const render=()=>{
  app.innerHTML=V[h]();if(h==='home')initReveal();
  nav.innerHTML=(h==='home'||h==='account')?(st.paid?NAVHI():NAVH):NAVF;document.body.classList.toggle('inflow',h!=='home'&&h!=='account');
  const pf=document.getElementById('pf');
- if(pf)pf.addEventListener('submit',e=>{e.preventDefault();st.name=document.getElementById('fn').value.trim()||'there';st.last=document.getElementById('ln').value.trim();st.email=document.getElementById('em').value.trim()||st.email;st.qn=FREE+1;go('test')});
+ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();st.name=document.getElementById('fn').value.trim()||'there';st.last=document.getElementById('ln').value.trim();st.qn=FREE+1;go('test')});
+ const sf=document.getElementById('sf');
+ if(sf)sf.addEventListener('submit',e=>{e.preventDefault();st.email=document.getElementById('se').value.trim()||st.email;signupDone()});
  const ok=document.getElementById('ok');
  if(ok){const pb=document.getElementById('payb');ok.addEventListener('change',()=>pb.classList.toggle('locked',!ok.checked))}
  const hi=document.getElementById('hi');if(hi)hi.addEventListener('change',()=>{st.ins=hi.value});
@@ -697,6 +779,9 @@ document.addEventListener('click',e=>{
   case 'uback':st.qn=FREE;go('test');break;
   case 'home':go('home');break;
   case 'toUnlock':go('unlock');break;
+  case 'toPay':if(st.acct)go('checkout');else{st.after='checkout';go('signup')}break;
+  case 'toLater':if(st.acct)go('later');else{st.after='later';go('signup')}break;
+  case 'sso':signupDone();break;
   case 'none':break;
   case 'pause':t.textContent='Saved. We emailed you a link to continue.';break;
   case 'skipend':st.qn=TOTAL;render();break;
@@ -704,10 +789,10 @@ document.addEventListener('click',e=>{
   case 'book':if(document.getElementById('ok')?.checked){show('paying');setTimeout(()=>{st.booked=true;go('done')},1100)}break;
   case 'resume':st.qn=Math.max(st.qn,FREE+1);go('test');break;
   case 'pdf':t.textContent='Downloading… (demo)';setTimeout(()=>render(),1200);break;
-  case 'logout':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,paid:false,finished:false,booked:false,doc:0,slot:''});go('home');break;
+  case 'logout':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,acct:false,paid:false,finished:false,booked:false,doc:0,slot:''});go('home');break;
   case 'swap':st.doc=st.doc?0:1;st.slot='';render();break;
   case 'toMatch':go('match');break;
-  case 'restart':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,paid:false,doc:0,slot:''});go('home');break;
+  case 'restart':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,acct:false,paid:false,finished:false,booked:false,doc:0,slot:''});go('home');break;
  }
 });
 window.addEventListener('hashchange',render);
