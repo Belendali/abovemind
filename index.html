@@ -64,7 +64,10 @@ header{position:sticky;top:0;z-index:15;height:88px;margin-bottom:-88px;padding:
 .link{background:none;border:0;color:var(--brand);font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 /* home */
 .hero{position:relative;overflow:hidden;background:#fcfaff;padding:calc(88px + clamp(40px,6vw,80px)) 0 clamp(40px,5vw,72px);text-align:center}
-.hero p.lead{font-size:19px;margin:18px auto 30px;max-width:36em;color:#3e3552}
+.hero{min-height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:center}.hero>.wrap{width:100%}
+.ffl{margin:22px 0 0}.ffl span{display:inline-block;font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.01em;color:var(--brand);padding:2px 6px;background:linear-gradient(transparent 55%,#e9dcfd 55%,#e9dcfd 92%,transparent 92%)}
+.hero .wrap>.ffl{animation-delay:.22s}
+.hero p.lead{font-size:19px;margin:14px auto 34px;max-width:36em;color:#3e3552}
 .search{position:relative;max-width:900px;margin:0 auto;text-align:left;border:2px solid transparent;border-radius:30px;padding:24px 24px 24px 28px;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),#4c1d95,#a78bfa 25%,#efe6fd 50%,#a78bfa 75%,#4c1d95) border-box;animation:spinb 7s linear infinite;box-shadow:0 18px 40px -28px rgba(76,29,149,.38)}
 .search.open{z-index:21;animation-duration:2.5s}
 .scrim{position:fixed;inset:0;background:rgba(28,18,51,.42);z-index:20;display:none}.scrim.on{display:block}
@@ -603,7 +606,8 @@ const V={
 home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i></i></div><div class="wrap">
 <div class="eyebrow">Psychiatric care, assessment first</div>
 <h1>See the right psychiatrist<br>for <span class="rot"><b data-i="0">depression</b></span></h1>
-<p class="lead"><strong>Faster, for less.</strong> One medical-grade assessment, then a psychiatrist matched to your results. Most people start treatment within 48 hours.</p>
+<div class="ffl"><span>Faster, for less.</span></div>
+<p class="lead">One medical-grade assessment, then a psychiatrist matched to your results. Most people start treatment within 48 hours.</p>
 <div class="cta"><button class="btn big" data-act="fresh">Try it free</button><span class="k">${FREE} questions · about 2 minutes · no sign-up</span></div>
 </div></section>
 <section class="trust"><div class="wrap trustin"><span>${ic('doc')}MaiNDS™ by MedLink Global</span><span>${ic('check')}Validated in Frontiers in Psychology</span><span>${ic('check')}Aligned with DSM-5</span><span>${ic('shield')}Board-certified psychiatric clinicians</span></div></section>
