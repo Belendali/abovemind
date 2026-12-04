@@ -75,7 +75,20 @@ header{position:sticky;top:0;z-index:15;height:88px;margin-bottom:-88px;padding:
 .go{width:56px;height:56px;border-radius:50%;border:0;background:var(--brand);display:grid;place-items:center;cursor:pointer;flex:none}.go:hover{background:var(--deep)}.go svg{color:#fff}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .pill{display:flex;align-items:center;gap:8px;border:1px solid #d9d0e6;border-radius:16px;padding:0 14px;height:50px;background:#fff;cursor:pointer}
-.pill svg{width:20px;height:20px}.pill select{border:0;background:transparent;appearance:none;cursor:pointer;font-size:17px;outline:none;color:var(--ink)}
+.pill svg{width:20px;height:20px}
+button.pill{font:inherit;font-size:17px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+button.pill:hover{border-color:#c4b5fd}
+.dd{position:relative}
+.dd .pill>svg:last-child{transition:transform .2s;color:var(--muted)}
+.dd.open .pill{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.dd.open .pill>svg:last-child{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;padding:6px;border-radius:20px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 24px 50px -22px rgba(46,16,101,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:40}
+.dd.open .ddm{opacity:1;visibility:visible;transform:none}
+.ddo{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.ddo:hover{background:rgba(124,58,237,.07)}
+.ddo.on{background:var(--soft)}
+.ddo b{display:block;font-size:15.5px;font-weight:600}.ddo small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.ddo svg.i{width:18px;height:18px;color:var(--brand);opacity:0}.ddo.on svg.i{opacity:1}.pill select{border:0;background:transparent;appearance:none;cursor:pointer;font-size:17px;outline:none;color:var(--ink)}
 .lb{font-size:14px;color:var(--muted);margin-bottom:4px}
 .dd{display:none;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
 .search.open .dd{display:block}
@@ -506,6 +519,7 @@ const ANA=[
      'Daily functioning often improves as mood and anxiety are treated. Perceived stress (moderate) and sleep problems (mild) are worth raising with your clinician, since they can be treated directly too.'],
   see:['Falling behind on work or home tasks','Feeling tired even after a full night in bed','Less patience with people around you'],
   help:['Treating the main symptoms usually helps sleep and focus','Simple sleep routines and stress tools your clinician can suggest']}];
+const PAY=[["I'm paying for myself",'Pay $'+PRICE+' for the assessment'],['Pay with insurance','Get an itemized receipt to submit']];
 const DDESC=['Low mood and worry on most days.','No unusual thoughts or beliefs.','No concerns with anger, impulses or substance use.','Work, sleep and daily tasks are somewhat affected.'];
 const DOM=[['Emotion','Moderate',55,'Low mood and worry are showing up most days. This is common, and it usually responds well to treatment.'],['Thought','Normal',18],['Behavior','Normal',12],['Functioning','Mild',36]];
 const D=[
@@ -552,7 +566,8 @@ home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i>
 <p class="lead">A validated psychiatric assessment, then a clinician matched to your results.</p>
 <div class="scrim" id="scrim"></div><div class="search" id="sb">
 <div class="srow">${ic('search')}<input id="hc" type="text" autocomplete="off" placeholder="How have you been feeling?" aria-label="How have you been feeling?"><button class="go" data-act="start" aria-label="Find care">${ic('search')}</button></div>
-<div class="pills"><label class="pill">${ic('shield')}<select id="hi" aria-label="Insurance">${opts(["I'm paying for myself","Pay with insurance"],st.ins)}</select>${ic('chev')}</label></div>
+<div class="pills"><div class="dd"><button type="button" class="pill" data-act="dd" aria-haspopup="listbox">${ic('shield')}<span>${esc(st.ins)}</span>${ic('chev')}</button>
+<div class="ddm" role="listbox">${PAY.map(([v,sub])=>`<button type="button" class="ddo${v===st.ins?' on':''}" data-ins="${esc(v)}" role="option"><span><b>${esc(v)}</b><small>${sub}</small></span>${ic('check')}</button>`).join('')}</div></div></div>
 <div class="dd"><div class="pop" id="pop">${popList('')}</div></div></div>
 <div class="chips">${C.map(([n,k])=>`<button class="chip" data-concern="${n}">${ic(k)}${n}</button>`).join('')}</div>
 <p class="terms">By continuing, you agree to NewCo's Terms of use and Privacy policy.</p></div></section>
@@ -793,11 +808,10 @@ const render=()=>{
  if(sf)sf.addEventListener('submit',e=>{e.preventDefault();st.email=document.getElementById('se').value.trim()||st.email;signupDone()});
  const ok=document.getElementById('ok');
  if(ok){const pb=document.getElementById('payb');ok.addEventListener('change',()=>pb.classList.toggle('locked',!ok.checked))}
- const hi=document.getElementById('hi');if(hi)hi.addEventListener('change',()=>{st.ins=hi.value});
  const hc=document.getElementById('hc');if(hc){const sb=document.getElementById('sb'),sc=document.getElementById('scrim'),pop=document.getElementById('pop');
   const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o)};
   sb.addEventListener('focusin',e=>open(e.target===hc||!!e.target.closest('.dd')));sc.addEventListener('click',()=>open(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'))}});
   hc.addEventListener('input',()=>{pop.innerHTML=popList(hc.value)});
   hc.addEventListener('keydown',e=>{if(e.key==='Enter')startFrom(hc.value)});}
  initPx();
@@ -810,9 +824,11 @@ const toScale=(feel,concern)=>{st.feel=feel;st.concern=concern;st.qn=1;go('scale
 const startFrom=v=>{v=v.trim();if(!v){toScale('','Not sure yet');return}const cm=cmatch(v);if(cm.length){toScale('',CONDS[cm[0]][0]);return}const m=match(v);toScale(v,m.length?FEEL[m[0]][1]:'Not sure yet')};
 
 document.addEventListener('click',e=>{
+ document.querySelectorAll('.dd.open').forEach(d=>{if(!d.contains(e.target))d.classList.remove('open')});
  const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
  if(ds.scroll){const el=document.getElementById(ds.scroll);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(ds.go){go(ds.go);return}
+ if(ds.ins){st.ins=ds.ins;const dd=t.closest('.dd');dd.querySelector('.pill span').textContent=ds.ins;dd.querySelectorAll('.ddo').forEach(o=>o.classList.toggle('on',o===t));dd.classList.remove('open');save();return}
  if(ds.feel){const f=FEEL[+ds.feel];toScale(f[0],f[1]);return}
  if(ds.cond){const c=CONDS[+ds.cond];toScale('',c[0]);st.concern=c[0];return}
  if(ds.concern){toScale('',ds.concern);return}
@@ -828,6 +844,7 @@ document.addEventListener('click',e=>{
   case 'tback':if(st.qn===FREE+1&&st.paid)go('profile');else if(st.qn>1){st.qn--;render()}else go('scale');break;
   case 'uback':st.qn=FREE;go('test');break;
   case 'home':go('home');break;
+  case 'dd':t.closest('.dd').classList.toggle('open');break;
   case 'toUnlock':go('unlock');break;
   case 'toPay':if(st.acct)go('checkout');else{st.after='checkout';go('signup')}break;
   case 'toLater':if(st.acct)go('later');else{st.after='later';go('signup')}break;
