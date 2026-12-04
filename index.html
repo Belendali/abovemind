@@ -285,7 +285,10 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 @media(max-width:820px){.rgrid,.r2,.dgrid,.sup{grid-template-columns:minmax(0,1fr)}.rside{position:static}.rhead{flex-direction:column;align-items:flex-start}.sct th:nth-child(2),.sct td:nth-child(2){width:30%}}
 
 .sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:8px}
-.startc{position:sticky;top:84px;padding:26px;box-shadow:0 20px 50px -28px rgba(46,16,101,.35)}
+.flow.scl{min-height:calc(100vh - 70px);display:flex;flex-direction:column}.flow.scl .sgrid{margin:auto 0;padding:24px 0;align-items:center}
+.ifcare{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.ifcare .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ifcare ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.startc{position:sticky;top:84px;padding:28px;box-shadow:0 20px 50px -28px rgba(46,16,101,.35)}
 .sfree .big{font-size:17px;font-weight:600;margin:10px 0 2px}
 .acct{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 .acct:hover{border-color:#c4b5fd}
@@ -607,7 +610,7 @@ home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i>
 <section class="sec" id="value"><div class="wrap"><div class="shead"><div class="eyebrow">Why it works</div><h2>Faster, more accurate, and a fraction of the cost.</h2><p>One assessment does the work of several clinic visits, so your psychiatrist starts with the full picture and you skip the wait.</p></div>
 <div class="num4"><div><b>48h</b><span>to see a psychiatrist and start medication</span></div><div><b>$${PRICE}</b><span>for the full assessment, vs $100–200 at a clinic</span></div><div><b>&lt;$50</b><span>online psychiatrist visit, paid after the visit</span></div><div><b>27</b><span>clinical and supplemental scales in one assessment</span></div></div></div></section>
 <section class="sec" id="how" style="background:var(--soft)"><div class="wrap"><h2>How it works</h2><div class="steps">
-<div class="step"><div class="art">${ART[0]}</div><span class="tag2">Free</span><h3>Take the free check</h3><p>${FREE} questions, about 2 minutes. We tell you right away if you should see a psychiatrist. If not, you're done.</p></div>
+<div class="step"><div class="art">${ART[0]}</div><span class="tag2">Free</span><h3>Take the free pre-check</h3><p>${FREE} questions, about 2 minutes. We tell you right away if you should see a psychiatrist. If not, you're done.</p></div>
 <div class="step"><div class="art">${ART[1]}</div><span class="tag2">$${PRICE}</span><h3>Finish the full assessment</h3><p>Get a summary for you and a professional report for your psychiatrist, ready to send to any clinic.</p></div>
 <div class="step"><div class="art">${ART[2]}</div><span class="tag2">Under $50 · pay after</span><h3>See a psychiatrist in 48h</h3><p>Book a video visit with no upfront payment. Pay your psychiatrist after the visit.</p></div>
 </div><div class="center"><button class="btn" data-act="fresh">Try it free</button></div></div></section>
@@ -630,31 +633,31 @@ home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i>
 <section class="sec" id="stories" style="padding-top:0"><div class="wrap"><div class="shead"><div class="eyebrow">Patient stories</div><h2>From first check to medication in 48 hours</h2><p>Faster and cheaper than going straight to a clinic.</p></div><div class="stories">
 <div class="qc qa"><span class="tg">$40 instead of $180</span><q>A clinic quoted me $180 for an evaluation and a six-week wait. Here the assessment was $40, I saw a psychiatrist two days later and picked up my prescription that evening.</q><div class="who"><i>DL</i><div>Daniel L.<small>Patient, from Sacramento</small></div></div></div>
 <div class="smid"><div class="sph" role="img" aria-label="A clinician reviewing a MaiNDS report on a tablet"><span>MaiNDS report ready</span></div><div class="sst"><div class="vs"><span>Going to a clinic · weeks and $300+</span></div><div><b>48h</b><p>from assessment to medication</p></div></div></div>
-<div class="qc qb"><span class="tg">Treatment in 2 days</span><q>The free check told me in two minutes that I should see someone. My psychiatrist had already read my report, so we agreed on a plan in one visit. Under $90 all in.</q><div class="who"><i>MR</i><div>Maya R.<small>Patient, from Austin</small></div></div></div>
+<div class="qc qb"><span class="tg">Treatment in 2 days</span><q>The free pre-check told me in two minutes that I should see someone. My psychiatrist had already read my report, so we agreed on a plan in one visit. Under $90 all in.</q><div class="who"><i>MR</i><div>Maya R.<small>Patient, from Austin</small></div></div></div>
 </div><p class="snote">Sample stories for this demo. Individual results vary.</p></div></section>
 <section class="sec" id="faq" style="background:var(--soft)"><div class="wrap faq"><h2>Questions</h2>
 <details><summary>What is MaiNDS?</summary><p>MaiNDS™ is a medical-grade psychiatric assessment by MedLink Global. It measures emotion, behavior, thought and functioning with 13 clinical scales and 14 supplemental scales. It is validated in peer-reviewed research published in Frontiers in Psychology.</p></details>
-<details><summary>What does the free check tell me?</summary><p>${FREE} questions, about 2 minutes. It shows whether your symptoms are strong enough that you should see a psychiatrist. If not, you're done and pay nothing.</p></details>
+<details><summary>What does the free pre-check tell me?</summary><p>${FREE} questions, about 2 minutes. It shows whether your symptoms are strong enough that you should see a psychiatrist. If not, you're done and pay nothing.</p></details>
 <details><summary>What does the $${PRICE} include?</summary><p>The full assessment, a summary for you, and a professional report for your psychiatrist that you can send to any clinic. It also includes matching you with a psychiatrist.</p></details>
 <details><summary>Do I pay for the visit upfront?</summary><p>No. Booking is free. You pay your psychiatrist after the visit, in clinic or by a secure link they send. Online visits are usually under $50.</p></details>
 <details><summary>Where can I see a psychiatrist?</summary><p>Online visits are available in every state. In-person visits are currently available in California only.</p></details>
 <details><summary>Is my result a diagnosis?</summary><p>No. It shows how strongly symptoms are showing up. Only your psychiatrist can diagnose and prescribe.</p></details>
 <details><summary>What if I need help right now?</summary><p>Call or text 988, or call 911. NewCo is not for emergencies.</p></details></div></section>`,
 
-scale:()=>`<div class="flow wide">${top(4,'home')}
+scale:()=>`<div class="flow wide scl">${top(4,'home')}
 <div class="sgrid"><div class="sleft">
-<div class="eyebrow" style="margin-bottom:8px">Free check</div>
-<h2 style="margin:0 0 18px">Start with a free 2-minute check${SCN[st.concern]?` for ${SCN[st.concern]}`:''}</h2>
+<div class="eyebrow" style="margin-bottom:8px">Free pre-check</div>
+<h2 style="margin:0 0 18px">Start with a quick pre-check${SCN[st.concern]?` for ${SCN[st.concern]}`:''}</h2>
 <div class="k">Psychiatric assessment by MedLink Global</div><div class="mname"><h3 style="font-size:34px;margin:4px 0 12px">MaiNDS™</h3></div>
 <div class="badges"><span class="badge">Medical-grade</span><span class="badge">Validated in peer-reviewed research</span><span class="badge">Aligned with DSM-5</span></div>
-<p style="font-size:17px;color:#3e3552">Answer ${FREE} questions from MaiNDS™. We'll tell you right away whether your symptoms are strong enough that you should see a psychiatrist.</p>
+<p style="font-size:17px;color:#3e3552">${FREE} quick questions from MaiNDS™. In about 2 minutes you'll get a first read on how you're doing. If it looks serious, we'll take it from there.</p>
 ${SC[st.concern]?`<div class="mt"><span class="lab">Scales that measure ${SCN[st.concern]}</span>${SC[st.concern].map((x,i)=>`<span class="sc${i===0?' on':''}">${x}</span>`).join('')}<span class="sc more">+ ${13-SC[st.concern].length} more</span></div>`:''}
 <h3 style="margin:26px 0 12px;font-size:17px">After the check</h3>
-<div class="outc"><div><b>You're likely fine</b><p>You're done. It's free, no sign-up needed.</p></div><div class="need"><b>You should see a psychiatrist</b><p>Finish the full assessment for $${PRICE}, get a professional report, and see a psychiatrist within 48 hours.</p></div></div>
+<div class="outc"><div><b>You're likely fine</b><p>You're all set. Nothing to pay, no sign-up.</p></div><div class="need"><b>You may need care</b><p>We'll guide you through the full assessment and match you with a psychiatrist.</p></div></div>
 </div>
-<div class="panel startc"><div class="sfree"><span class="tag">Free</span><div class="big">${FREE} questions · about 2 min</div><div class="k">No sign-up or payment needed</div></div>
-<button class="btn full" style="margin-top:18px" data-act="begin">Start free check</button>
-<h3 style="margin:24px 0 0;font-size:17px">If you need care</h3><ul class="list"><li>Full assessment: $${PRICE}, vs $100–200 at a clinic</li><li>A professional report you can send to any clinic</li><li>A psychiatrist matched to your results</li><li>Book free, pay under $50 after your visit</li></ul></div>
+<div class="panel startc"><div class="sfree"><span class="tag">Free</span><div class="big">${FREE} questions · about 2 min</div><div class="k">Free · no sign-up</div></div>
+<button class="btn big full" style="margin-top:20px" data-act="begin">Start pre-check</button>
+<div class="ifcare"><div class="k">If you need care</div><ul><li>Full assessment and professional report</li><li>A psychiatrist matched to your results</li></ul></div></div>
 </div></div>`,
 
 test:()=>{const n=st.qn,[s,t]=qAt(n),free=n<=FREE;
@@ -666,9 +669,9 @@ test:()=>{const n=st.qn,[s,t]=qAt(n),free=n<=FREE;
 <p style="display:flex;gap:20px;flex-wrap:wrap"><button class="link" data-act="pause">Save and continue later</button>${n>FREE&&n<TOTAL?'<button class="link" style="color:var(--muted);font-weight:500" data-act="skipend">Skip to last question (demo)</button>':''}</p></div>`},
 
 unlock:()=>`<div class="flow">${top(FREE/TOTAL*100,'uback')}
-<div class="k">Free check complete</div><h2 style="margin-top:6px">We recommend seeing a psychiatrist</h2>
+<div class="k">Pre-check complete</div><h2 style="margin-top:6px">We recommend seeing a psychiatrist</h2>
 <p class="sub">Your answers show symptoms often enough that a professional evaluation would help. The next step is the full assessment. Then we match you with a psychiatrist.</p>
-<div class="panel tri"><div class="ah"><div><div class="k">Your free check</div><div class="lvl" style="margin-top:2px">Needs follow-up</div></div><span class="lv mo">See a psychiatrist</span></div><div class="meter"><i style="left:62%"></i></div><div class="scale"><span>Fine</span><span>Mild</span><span>Needs follow-up</span><span>Urgent</span></div></div>
+<div class="panel tri"><div class="ah"><div><div class="k">Your pre-check</div><div class="lvl" style="margin-top:2px">Needs follow-up</div></div><span class="lv mo">See a psychiatrist</span></div><div class="meter"><i style="left:62%"></i></div><div class="scale"><span>Fine</span><span>Mild</span><span>Needs follow-up</span><span>Urgent</span></div></div>
 <h3 style="margin:28px 0 12px">What you get for $${PRICE}</h3>
 <div class="two"><div class="panel"><div class="k">For you</div><b>A clear summary</b><p>What's going on and how strong it is, in plain language.</p></div><div class="panel"><div class="k">For your psychiatrist</div><b>A professional report</b><p>Scored scales, risk screen and treatment notes, like a prescribing guide. Send it to any clinic.</p></div></div>
 <table class="cmp"><thead><tr><th></th><th>Going straight to a clinic</th><th class="us">With NewCo</th></tr></thead><tbody>
@@ -679,14 +682,14 @@ unlock:()=>`<div class="flow">${top(FREE/TOTAL*100,'uback')}
 <button class="btn full" style="margin-top:16px" data-act="toPay">Continue for $${PRICE}</button>
 <p style="text-align:center;margin-top:8px"><button class="link" style="color:var(--muted);font-weight:500" data-act="toLater">Not now</button></p></div></div>`,
 
-clear:()=>`<div class="flow"><div class="done"></div><div class="k">Free check complete</div><h2 style="margin-top:6px">Good news: no need to see a psychiatrist right now</h2>
+clear:()=>`<div class="flow"><div class="done"></div><div class="k">Pre-check complete</div><h2 style="margin-top:6px">Good news: no need to see a psychiatrist right now</h2>
 <p class="sub">Your answers don't show symptoms strong enough to need psychiatric care at this point. There's nothing to pay.</p>
-<div class="panel" style="margin:22px 0"><h3>Keep feeling your best</h3><ul class="list"><li>Keep a regular sleep schedule</li><li>Stay active and spend time outside</li><li>Talk to people you trust when things feel heavy</li><li>Take the free check again if things change</li></ul></div>
+<div class="panel" style="margin:22px 0"><h3>Keep feeling your best</h3><ul class="list"><li>Keep a regular sleep schedule</li><li>Stay active and spend time outside</li><li>Talk to people you trust when things feel heavy</li><li>Take the free pre-check again if things change</li></ul></div>
 <div class="info">If you're struggling right now, call or text 988 anytime. It's free and confidential.</div>
 <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-act="restart">Back to home</button></p></div>`,
 
 later:()=>`<div class="flow"><div class="done"></div><h2>Your progress is saved</h2>
-<p class="sub">You finished the free check. We sent a link to <b>${esc(st.email)}</b> so you can pick up where you left off.</p>
+<p class="sub">You finished the free pre-check. We sent a link to <b>${esc(st.email)}</b> so you can pick up where you left off.</p>
 <div class="panel" style="margin:22px 0"><h3>When you're ready</h3><ul class="list"><li>Finish the remaining ${TOTAL-FREE} questions, about ${MINS-2} minutes</li><li>See your full results</li><li>Get matched with a psychiatric clinician</li></ul>
 <button class="btn full" style="margin-top:18px" data-go="checkout">Continue for $${PRICE}</button></div>
 <div class="info">If you're struggling right now, call or text 988 anytime. It's free and confidential.</div>
