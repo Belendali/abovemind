@@ -199,7 +199,9 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 @media (prefers-reduced-motion:reduce){.hero .wrap>*,.trustin span,.mock.in>.card,.mock.in .meter i{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
 .flow.wide{max-width:1040px}
 .btn.big{min-height:60px;padding:0 38px;font-size:18px;box-shadow:0 14px 34px -14px rgba(76,29,149,.6)}
-.cta{display:grid;justify-items:stretch;gap:12px;width:max-content;max-width:100%;margin:6px auto 0}.cta .k{text-align:center}
+.cta{display:grid;justify-items:stretch;gap:12px;width:max-content;max-width:100%;margin:6px auto 0}.cta.two2{grid-template-columns:1fr 1fr}.cta.two2 .k{grid-column:1/-1}.cta.two2 .btn.line{background:#fff}
+.dlist{display:grid;gap:14px}.dcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}.dinfo h3{margin:0 0 2px}.dinfo p{margin:8px 0 6px;color:#3e3552}.dinfo .k svg.i{width:16px;height:16px;vertical-align:-3px;color:var(--brand)}
+@media(max-width:640px){.cta.two2{grid-template-columns:minmax(0,1fr)}.dcard{grid-template-columns:auto minmax(0,1fr)}.dcard .btn{grid-column:1/-1}}.cta .k{text-align:center}
 .rot{display:inline-block;color:var(--brand)}.rot b{display:inline-block;font-weight:inherit;background:linear-gradient(transparent 78%,#e9dcfd 78%,#e9dcfd 94%,transparent 94%)}
 .hero .lead strong{color:var(--ink,#1c1530)}
 .hero .wrap>.cta{animation-delay:.42s}.hero .wrap>.mq{animation-delay:.56s}
@@ -526,7 +528,7 @@ const popList=v=>{const c=cmatch(v),f=match(v);
  return (c.length?`<div class="lb">What MaiNDS measures</div><div class="grp">${c.map(k=>`<button class="chip" data-cond="${k}">${CONDS[k][2]?'<i></i>':''}${CONDS[k][0]}</button>`).join('')}</div>`:'')
   +(f.length?`<div class="lb">Or how you've been feeling</div><div class="grp">${f.map(k=>`<button class="chip" data-feel="${k}">${FEEL[k][0]}</button>`).join('')}</div>`:'')};
 const PLANS=['Aetna','Anthem Blue Cross','Blue Shield of California','Cigna','Health Net','Kaiser Permanente','UnitedHealthcare','Medi-Cal','Medicare'];
-const TOTAL=128,FREE=10,MINS=34,PRICE=40,NEED=15;
+const TOTAL=128,MINS=34,PRICE=40;
 const QS=[
  ['Emotion','felt sad, empty or down for most of the day?'],
  ['Emotion','lost interest in things you used to enjoy?'],
@@ -542,7 +544,7 @@ const QS=[
  ['Functioning','pulled away from friends or family?'],
  ['Thought','found it hard to concentrate or make decisions?'],
  ['Behavior','used alcohol or drugs to cope with how you feel?']];
-const qAt=n=>n<=FREE?QS[n-1]:QS[FREE+(n-FREE-1)%(QS.length-FREE)];
+const qAt=n=>QS[(n-1)%QS.length];
 const FREQ=['Never','Rarely','Sometimes','Often','Almost always'];
 const ANA=[
  {n:'Emotion',l:'Moderate',c:'mo',open:1,
@@ -569,8 +571,7 @@ const D=[
  {n:'Jordan Reyes, PMHNP-BC',s:'Jordan Reyes',r:'Psychiatric nurse practitioner',i:'JR',c:'b',cred:'Board-certified PMHNP',focus:'Depression, anxiety, trauma, sleep',lang:'English, Spanish',fee:39,len:'30 min',exp:'8 years in practice',edu:'MSN · Board-certified PMHNP',appr:'Medication management and supportive check-ins',why:'Your results show moderate emotional symptoms. Jordan treats depression, anxiety and trauma, and has openings this week.',bio:'I work with adults dealing with anxiety, low mood and the after-effects of hard experiences. I keep things practical and move at your pace.',rate:'4.8',rc:24,rv:'Easy to talk to and very clear about next steps. I had a prescription the same day.',rn:'Marco D.'}];
 const st={feel:'',concern:'Not sure yet',qn:1,ans:{},acct:false,after:'checkout',paid:false,finished:false,booked:false,email:'alex.morgan@example.com',doc:0,slot:'',ins:"I'm paying for myself",name:'Alex',last:'Morgan'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('newco_st')||'{}'))}catch(e){}
-const freeScore=()=>{let t=0;for(let k=1;k<=FREE;k++)t+=st.ans[k]||0;return t};
-const answered=()=>(!st.paid&&st.qn>=FREE)?FREE:Math.max(0,Math.min(st.qn,TOTAL)-1);
+const answered=()=>st.paid?Math.max(0,Math.min(st.qn,TOTAL)-1):0;
 const save=()=>{try{localStorage.setItem('newco_st',JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days=()=>{const out=[],d=new Date();while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(new Date(d))}return out};
@@ -584,12 +585,12 @@ const opts=(arr,sel)=>arr.map(o=>`<option${o===sel?' selected':''}>${o}</option>
 const resultCard=`<div class="card"><div class="k">Your MaiNDS™ results · Emotion</div><div class="lvl" style="margin-top:4px">Moderate</div><div class="meter"><i style="left:55%"></i></div><div class="scale"><span>Normal</span><span>Mild</span><span>Moderate</span><span>Severe</span></div></div>`;
 const cardPay=(amt,act)=>`<div class="pay"><button class="btn full black" data-act="${act}">Express checkout</button><div class="note" style="text-align:center">or pay with card</div>
 <div class="fake"><span>Card number</span><span>1234 1234 1234 1234</span></div><div class="row2"><div class="fake"><span>Expiry</span><span>MM / YY</span></div><div class="fake"><span>CVC</span><span>123</span></div></div>
-<button class="btn full" data-act="${act}">Pay $${amt}</button><p class="note" style="text-align:center">Secure payment by Stripe. You'll get an itemized receipt for insurance.</p></div>`;
+<button class="btn full" data-act="${act}">Pay $${amt}</button><p class="note" style="text-align:center">Secure payment by Stripe. You'll get an itemized receipt.</p></div>`;
 const MIC='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
 const HANG='<svg viewBox="0 0 24 24" width="16" height="16"><path fill="#fff" d="M3 13.6c5-4.3 13-4.3 18 0l-2 2.9-3.4-1.1v-2.3a12 12 0 0 0-7.2 0v2.3L5 16.5z"/></svg>';
 const ART=[
  `<span class="num">01</span><div class="ui">
-<div class="uh"><span>Question 3 of ${FREE}</span><span class="free">Free</span></div><div class="ubar"><i style="width:24%"></i></div>
+<div class="uh"><span>Question 3 of ${TOTAL}</span></div><div class="ubar"><i style="width:24%"></i></div>
 <p class="uq">How often have you felt down lately?</p>
 <div class="uo">Not at all</div><div class="uo on"><span class="rd"></span>Several days</div><div class="uo">Nearly every day</div></div>
 <span class="fchip f1">${ic('lock')}Private & secure</span>`,
@@ -606,27 +607,27 @@ const V={
 home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i></i></div><div class="wrap">
 <div class="eyebrow">Psychiatric care, assessment first</div>
 <h1>See the right psychiatrist<br>for <span class="rot"><b data-i="0">depression</b></span></h1>
-<div class="ffl"><span>Faster, for less.</span></div>
-<p class="lead">One medical-grade assessment, then a psychiatrist matched to your results. Most people start treatment within 48 hours.</p>
-<div class="cta"><button class="btn big" data-act="fresh">Try it free</button><span class="k">${FREE} questions · about 2 minutes · no sign-up</span></div>
+<div class="ffl"><span>Better matched, for less.</span></div>
+<p class="lead">Take one medical-grade assessment and we send your results to a psychiatrist matched to you. Prefer to skip it? Booking a psychiatrist is always free.</p>
+<div class="cta two2"><button class="btn big" data-act="fresh">Start assessment</button><button class="btn big line" data-go="doctors">Browse psychiatrists</button><span class="k">Assessment $${PRICE}, one time · Booking is always free</span></div>
 </div></section>
 <section class="trust"><div class="wrap trustin"><span>${ic('doc')}MaiNDS™ by MedLink Global</span><span>${ic('check')}Validated in Frontiers in Psychology</span><span>${ic('check')}Aligned with DSM-5</span><span>${ic('shield')}Board-certified psychiatric clinicians</span></div></section>
-<section class="sec" id="value"><div class="wrap"><div class="shead"><div class="eyebrow">Why it works</div><h2>Faster, more accurate, and a fraction of the cost.</h2><p>One assessment does the work of several clinic visits, so your psychiatrist starts with the full picture and you skip the wait.</p></div>
-<div class="num4"><div><b>48h</b><span>to see a psychiatrist and start medication</span></div><div><b>$${PRICE}</b><span>for the full assessment, vs $100–200 at a clinic</span></div><div><b>&lt;$50</b><span>online psychiatrist visit, paid after the visit</span></div><div><b>27</b><span>clinical and supplemental scales in one assessment</span></div></div></div></section>
+<section class="sec" id="value"><div class="wrap"><div class="shead"><div class="eyebrow">Why it works</div><h2>More accurate care, for a fraction of the cost.</h2><p>One assessment covers what usually takes several clinic visits, and your psychiatrist gets the results before you meet.</p></div>
+<div class="num4"><div><b>$0</b><span>to book a psychiatrist, with or without the assessment</span></div><div><b>$${PRICE}</b><span>for the full assessment, vs $100–200 at a clinic</span></div><div><b>&lt;$50</b><span>online psychiatrist visit, paid after the visit</span></div><div><b>27</b><span>clinical and supplemental scales in one assessment</span></div></div></div></section>
 <section class="sec" id="how" style="background:var(--soft)"><div class="wrap"><h2>How it works</h2><div class="steps">
-<div class="step"><div class="art">${ART[0]}</div><span class="tag2">Free</span><h3>Take the free pre-check</h3><p>${FREE} questions, about 2 minutes. We tell you right away if you should see a psychiatrist. If not, you're done.</p></div>
-<div class="step"><div class="art">${ART[1]}</div><span class="tag2">$${PRICE}</span><h3>Finish the full assessment</h3><p>Get a summary for you and a professional report for your psychiatrist, ready to send to any clinic.</p></div>
-<div class="step"><div class="art">${ART[2]}</div><span class="tag2">Under $50 · pay after</span><h3>See a psychiatrist in 48h</h3><p>Book a video visit with no upfront payment. Pay your psychiatrist after the visit.</p></div>
-</div><div class="center"><button class="btn" data-act="fresh">Try it free</button></div></div></section>
+<div class="step"><div class="art">${ART[0]}</div><span class="tag2">$${PRICE} · one time</span><h3>Take the assessment</h3><p>About ${MINS} minutes, at your own pace. You pay once, before you start.</p></div>
+<div class="step"><div class="art">${ART[1]}</div><span class="tag2">Included</span><h3>Get two reports</h3><p>A summary for you and a professional report for your psychiatrist, ready to send to any clinic.</p></div>
+<div class="step"><div class="art">${ART[2]}</div><span class="tag2">Free to book · pay after</span><h3>See your psychiatrist</h3><p>Book a video visit with the psychiatrist matched to you. Pay them after the visit.</p></div>
+</div><div class="center"><button class="btn" data-act="fresh">Start assessment</button><p class="fine">Or <button class="link" style="padding:0" data-go="doctors">book a psychiatrist for free</button> without the assessment.</p></div></div></section>
 <section class="sec band"><div class="wrap bandin"><div><div class="eyebrow" style="color:#c4b5fd">Two reports, one assessment</div><h2>A report your psychiatrist can act on.</h2><p>Quick quizzes check one condition at a time. MaiNDS™ looks across emotion, behavior, thought and functioning, then turns your answers into two reports.</p>
 <ul><li>You get a clear summary in plain language</li><li>Your psychiatrist gets a professional report, like a prescribing guide</li><li>Send it to any clinic, online or in person</li></ul></div>
 <div class="mock" aria-hidden="true">${resultCard}<div class="card crep"><div class="ah"><div class="k">MaiNDS™ clinical report · For your psychiatrist</div></div>
 <div class="crow"><span>Global severity</span><b>T 66 · Moderate</b></div><div class="crow"><span>Leading scales</span><b>Depression 68 · Anxiety 66</b></div><div class="crow"><span>Risk screen</span><b class="okc">No current risk</b></div><div class="crow"><span>Treatment notes</span><b>Considerations and follow-up questions</b></div></div></div></div></section>
-<section class="sec cost" id="why"><div class="wrap"><div class="shead"><div class="eyebrow">Why NewCo</div><h2>Professional care, without the clinic price or wait.</h2><p>You only pay us for the assessment. Your visit is paid to your psychiatrist, after you've seen them.</p></div>
+<section class="sec cost" id="why"><div class="wrap"><div class="shead"><div class="eyebrow">Why NewCo</div><h2>Professional care, without the clinic price.</h2><p>You pay us once for the assessment. Your visit is paid to your psychiatrist, after you've seen them.</p></div>
 <div class="cmpw"><table class="cmp big"><thead><tr><th></th><th>Going straight to a clinic</th><th class="us">With NewCo</th></tr></thead><tbody>
 <tr><td>Assessment</td><td>$100–200</td><td class="us">$${PRICE}</td></tr>
 <tr><td>Psychiatrist visit</td><td>Often hundreds, paid upfront</td><td class="us">Under $50, paid after your visit</td></tr>
-<tr><td>Time to treatment</td><td>Weeks to months</td><td class="us">Usually within 48 hours</td></tr>
+<tr><td>First visit</td><td>Starts from scratch</td><td class="us">Starts with your full results</td></tr>
 <tr><td>Report</td><td>Depends on the clinic</td><td class="us">Professional report, ready to send to any clinic</td></tr>
 <tr class="tot"><td>Typical total</td><td>Several hundred dollars</td><td class="us">Under $90</td></tr></tbody></table></div>
 <div class="feat" style="margin-top:28px">
@@ -634,15 +635,15 @@ home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i>
 <div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Medical-grade assessment</b><p>MaiNDS™ is validated in peer-reviewed research and aligned with DSM-5.</p><span class="pf">Clinic-ready report</span></div>
 <div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11"/></svg></span><b>No upfront visit fee</b><p>Book now and pay your psychiatrist after the visit, in clinic or by secure link.</p><span class="pf">Pay after</span></div>
 <div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Your consent first</b><p>Your report goes to your psychiatrist only if you say yes.</p><span class="pf">You decide</span></div></div></div></section>
-<section class="sec" id="stories" style="padding-top:0"><div class="wrap"><div class="shead"><div class="eyebrow">Patient stories</div><h2>From first check to medication in 48 hours</h2><p>Faster and cheaper than going straight to a clinic.</p></div><div class="stories">
-<div class="qc qa"><span class="tg">$40 instead of $180</span><q>A clinic quoted me $180 for an evaluation and a six-week wait. Here the assessment was $40, I saw a psychiatrist two days later and picked up my prescription that evening.</q><div class="who"><i>DL</i><div>Daniel L.<small>Patient, from Sacramento</small></div></div></div>
-<div class="smid"><div class="sph" role="img" aria-label="A clinician reviewing a MaiNDS report on a tablet"><span>MaiNDS report ready</span></div><div class="sst"><div class="vs"><span>Going to a clinic · weeks and $300+</span></div><div><b>48h</b><p>from assessment to medication</p></div></div></div>
-<div class="qc qb"><span class="tg">Treatment in 2 days</span><q>The free pre-check told me in two minutes that I should see someone. My psychiatrist had already read my report, so we agreed on a plan in one visit. Under $90 all in.</q><div class="who"><i>MR</i><div>Maya R.<small>Patient, from Austin</small></div></div></div>
+<section class="sec" id="stories" style="padding-top:0"><div class="wrap"><div class="shead"><div class="eyebrow">Patient stories</div><h2>Care that starts with the full picture</h2><p>For less than going straight to a clinic.</p></div><div class="stories">
+<div class="qc qa"><span class="tg">$40 instead of $180</span><q>A clinic quoted me $180 for an evaluation. Here the assessment was $40, and my psychiatrist already knew my history when we met.</q><div class="who"><i>DL</i><div>Daniel L.<small>Patient, from Sacramento</small></div></div></div>
+<div class="smid"><div class="sph" role="img" aria-label="A clinician reviewing a MaiNDS report on a tablet"><span>MaiNDS report ready</span></div><div class="sst"><div class="vs"><span>Clinic evaluation · $100–200</span></div><div><b>$${PRICE}</b><p>for the full MaiNDS™ assessment</p></div></div></div>
+<div class="qc qb"><span class="tg">A plan in one visit</span><q>My psychiatrist had already read my report, so we didn't start from zero. We agreed on a plan in one visit. Under $90 all in.</q><div class="who"><i>MR</i><div>Maya R.<small>Patient, from Austin</small></div></div></div>
 </div><p class="snote">Sample stories for this demo. Individual results vary.</p></div></section>
 <section class="sec" id="faq" style="background:var(--soft)"><div class="wrap faq"><h2>Questions</h2>
 <details><summary>What is MaiNDS?</summary><p>MaiNDS™ is a medical-grade psychiatric assessment by MedLink Global. It measures emotion, behavior, thought and functioning with 13 clinical scales and 14 supplemental scales. It is validated in peer-reviewed research published in Frontiers in Psychology.</p></details>
-<details><summary>What does the free pre-check tell me?</summary><p>${FREE} questions, about 2 minutes. It shows whether your symptoms are strong enough that you should see a psychiatrist. If not, you're done and pay nothing.</p></details>
-<details><summary>What does the $${PRICE} include?</summary><p>The full assessment, a summary for you, and a professional report for your psychiatrist that you can send to any clinic. It also includes matching you with a psychiatrist.</p></details>
+<details><summary>Do I have to take the assessment?</summary><p>No. You can book a psychiatrist for free without it. The assessment is optional. It gives your psychiatrist your full results before your first visit.</p></details>
+<details><summary>What does the $${PRICE} include?</summary><p>A one-time fee for the full MaiNDS™ assessment: a summary for you, a professional report for your psychiatrist, and matching. It is not a visit or booking fee. It's self-pay and may not be covered by insurance. You'll get an itemized receipt.</p></details>
 <details><summary>Do I pay for the visit upfront?</summary><p>No. Booking is free. You pay your psychiatrist after the visit, in clinic or by a secure link they send. Online visits are usually under $50.</p></details>
 <details><summary>Where can I see a psychiatrist?</summary><p>Online visits are available in every state. In-person visits are currently available in California only.</p></details>
 <details><summary>Is my result a diagnosis?</summary><p>No. It shows how strongly symptoms are showing up. Only your psychiatrist can diagnose and prescribe.</p></details>
@@ -650,79 +651,58 @@ home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i>
 
 scale:()=>`<div class="flow wide scl">${top(4,'home')}
 <div class="sgrid"><div class="sleft">
-<div class="eyebrow" style="margin-bottom:8px">Free pre-check</div>
-<h2 style="margin:0 0 18px">Start with a quick pre-check${SCN[st.concern]?` for ${SCN[st.concern]}`:''}</h2>
+<div class="eyebrow" style="margin-bottom:8px">Assessment</div>
+<h2 style="margin:0 0 18px">Get assessed, then matched${SCN[st.concern]?` for ${SCN[st.concern]}`:''}</h2>
 <div class="k">Psychiatric assessment by MedLink Global</div><div class="mname"><h3 style="font-size:34px;margin:4px 0 12px">MaiNDS™</h3></div>
 <div class="badges"><span class="badge">Medical-grade</span><span class="badge">Validated in peer-reviewed research</span><span class="badge">Aligned with DSM-5</span></div>
-<p style="font-size:17px;color:#3e3552">${FREE} quick questions from MaiNDS™. In about 2 minutes you'll get a first read on how you're doing. If it looks serious, we'll take it from there.</p>
-${SC[st.concern]?`<div class="mt"><span class="lab">Scales that measure ${SCN[st.concern]}</span>${SC[st.concern].map((x,i)=>`<span class="sc${i===0?' on':''}">${x}</span>`).join('')}<span class="sc more">+ ${13-SC[st.concern].length} more</span></div>`:''}
-<h3 style="margin:26px 0 12px;font-size:17px">After the check</h3>
-<div class="outc"><div><b>You're likely fine</b><p>You're all set. Nothing to pay, no sign-up.</p></div><div class="need"><b>You may need care</b><p>We'll guide you through the full assessment and match you with a psychiatrist.</p></div></div>
+<p style="font-size:17px;color:#3e3552">${TOTAL} questions, about ${MINS} minutes. Your results go to a psychiatrist matched to you, so your first visit starts with the full picture.</p>
+<h3 style="margin:26px 0 12px;font-size:17px">What you get</h3>
+<div class="outc"><div><b>For you</b><p>A clear summary of your results, in plain language.</p></div><div class="need"><b>For your psychiatrist</b><p>A professional report with scored scales and treatment notes. Send it to any clinic.</p></div></div>
+<div class="ifcare"><div class="k">Good to know</div><ul><li>One-time fee for the assessment. Not a visit or booking fee.</li><li>Self-pay. It may not be covered by insurance. You get an itemized receipt.</li><li>Booking a psychiatrist is always free. You pay them after your visit.</li></ul></div>
 </div>
-<div class="panel startc"><div class="sfree"><span class="tag">Free</span><div class="big">${FREE} questions · about 2 min</div><div class="k">No sign-up needed</div></div>
-<button class="btn big full" style="margin-top:20px" data-act="begin">Start pre-check</button>
-<div class="ifcare"><div class="k">If you need care</div><ul><li>Full assessment and professional report</li><li>A psychiatrist matched to your results</li></ul></div></div>
+<div class="panel startc"><div class="sfree"><span class="tag">One time</span><div class="big" style="font-size:34px;margin:10px 0 0">$${PRICE}</div><div class="k">Full assessment · two reports · matching</div></div>
+<button class="btn big full" style="margin-top:20px" data-act="begin">Continue</button>
+<p class="fine">Save and continue anytime.</p>
+<div class="ifcare"><div class="k">Rather skip it?</div><p style="margin:6px 0 0;font-size:14px"><button class="link" style="padding:0" data-go="doctors">Book a psychiatrist for free</button></p></div></div>
 </div></div>`,
 
-test:()=>{const n=st.qn,[s,t]=qAt(n),free=n<=FREE;
+doctors:()=>`<div class="flow wide">${top(30,'home')}
+<div class="k">Free to book · pay after your visit</div><h2 style="margin:6px 0 6px">Book a psychiatrist</h2><p class="sub" style="margin:0 0 22px">Board-certified psychiatric clinicians, online video visits. No assessment needed.</p>
+<div class="dlist">${D.map((d,i)=>`<div class="panel dcard">${avatar(d,'lg')}<div class="dinfo"><h3>${d.n}</h3><div class="k">${d.r} · ${d.exp}</div><p>Treats ${d.focus.toLowerCase()}</p><div class="k">${ic('vid')} Video · ${d.len} · $${d.fee}, paid after your visit</div></div><button class="btn" data-pick="${i}">See times</button></div>`).join('')}</div>
+<p class="fine" style="margin-top:18px">Want your psychiatrist to start with your full results? <button class="link" style="padding:0" data-act="fresh">Add the MaiNDS™ assessment</button></p></div>`,
+
+test:()=>{const n=st.qn,[s,t]=qAt(n);
  return `<div class="flow">${top(n/TOTAL*100,'tback')}
-<div class="ml"><div class="mlhead"><span>MaiNDS™ · ${s}${free?'<span class="freetag">Free</span>':''}</span><span>Question ${n} of ${TOTAL}</span></div><div class="mlbody">
+<div class="ml"><div class="mlhead"><span>MaiNDS™ · ${s}</span><span>Question ${n} of ${TOTAL}</span></div><div class="mlbody">
 <div class="k" style="margin-bottom:6px">In the past two weeks, how often have you…</div><h2 style="font-size:26px;margin-bottom:20px">${t}</h2>
 <div class="opts" style="margin:0">${FREQ.map((f,i)=>`<button class="opt" data-a="${i}">${f}</button>`).join('')}</div></div></div>
 <p class="note" style="margin-top:14px">If you're thinking about harming yourself, call or text 988 now.</p>
-<p style="display:flex;gap:20px;flex-wrap:wrap"><button class="link" data-act="pause">Save and continue later</button>${n>FREE&&n<TOTAL?'<button class="link" style="color:var(--muted);font-weight:500" data-act="skipend">Skip to last question (demo)</button>':''}</p></div>`},
+<p style="display:flex;gap:20px;flex-wrap:wrap"><button class="link" data-act="pause">Save and continue later</button>${n<TOTAL?'<button class="link" style="color:var(--muted);font-weight:500" data-act="skipend">Skip to last question (demo)</button>':''}</p></div>`},
 
-unlock:()=>`<div class="flow">${top(FREE/TOTAL*100,'uback')}
-<div class="k">Pre-check complete</div><h2 style="margin-top:6px">We recommend seeing a psychiatrist</h2>
-<p class="sub">Your answers show symptoms often enough that a professional evaluation would help. The next step is the full assessment. Then we match you with a psychiatrist.</p>
-<div class="panel tri"><div class="ah"><div><div class="k">Your pre-check</div><div class="lvl" style="margin-top:2px">Needs follow-up</div></div><span class="lv mo">See a psychiatrist</span></div><div class="meter"><i style="left:62%"></i></div><div class="scale"><span>Fine</span><span>Mild</span><span>Needs follow-up</span><span>Urgent</span></div></div>
-<h3 style="margin:28px 0 12px">What you get for $${PRICE}</h3>
-<div class="two"><div class="panel"><div class="k">For you</div><b>A clear summary</b><p>What's going on and how strong it is, in plain language.</p></div><div class="panel"><div class="k">For your psychiatrist</div><b>A professional report</b><p>Scored scales, risk screen and treatment notes, like a prescribing guide. Send it to any clinic.</p></div></div>
-<table class="cmp"><thead><tr><th></th><th>Going straight to a clinic</th><th class="us">With NewCo</th></tr></thead><tbody>
-<tr><td>Assessment</td><td>$100–200</td><td class="us">$${PRICE}</td></tr>
-<tr><td>Visit</td><td>Often hundreds, paid upfront</td><td class="us">Under $50, paid after the visit</td></tr>
-<tr><td>Time to treatment</td><td>Weeks to months</td><td class="us">Usually within 48 hours</td></tr></tbody></table>
-<div class="panel"><div class="price"><div><h3>Full MaiNDS™ assessment</h3><div class="k">The only payment to NewCo. Booking your psychiatrist is free.</div></div><strong>$${PRICE}</strong></div>
-<button class="btn full" style="margin-top:16px" data-act="toPay">Continue for $${PRICE}</button>
-<p style="text-align:center;margin-top:8px"><button class="link" style="color:var(--muted);font-weight:500" data-act="toLater">Not now</button></p></div></div>`,
-
-clear:()=>`<div class="flow"><div class="done"></div><div class="k">Pre-check complete</div><h2 style="margin-top:6px">Good news: no need to see a psychiatrist right now</h2>
-<p class="sub">Your answers don't show symptoms strong enough to need psychiatric care at this point. There's nothing to pay.</p>
-<div class="panel" style="margin:22px 0"><h3>Keep feeling your best</h3><ul class="list"><li>Keep a regular sleep schedule</li><li>Stay active and spend time outside</li><li>Talk to people you trust when things feel heavy</li><li>Take the free pre-check again if things change</li></ul></div>
-<div class="info">If you're struggling right now, call or text 988 anytime. It's free and confidential.</div>
-<p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-act="restart">Back to home</button></p></div>`,
-
-later:()=>`<div class="flow"><div class="done"></div><h2>Your progress is saved</h2>
-<p class="sub">You finished the free pre-check. We sent a link to <b>${esc(st.email)}</b> so you can pick up where you left off.</p>
-<div class="panel" style="margin:22px 0"><h3>When you're ready</h3><ul class="list"><li>Finish the remaining ${TOTAL-FREE} questions, about ${MINS-2} minutes</li><li>See your full results</li><li>Get matched with a psychiatric clinician</li></ul>
-<button class="btn full" style="margin-top:18px" data-go="checkout">Continue for $${PRICE}</button></div>
-<div class="info">If you're struggling right now, call or text 988 anytime. It's free and confidential.</div>
-<p style="margin-top:18px"><button class="btn line" data-go="account">Go to my dashboard</button></p></div>`,
-
-signup:()=>{const save=st.after==='later';return `<div class="flow">${top(FREE/TOTAL*100,'toUnlock')}
-<h2>${save?'Save your progress':'Create your account'}</h2>
-<p class="sub">${save?`Create an account and we'll email you a link to continue from question ${FREE+1}.`:`Your answers, report and receipts are kept in your account. Next, you'll pay $${PRICE}.`}</p>
+signup:()=>{const bk=st.after==='book';return `<div class="flow">${top(bk?90:6,'toUnlock')}
+<h2>Create your account</h2>
+<p class="sub">${bk?'Create an account to confirm your visit. Nothing to pay now.':`Your report and receipts are kept in your account. Next, you'll pay $${PRICE} for the assessment.`}</p>
 <div class="sso"><button class="btn line full" data-act="sso"><b class="gl">G</b>Continue with Google</button><button class="btn line full" data-act="sso"><svg class="apl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#000" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>Continue with Apple</button></div>
 <div class="or"><span>or with email</span></div>
 <form id="sf"><div class="f"><label for="se">Email</label><input id="se" type="email" autocomplete="off" value="${esc(st.email)}" required></div>
 <div class="f"><label for="sp">Password</label><input id="sp" type="password" autocomplete="new-password" value="demo-pass-1" required></div>
 <label class="check"><input id="sc" type="checkbox" checked required><span>I agree to the Terms of Use and Privacy Policy, and consent to NewCo keeping my health information to provide care.</span></label>
-<button class="btn full" style="margin-top:16px">${save?'Save and email me a link':'Create account and continue'}</button></form>
+<button class="btn full" style="margin-top:16px">Create account and continue</button></form>
 <p class="fine">Already have an account? <button class="link" style="padding:0" data-act="sso">Log in</button></p></div>`},
 
-checkout:()=>`<div class="flow">${top(FREE/TOTAL*100,'toUnlock')}<h2>Checkout</h2><div class="k" style="margin-top:4px">Signed in as ${esc(st.email)}</div>
-<div class="panel" style="margin-top:20px"><div class="price"><div><h3>Full MaiNDS™ assessment</h3><div class="k">${TOTAL-FREE} questions left · results · clinical report · matched clinician</div></div><strong>$${PRICE}</strong></div>${cardPay(PRICE,'pay')}</div></div>`,
+checkout:()=>`<div class="flow">${top(8,'toUnlock')}<h2>Checkout</h2><div class="k" style="margin-top:4px">Signed in as ${esc(st.email)}</div>
+<div class="panel" style="margin-top:20px"><div class="price"><div><h3>Full MaiNDS™ assessment</h3><div class="k">${TOTAL} questions · results · clinical report · matched psychiatrist</div></div><strong>$${PRICE}</strong></div><p class="fine" style="text-align:left;margin:10px 0 0">One-time assessment fee. Not a visit or booking fee. Self-pay.</p>${cardPay(PRICE,'pay')}</div></div>`,
 
 booking:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Booking your visit…</h3></div>`,
 
 paying:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Confirming payment…</h3></div>`,
 
-profile:()=>`<div class="flow">${top(FREE/TOTAL*100,'none')}
+profile:()=>`<div class="flow">${top(10,'none')}
 <div class="k">Payment confirmed</div><h2 style="margin-top:6px">A few details before you continue</h2><p class="sub">Your clinical report needs these. We keep them private.</p>
 <form id="pf" style="margin-top:22px"><div class="row2"><div class="f"><label for="fn">Legal first name</label><input id="fn" type="text" autocomplete="off" value="Alex" required></div><div class="f"><label for="ln">Legal last name</label><input id="ln" type="text" autocomplete="off" value="Morgan" required></div></div>
 <div class="row2"><div class="f"><label for="dob">Date of birth</label><input id="dob" type="text" autocomplete="off" value="04/18/1996" required></div><div class="f"><label for="sx">Sex assigned at birth</label><select id="sx"><option>Female</option><option>Male</option><option>Intersex</option><option>Prefer not to say</option></select></div></div>
 <div class="f"><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="off" value="(555) 014-2290" required></div>
-<button class="btn full" style="margin-top:6px">Continue to question ${FREE+1}</button></form></div>`,
+<button class="btn full" style="margin-top:6px">Start assessment</button></form></div>`,
 
 finishing:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Scoring your assessment…</h3><p class="sub">This takes a few seconds.</p></div>`,
 
@@ -774,29 +754,29 @@ ${grp('Behavior',[['Anger',55,'69th'],['Alcohol use',54,'66th'],['Impulsivity',5
 </div></div>`},
 
 account:()=>{const d=D[st.doc],today=fmt(new Date());
- const visit=st.booked?`<div class="k">Upcoming visit</div><div style="margin:12px 0 14px">${docCard(d)}</div><dl class="sum"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd><dt>Report</dt><dd>Shared with ${d.s}</dd></dl><div class="abtn"><button class="btn" disabled>Join video visit</button><button class="link" data-go="match">Reschedule</button></div><p class="fine" style="text-align:left">The join button opens 10 minutes before your visit.</p>`
+ const visit=st.booked?`<div class="k">Upcoming visit</div><div style="margin:12px 0 14px">${docCard(d)}</div><dl class="sum"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd>${st.finished?`<dt>Report</dt><dd>Shared with ${d.s}</dd>`:''}</dl><div class="abtn"><button class="btn" disabled>Join video visit</button><button class="link" data-go="match">Reschedule</button></div><p class="fine" style="text-align:left">The join button opens 10 minutes before your visit.</p>`
   :st.finished?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Book your first visit</h3><p style="margin:0 0 16px;color:#3e3552">You've been matched with ${d.s} based on your MaiNDS™ results.</p><button class="btn" data-go="match">See your clinician</button>`
   :st.paid?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Finish your assessment</h3><p style="margin:0 0 16px;color:#3e3552">You're on question ${Math.min(st.qn,TOTAL)} of ${TOTAL}. About ${Math.max(1,Math.round((TOTAL-st.qn)/TOTAL*MINS))} min left. Pick up right where you stopped.</p><button class="btn" data-act="resume">Continue assessment</button>`
-  :st.qn>=FREE?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Unlock your full assessment</h3><p style="margin:0 0 16px;color:#3e3552">You finished the ${FREE} free questions. Continue for $${PRICE} to answer the rest and get your full report and a matched clinician.</p><button class="btn" data-go="checkout">Continue for $${PRICE}</button>`
-  :`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Finish the free questions</h3><p style="margin:0 0 16px;color:#3e3552">You're on question ${st.qn} of ${FREE} free questions.</p><button class="btn" data-act="resume">Continue assessment</button>`;
+  :`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Book a psychiatrist</h3><p style="margin:0 0 16px;color:#3e3552">Booking is free. Add the MaiNDS™ assessment ($${PRICE}) if you'd like your psychiatrist to start with your full results.</p><div class="abtn"><button class="btn" data-go="doctors">Browse psychiatrists</button><button class="btn line" data-act="fresh">Start assessment</button></div>`;
  const report=st.finished?`<div class="ah"><div><div class="k">MaiNDS™ report · Completed ${today}</div><h3 style="margin:4px 0 0">Your results</h3></div><span class="tag">${st.booked?'Shared with '+d.s:'Private to you'}</span></div>
 <div style="margin-top:14px">${DOM.map(([n,l,p])=>`<div class="drow"><b>${n}</b><div class="meter sm"><i style="left:${p}%"></i></div><span>${l}</span></div>`).join('')}</div>
 <div class="abtn"><button class="btn line" data-go="results">View results</button><button class="btn line" data-act="pdf">Download report (PDF)</button></div>`
+  :!st.paid?`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 6px">Not started</h3><p class="fine" style="text-align:left;margin:0">Optional · $${PRICE} one time</p>`
   :`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 10px">In progress</h3><div class="bar"><i style="width:${Math.round(answered()/TOTAL*100)}%"></i></div><p class="fine" style="text-align:left">${answered()} of ${TOTAL} answered · your answers are saved</p>`;
  return `<div class="flow wide"><div class="acch"><span class="ava xl2">${ini()}</span><div style="flex:1"><div class="k">My dashboard</div><h2 style="margin:0">Hi, ${esc(st.name)}</h2><div class="k">${esc(st.name+' '+(st.last||''))} · ${esc(st.email)}</div></div><button class="link" data-act="logout">Log out</button></div>
 <div class="agrid"><div class="acol"><div class="panel">${visit}</div><div class="panel">${report}</div></div>
-<div class="acol"><div class="panel"><h3 style="margin:0 0 4px">Receipts</h3><p class="fine" style="text-align:left;margin:0 0 6px">Itemized receipts you can submit to your insurance.</p>
+<div class="acol"><div class="panel"><h3 style="margin:0 0 4px">Receipts</h3><p class="fine" style="text-align:left;margin:0 0 6px">Itemized receipts for your records.</p>
 ${st.paid?`<div class="rrow"><div><b>MaiNDS™ assessment</b><div class="k">${today} · Card ending 4242</div></div><div class="rr"><b>$${PRICE}</b><button class="link" data-act="pdf">Receipt</button></div></div>`:'<div class="rrow"><span class="k">No payments yet</span></div>'}
 </div>
 <div class="panel"><div class="ah"><h3 style="margin:0">Account details</h3><button class="link">Edit</button></div>
-<dl class="sum" style="margin-top:12px"><dt>Name</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>Email</dt><dd>${esc(st.email)}</dd><dt>State</dt><dd>California</dd><dt>Coverage</dt><dd>${esc(st.ins)}</dd><dt>Payment</dt><dd>${st.paid?'Card ending 4242':'Not added yet'}</dd></dl></div></div></div></div>`},
+<dl class="sum" style="margin-top:12px"><dt>Name</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>Email</dt><dd>${esc(st.email)}</dd><dt>State</dt><dd>California</dd><dt>Coverage</dt><dd>Self-pay</dd><dt>Payment</dt><dd>${st.paid?'Card ending 4242':'Not added yet'}</dd></dl></div></div></div></div>`},
 
 match:()=>{const d=D[st.doc];
  const stars='<span class="stars">'+'★★★★★'+'</span>';
- return `<div class="flow wide"><div class="k">Matched to your MaiNDS™ results</div><h2 style="margin:6px 0 22px">Your clinician</h2>
+ return `<div class="flow wide">${st.finished?'':top(60,'toDocs')}<div class="k">${st.finished?'Matched to your MaiNDS™ results':'Free to book · pay after your visit'}</div><h2 style="margin:6px 0 22px">${st.finished?'Your clinician':d.n}</h2>
 <div class="mgrid"><div class="mleft">
 <div class="panel prof"><div class="phead">${avatar(d,'xl')}<div><h3 class="pn">${d.n}</h3><div class="pr">${d.r}</div><div class="k">${d.cred}</div><div class="pmeta"><span>${ic('vid')} Video visits</span><span>Psychiatry</span><span>${d.exp}</span></div></div></div>
-<div class="why"><div class="wk">Why we matched you</div><p>${d.why}</p></div>
+${st.finished?`<div class="why"><div class="wk">Why we matched you</div><p>${d.why}</p></div>`:''}
 <div class="rate"><div class="rs"><b>${d.rate}</b>${stars}<small>${d.rc} reviews</small></div><div class="rq"><p>“${d.rv}”</p><small>${d.rn} · Verified patient</small></div></div></div>
 <div class="panel"><h3 style="margin:0 0 8px">About</h3><p style="margin:0 0 18px;color:#3e3552">${d.bio}</p>
 <dl class="sum dl2"><dt>Treats</dt><dd>${d.focus}</dd><dt>Approach</dt><dd>${d.appr}</dd><dt>Languages</dt><dd>${d.lang}</dd><dt>Education</dt><dd>${d.edu}</dd><dt>Experience</dt><dd>${d.exp}</dd></dl></div>
@@ -806,22 +786,22 @@ match:()=>{const d=D[st.doc];
 ${SLOTS.map(s=>`<div style="margin-top:12px"><div class="k">${s.d}</div><div class="slots" style="margin-top:6px">${s.t.map(t=>{const id=s.d+' · '+t;return `<button class="slot${st.slot===id?' on':''}" data-slot="${id}">${t}</button>`}).join('')}</div></div>`).join('')}
 <button class="btn full" style="margin-top:22px" data-go="book" ${st.slot?'':'disabled'}>Continue</button>
 <p class="fine">Book free · Pay after your visit · Free to reschedule up to 24h before</p>
-<p style="text-align:center;margin:6px 0 0"><button class="link" data-act="swap">${st.doc?'Back to '+D[0].s:'Not the right fit? See another clinician'}</button></p></div>
+<p style="text-align:center;margin:6px 0 0">${st.finished?`<button class="link" data-act="swap">${st.doc?'Back to '+D[0].s:'Not the right fit? See another clinician'}</button>`:'<button class="link" data-go="doctors">See all psychiatrists</button>'}</p></div>
 </div></div>`},
 
 book:()=>{const d=D[st.doc];
  return `<div class="flow">${top(90,'toMatch')}<h2>Confirm your visit</h2>
 <div class="panel" style="margin:20px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>Patient</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd></dl></div>
 <div class="info" style="margin-bottom:16px">No payment now. You pay ${d.s} after your visit, at the clinic or by a secure link they send.</div>
-<label class="check"><input id="ok" type="checkbox" checked><span>Share my MaiNDS™ report with ${d.s} so they can prepare for my visit.</span></label>
+${st.finished?`<label class="check"><input id="ok" type="checkbox" checked><span>Share my MaiNDS™ report with ${d.s} so they can prepare for my visit.</span></label>`:''}
 <div id="payb" style="margin-top:18px"><button class="btn full" data-act="book">Book visit</button><p class="fine">Free to cancel or reschedule up to 24h before.</p></div></div>`},
 
 done:()=>{const d=D[st.doc];
  return `<div class="flow"><div class="done"></div><h2>You're booked, ${esc(st.name)}</h2><p class="sub">We sent a confirmation to your email. Nothing to pay until after your visit.</p>
 <div class="panel" style="margin:22px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · link in your email</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd></dl></div>
-<h3>What happens next</h3><ol class="next"><li>${d.s} reads your MaiNDS™ report before the visit.</li><li>Join from the link in your email. Check your camera a few minutes early.</li><li>If medication is prescribed, it's sent to the pharmacy you choose.</li></ol>
+<h3>What happens next</h3><ol class="next"><li>${st.finished?`${d.s} reads your MaiNDS™ report before the visit.`:'Think about what you want to talk about: how you have been feeling, and for how long.'}</li><li>Join from the link in your email. Check your camera a few minutes early.</li><li>If medication is prescribed, it's sent to the pharmacy you choose.</li></ol>
 <div class="info" style="margin-top:22px">Need to reschedule or cancel? Call the practice at (555) 013-4400 or reply to your confirmation email.</div>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my dashboard</button><button class="btn line" data-go="results">View my results</button></div></div>`}
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my dashboard</button>${st.finished?'<button class="btn line" data-go="results">View my results</button>':''}</div></div>`}
 };
 
 let pxStop=null;
@@ -850,7 +830,7 @@ const NAVH='<button class="nl hide" data-scroll="how">How it works</button><butt
 const initReveal=()=>{
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
-  const b=el.querySelector&&el.querySelector('.sst b');if(b&&!b.dataset.done){b.dataset.done=1;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(48*(1-Math.pow(1-k,3)))+'h';if(k<1)requestAnimationFrame(tick)};b.textContent='0h';requestAnimationFrame(tick)}
+  const b=el.querySelector&&el.querySelector('.sst b[data-n]');if(b&&!b.dataset.done){b.dataset.done=1;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(48*(1-Math.pow(1-k,3)))+'h';if(k<1)requestAnimationFrame(tick)};b.textContent='0h';requestAnimationFrame(tick)}
  }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
  ['#value .num4>div','#how h2','#how .step','#how .center','.bandin>div','#why .shead','#why .cmpw','#why .fc','#stories .shead','#stories .stories>*','#stories .snote','#faq h2','#faq details'].forEach(sel=>
   document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*0.09).toFixed(2)+'s');io.observe(el)}));
@@ -858,12 +838,12 @@ const initReveal=()=>{
 const signupDone=()=>{st.acct=true;go(st.after||'checkout')};
 const render=()=>{
  let h=location.hash.slice(1);if(!V[h]||h==='paying'||h==='finishing')h='home';
- if((h==='test'||h==='profile')&&!st.paid&&st.qn>FREE)st.qn=FREE;
+ if(h==='test'&&!st.paid)h='scale';
  if(h==='book'&&!st.slot)st.slot=SLOTS[0].d+' · '+SLOTS[0].t[1];
  app.innerHTML=V[h]();if(h==='home')initReveal();
  save();nav.innerHTML=(h==='home'||h==='account')?(st.acct?NAVHI():NAVH):NAVF;document.body.classList.toggle('inflow',h!=='home'&&h!=='account');
  const pf=document.getElementById('pf');
- if(pf)pf.addEventListener('submit',e=>{e.preventDefault();st.name=document.getElementById('fn').value.trim()||'there';st.last=document.getElementById('ln').value.trim();st.qn=FREE+1;go('test')});
+ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();st.name=document.getElementById('fn').value.trim()||'there';st.last=document.getElementById('ln').value.trim();st.qn=1;go('test')});
  const sf=document.getElementById('sf');
  if(sf)sf.addEventListener('submit',e=>{e.preventDefault();st.email=document.getElementById('se').value.trim()||st.email;signupDone()});
  const ok=document.getElementById('ok');
@@ -892,29 +872,27 @@ document.addEventListener('click',e=>{
  if(ds.feel){const f=FEEL[+ds.feel];toScale(f[0],f[1]);return}
  if(ds.cond){const c=CONDS[+ds.cond];toScale('',c[0]);st.concern=c[0];return}
  if(ds.concern){toScale('',ds.concern);return}
+ if(ds.pick!==undefined){st.doc=+ds.pick;st.slot='';go('match');return}
  if(ds.a!==undefined){st.ans[st.qn]=+ds.a;t.classList.add('on');setTimeout(()=>{
-   if(st.qn===FREE&&!st.paid){go(freeScore()>=NEED?'unlock':'clear');return}
    if(st.qn>=TOTAL){st.finished=true;show('finishing');setTimeout(()=>go('results'),1400);return}
    st.qn++;render();window.scrollTo(0,0)},180);return}
  if(ds.slot){st.slot=ds.slot;render();return}
  switch(ds.act){
   case 'fresh':{const hc=document.getElementById('hc');if(hc)hc.value='';toScale('','Not sure yet');break}
   case 'start':startFrom(document.getElementById('hc')?.value||'');break;
-  case 'begin':if(st.finished)go('results');else if(st.paid){st.qn=Math.max(st.qn,FREE+1);go('test')}else if(st.qn>=FREE&&st.acct)go('unlock');else go('test');break;
-  case 'tback':if(st.qn===FREE+1&&st.paid)go('profile');else if(st.qn>1){st.qn--;render()}else go('scale');break;
-  case 'uback':st.qn=FREE;go('test');break;
+  case 'begin':if(st.finished)go('results');else if(st.paid)go('test');else if(st.acct)go('checkout');else{st.after='checkout';go('signup')}break;
+  case 'tback':if(st.qn>1){st.qn--;render()}else go('account');break;
+  case 'toDocs':go('doctors');break;
   case 'home':go('home');break;
   case 'dd':t.closest('.pdd').classList.toggle('open');break;
-  case 'toUnlock':go('unlock');break;
-  case 'toPay':if(st.acct)go('checkout');else{st.after='checkout';go('signup')}break;
-  case 'toLater':if(st.acct)go('later');else{st.after='later';go('signup')}break;
+  case 'toUnlock':go(st.after==='book'?'book':'scale');break;
   case 'sso':signupDone();break;
   case 'none':break;
-  case 'pause':if(st.acct)go('account');else{st.after='later';go('signup')}break;
+  case 'pause':go('account');break;
   case 'skipend':st.qn=TOTAL;render();break;
   case 'pay':show('paying');setTimeout(()=>{st.paid=true;go('profile')},1100);break;
-  case 'book':if(document.getElementById('ok')?.checked){show('booking');setTimeout(()=>{st.booked=true;go('done')},1100)}break;
-  case 'resume':if(st.paid){st.qn=Math.max(st.qn,FREE+1);go('test')}else go(st.qn>=FREE?'unlock':'test');break;
+  case 'book':{const ok=document.getElementById('ok');if(ok&&!ok.checked)break;if(!st.acct){st.after='book';go('signup');break}show('booking');setTimeout(()=>{st.booked=true;go('done')},1100);break}
+  case 'resume':go(st.paid?'test':'scale');break;
   case 'pdf':t.textContent='Downloading… (demo)';setTimeout(()=>render(),1200);break;
   case 'logout':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,ans:{},acct:false,paid:false,finished:false,booked:false,doc:0,slot:''});go('home');break;
   case 'swap':st.doc=st.doc?0:1;st.slot='';render();break;
