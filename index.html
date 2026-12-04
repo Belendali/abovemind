@@ -680,7 +680,7 @@ needs:()=>`<div class="flow">${top(15,'home')}
 
 doctors:()=>{const L=D.map((d,i)=>[d,i,st.needs.filter(k=>d.tr.includes(k)).length]).sort((a,b)=>b[2]-a[2]);
  return `<div class="flow wide">${top(40,'toNeeds')}
-<div class="k">Free to book · pay after your visit</div><h2 style="margin:6px 0 6px">Psychiatrists for you</h2><p class="sub" style="margin:0 0 22px">For ${esc(needTxt().toLowerCase())} · <button class="link" style="padding:0" data-go="needs">Edit</button></p>
+<div class="k">Free to book · pay after your visit</div><h2 style="margin:6px 0 6px">Psychiatrists for you</h2><p class="sub" style="margin:0 0 22px">For ${esc(needTxt().toLowerCase().replace('ptsd','PTSD'))} · <button class="link" style="padding:0" data-go="needs">Edit</button></p>
 <div class="dlist">${L.map(([d,i,m])=>`<div class="panel dcard">${avatar(d,'lg')}<div class="dinfo"><h3>${d.n}${m===st.needs.length?'<span class="fit">Treats all you picked</span>':''}</h3><div class="k">${d.r} · ${d.exp}</div><p>Treats ${d.focus.toLowerCase()}</p><div class="k">${ic('vid')} Video · ${d.len} · $${d.fee}, paid after your visit</div></div><button class="btn" data-pick="${i}">See times</button></div>`).join('')}</div>
 <p class="fine" style="margin-top:18px">Want your psychiatrist to start with your full results? <button class="link" style="padding:0" data-act="fresh">Add the MaiNDS™ assessment</button></p></div>`},
 
@@ -812,7 +812,7 @@ ${st.finished?`<label class="check"><input id="ok" type="checkbox" checked><span
 done:()=>{const d=D[st.doc];
  return `<div class="flow"><div class="done"></div><h2>You're booked, ${esc(st.name)}</h2><p class="sub">We sent a confirmation to your email. Nothing to pay until after your visit.</p>
 <div class="panel" style="margin:22px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · link in your email</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd></dl></div>
-<h3>What happens next</h3><ol class="next"><li>${st.finished?`${d.s} reads your MaiNDS™ report before the visit.`:`${d.s} sees what you shared about ${esc(needTxt().toLowerCase())} before the visit.`}</li><li>Join from the link in your email. Check your camera a few minutes early.</li><li>If medication is prescribed, it's sent to the pharmacy you choose.</li></ol>
+<h3>What happens next</h3><ol class="next"><li>${st.finished?`${d.s} reads your MaiNDS™ report before the visit.`:`${d.s} sees what you shared about ${esc(needTxt().toLowerCase().replace('ptsd','PTSD'))} before the visit.`}</li><li>Join from the link in your email. Check your camera a few minutes early.</li><li>If medication is prescribed, it's sent to the pharmacy you choose.</li></ol>
 <div class="info" style="margin-top:22px">Need to reschedule or cancel? Call the practice at (555) 013-4400 or reply to your confirmation email.</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my dashboard</button>${st.finished?'<button class="btn line" data-go="results">View my results</button>':'<button class="btn line" data-act="fresh">Add the MaiNDS™ assessment</button>'}</div></div>`}
 };
