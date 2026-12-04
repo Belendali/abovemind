@@ -200,6 +200,7 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 .flow.wide{max-width:1040px}
 .btn.big{min-height:60px;padding:0 38px;font-size:18px;box-shadow:0 14px 34px -14px rgba(76,29,149,.6)}
 .cta{display:grid;justify-items:stretch;gap:12px;width:max-content;max-width:100%;margin:6px auto 0}.cta.two2{grid-template-columns:1fr 1fr}.cta.two2 .k{grid-column:1/-1}.cta.two2 .btn.line{background:#fff}
+.again{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .dlist{display:grid;gap:14px}.nchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.nchips .chip{background:#fff;font-size:15.5px}.nchips .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 form textarea{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;resize:vertical}
 .fit{display:inline-block;margin-left:10px;vertical-align:3px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--okt);color:var(--ok)}.dcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}.dinfo h3{margin:0 0 2px}.dinfo p{margin:8px 0 6px;color:#3e3552}.dinfo .k svg.i{width:16px;height:16px;vertical-align:-3px;color:var(--brand)}
@@ -766,14 +767,14 @@ ${grp('Behavior',[['Anger',55,'69th'],['Alcohol use',54,'66th'],['Impulsivity',5
 </div></div>`},
 
 account:()=>{const d=D[st.doc],today=fmt(new Date());
- const visit=st.booked?`<div class="k">Upcoming visit</div><div style="margin:12px 0 14px">${docCard(d)}</div><dl class="sum"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd>${st.finished?`<dt>Report</dt><dd>Shared with ${d.s}</dd>`:st.needs.length?`<dt>Reason</dt><dd>${esc(needTxt())}</dd>`:''}</dl><div class="abtn"><button class="btn" disabled>Join video visit</button><button class="link" data-go="match">Reschedule</button></div><p class="fine" style="text-align:left">The join button opens 10 minutes before your visit.</p>`
+ const visit=st.booked?`<div class="k">Upcoming visit</div><div style="margin:12px 0 14px">${docCard(d)}</div><dl class="sum"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd>${st.finished?`<dt>Report</dt><dd>Shared with ${d.s}</dd>`:st.needs.length?`<dt>Reason</dt><dd>${esc(needTxt())}</dd>`:''}</dl><div class="abtn"><button class="btn" disabled>Join video visit</button><button class="link" data-go="match">Reschedule</button></div><p class="fine" style="text-align:left">The join button opens 10 minutes before your visit.</p><div class="again"><span>Need another visit?</span><button class="link" style="padding:0" data-act="again">Book another visit</button></div>`
   :st.finished?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Book your first visit</h3><p style="margin:0 0 16px;color:#3e3552">You've been matched with ${d.s} based on your MaiNDS™ results.</p><button class="btn" data-go="match">See your clinician</button>`
   :st.paid?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Finish your assessment</h3><p style="margin:0 0 16px;color:#3e3552">You're on question ${Math.min(st.qn,TOTAL)} of ${TOTAL}. About ${Math.max(1,Math.round((TOTAL-st.qn)/TOTAL*MINS))} min left. Pick up right where you stopped.</p><button class="btn" data-act="resume">Continue assessment</button>`
   :`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Book a psychiatrist</h3><p style="margin:0 0 16px;color:#3e3552">Booking is free. Add the MaiNDS™ assessment ($${PRICE}) if you'd like your psychiatrist to start with your full results.</p><div class="abtn"><button class="btn" data-go="needs">Browse psychiatrists</button><button class="btn line" data-act="fresh">Start assessment</button></div>`;
  const report=st.finished?`<div class="ah"><div><div class="k">MaiNDS™ report · Completed ${today}</div><h3 style="margin:4px 0 0">Your results</h3></div><span class="tag">${st.booked?'Shared with '+d.s:'Private to you'}</span></div>
 <div style="margin-top:14px">${DOM.map(([n,l,p])=>`<div class="drow"><b>${n}</b><div class="meter sm"><i style="left:${p}%"></i></div><span>${l}</span></div>`).join('')}</div>
 <div class="abtn"><button class="btn line" data-go="results">View results</button><button class="btn line" data-act="pdf">Download report (PDF)</button></div>`
-  :!st.paid?`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 6px">Not started</h3><p class="fine" style="text-align:left;margin:0">Optional · $${PRICE} one time</p>`
+  :!st.paid?`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 6px">Not started</h3><p style="margin:0 0 16px;color:#3e3552">Optional · $${PRICE} one time. Your psychiatrist gets your full results before your next visit.</p><button class="btn line" data-act="fresh">Start assessment</button>`
   :`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 10px">In progress</h3><div class="bar"><i style="width:${Math.round(answered()/TOTAL*100)}%"></i></div><p class="fine" style="text-align:left">${answered()} of ${TOTAL} answered · your answers are saved</p>`;
  return `<div class="flow wide"><div class="acch"><span class="ava xl2">${ini()}</span><div style="flex:1"><div class="k">My dashboard</div><h2 style="margin:0">Hi, ${esc(st.name)}</h2><div class="k">${esc(st.name+' '+(st.last||''))} · ${esc(st.email)}</div></div><button class="link" data-act="logout">Log out</button></div>
 <div class="agrid"><div class="acol"><div class="panel">${visit}</div><div class="panel">${report}</div></div>
@@ -813,7 +814,7 @@ done:()=>{const d=D[st.doc];
 <div class="panel" style="margin:22px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · link in your email</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd></dl></div>
 <h3>What happens next</h3><ol class="next"><li>${st.finished?`${d.s} reads your MaiNDS™ report before the visit.`:`${d.s} sees what you shared about ${esc(needTxt().toLowerCase())} before the visit.`}</li><li>Join from the link in your email. Check your camera a few minutes early.</li><li>If medication is prescribed, it's sent to the pharmacy you choose.</li></ol>
 <div class="info" style="margin-top:22px">Need to reschedule or cancel? Call the practice at (555) 013-4400 or reply to your confirmation email.</div>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my dashboard</button>${st.finished?'<button class="btn line" data-go="results">View my results</button>':''}</div></div>`}
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my dashboard</button>${st.finished?'<button class="btn line" data-go="results">View my results</button>':'<button class="btn line" data-act="fresh">Add the MaiNDS™ assessment</button>'}</div></div>`}
 };
 
 let pxStop=null;
@@ -899,6 +900,7 @@ document.addEventListener('click',e=>{
   case 'tback':if(st.qn>1){st.qn--;render()}else go('account');break;
   case 'toDocs':go('doctors');break;
   case 'toNeeds':go('needs');break;
+  case 'again':st.slot='';go(st.finished?'match':'needs');break;
   case 'home':go('home');break;
   case 'dd':t.closest('.pdd').classList.toggle('open');break;
   case 'toUnlock':go(st.after==='book'?'book':'scale');break;
