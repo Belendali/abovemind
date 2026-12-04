@@ -196,7 +196,9 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 @media (prefers-reduced-motion:reduce){.hero .wrap>*,.trustin span,.mock.in>.card,.mock.in .meter i{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
 .flow.wide{max-width:1040px}
 .btn.big{min-height:60px;padding:0 38px;font-size:18px;box-shadow:0 14px 34px -14px rgba(76,29,149,.6)}
-.cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+.cta{display:grid;justify-items:stretch;gap:12px;width:max-content;max-width:100%;margin:6px auto 0}.cta .k{text-align:center}
+.rot{display:inline-block;color:var(--brand)}.rot b{display:inline-block;font-weight:inherit;background:linear-gradient(transparent 78%,#e9dcfd 78%,#e9dcfd 94%,transparent 94%)}
+.hero .lead strong{color:var(--ink,#1c1530)}
 .hero .wrap>.cta{animation-delay:.42s}.hero .wrap>.mq{animation-delay:.56s}
 .mq{margin:56px auto 0;max-width:1100px}
 .mqlab{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
@@ -509,6 +511,8 @@ const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><p
 const C=[['Anxiety','anx'],['Depression','dep'],['Trauma & PTSD','ptsd'],['Social anxiety','soc'],['Mood swings','mood'],['Alcohol or drug use','sub'],['Not sure yet','unsure']];
 const FEEL=[["I've felt unhappy for a long time",'Depression'],['I worry all the time','Anxiety'],["Something happened and I can't move on",'Trauma & PTSD'],["I'm not sure what's wrong",'Not sure yet']];
 const match=v=>{v=v.trim().toLowerCase();return FEEL.map((f,k)=>k).filter(k=>(FEEL[k][0]+' '+FEEL[k][1]).toLowerCase().includes(v))};
+const ROT=['depression','anxiety','trauma & PTSD','social anxiety','alcohol use','mania','impulsivity','anger','paranoia','psychosis'];
+setInterval(()=>{const r=document.querySelector('.rot b');if(!r||document.hidden)return;const i=(+r.dataset.i+1)%ROT.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches,sw=()=>{r.textContent=ROT[i];r.dataset.i=i};if(still||!r.animate)return sw();const a=r.animate([{transform:'none',opacity:1},{transform:'translateY(-.3em)',opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{sw();a.cancel();r.animate([{transform:'translateY(.3em)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}},2300);
 const CONDS=[['Depression','Depression',1],['Anxiety','Anxiety',1],['Trauma & PTSD','Trauma & PTSD',1],['Social anxiety','Social anxiety',1],['Alcohol use','Alcohol or drug use',0],['Drug use','Alcohol or drug use',0],['Anger','Not sure yet',0],['Impulsivity','Not sure yet',0],['Mania','Mood swings',0],['Paranoia','Not sure yet',0],['Psychosis','Not sure yet',0],['Not sure yet','Not sure yet',0]];
 const cmatch=v=>{v=v.trim().toLowerCase();return CONDS.map((c,k)=>k).filter(k=>CONDS[k][0].toLowerCase().includes(v))};
 const popList=v=>{const c=cmatch(v),f=match(v);
@@ -595,10 +599,9 @@ ${DOM.map(([n,l,v])=>`<div class="ur"><span>${n}</span><div class="um"><i style=
 const V={
 home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i></i></div><div class="wrap">
 <div class="eyebrow">Psychiatric care, assessment first</div>
-<h1>See the right psychiatrist.<br>Faster, for less.</h1>
-<p class="lead">One medical-grade psychiatric assessment, then a psychiatrist matched to your results. Most people see their psychiatrist and start treatment within 48 hours.</p>
+<h1>See the right psychiatrist<br>for <span class="rot"><b data-i="0">depression</b></span></h1>
+<p class="lead"><strong>Faster, for less.</strong> One medical-grade assessment, then a psychiatrist matched to your results. Most people start treatment within 48 hours.</p>
 <div class="cta"><button class="btn big" data-act="fresh">Try it free</button><span class="k">${FREE} questions · about 2 minutes · no sign-up</span></div>
-<div class="mq" aria-label="Conditions MaiNDS assesses"><div class="mqlab">Assesses</div><div class="mqv"><div class="mqt">${[0,1].map(r=>`<div class="mqg"${r?' aria-hidden="true"':''}>${CONDS.filter(c=>c[0]!=='Not sure yet').map((c,i)=>`<button class="chip" data-cond="${i}"${r?' tabindex="-1"':''}><i class="dot"></i>${c[0]}</button>`).join('')}</div>`).join('')}</div></div></div>
 </div></section>
 <section class="trust"><div class="wrap trustin"><span>${ic('doc')}MaiNDS™ by MedLink Global</span><span>${ic('check')}Validated in Frontiers in Psychology</span><span>${ic('check')}Aligned with DSM-5</span><span>${ic('shield')}Board-certified psychiatric clinicians</span></div></section>
 <section class="sec" id="value"><div class="wrap"><div class="shead"><div class="eyebrow">Why it works</div><h2>Faster, more accurate, and a fraction of the cost.</h2><p>One assessment does the work of several clinic visits, so your psychiatrist starts with the full picture and you skip the wait.</p></div>
