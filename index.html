@@ -813,8 +813,8 @@ book:()=>{const d=D[st.doc];
  return `<div class="flow">${top(90,'toMatch')}<h2>Confirm your visit</h2>
 <div class="panel" style="margin:20px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>Patient</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd></dl></div>
 <div class="info" style="margin-bottom:16px">No payment now. You pay ${d.s} after your visit, at the clinic or by a secure link they send.</div>
-<label class="check"><input id="ok" type="checkbox"><span>Share my MaiNDS™ report with ${d.s} so they can prepare for my visit.</span></label>
-<div id="payb" class="locked" style="margin-top:18px"><button class="btn full" data-act="book">Book visit</button><p class="fine">Free to cancel or reschedule up to 24h before.</p></div></div>`},
+<label class="check"><input id="ok" type="checkbox" checked><span>Share my MaiNDS™ report with ${d.s} so they can prepare for my visit.</span></label>
+<div id="payb" style="margin-top:18px"><button class="btn full" data-act="book">Book visit</button><p class="fine">Free to cancel or reschedule up to 24h before.</p></div></div>`},
 
 done:()=>{const d=D[st.doc];
  return `<div class="flow"><div class="done"></div><h2>You're booked, ${esc(st.name)}</h2><p class="sub">We sent a confirmation to your email. Nothing to pay until after your visit.</p>
