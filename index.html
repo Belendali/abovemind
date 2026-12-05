@@ -201,6 +201,7 @@ padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(46
 .btn.big{min-height:60px;padding:0 38px;font-size:18px;box-shadow:0 14px 34px -14px rgba(76,29,149,.6)}
 .cta{display:grid;justify-items:stretch;gap:12px;width:max-content;max-width:100%;margin:6px auto 0}.cta.two2{grid-template-columns:1fr 1fr}.cta.two2 .k{grid-column:1/-1}.cta.two2 .btn.line{background:#fff}.cta.two2{grid-template-columns:1.25fr 1fr;align-items:center}.btn.big.hp{min-height:64px;font-size:19px;font-weight:700;box-shadow:0 18px 40px -14px rgba(76,29,149,.75)}.btn.big.ghost{min-height:56px;font-size:17px;font-weight:500;background:rgba(255,255,255,.6);color:#3e3552;border:1px solid #d6cde6;box-shadow:none}.btn.big.ghost:hover{background:#fff;border-color:#b9acd3}.cta.stack{grid-template-columns:minmax(0,1fr);width:min(460px,100%);gap:12px}.cta.stack .k{margin-top:2px}.btn.cta2{flex-direction:column;gap:3px;white-space:normal;text-align:center;padding:12px 28px;line-height:1.25}.btn.cta2 .os{font-size:14px;font-weight:500}.btn.big.hp.cta2{min-height:74px;border-radius:999px}.btn.big.hp.cta2 .os{color:rgba(255,255,255,.82)}.btn.big.ghost.cta2{min-height:56px;border-radius:999px}.btn.big.ghost.cta2 .os{color:#7a7090;font-size:13.5px}
 .again{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.perks{list-style:none;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--soft);display:grid;gap:8px;font-size:14.5px;color:#3e3552}.perks li{display:flex;gap:10px;align-items:flex-start;line-height:1.35}.perks b{color:var(--ink);font-weight:600}.perks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-weight:700}
 .dlist{display:grid;gap:14px}.nchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.nchips .chip{background:#fff;font-size:15.5px}.nchips .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 form textarea{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;resize:vertical}
 .fit{display:inline-block;margin-left:10px;vertical-align:3px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--okt);color:var(--ok)}.dcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}.dinfo h3{margin:0 0 2px}.dinfo p{margin:8px 0 6px;color:#3e3552}.dinfo .k svg.i{width:16px;height:16px;vertical-align:-3px;color:var(--brand)}
@@ -662,11 +663,11 @@ scale:()=>`<div class="flow wide scl">${top(4,'home')}
 <p style="font-size:17px;color:#3e3552">${TOTAL} questions, about ${MINS} minutes. Your results go to a psychiatrist matched to you, so your first visit starts with the full picture.</p>
 <h3 style="margin:26px 0 12px;font-size:17px">What you get</h3>
 <div class="outc"><div><b>For you</b><p>A clear summary of your results, in plain language.</p></div><div class="need"><b>For your psychiatrist</b><p>A professional report with scored scales and treatment notes. Send it to any clinic.</p></div></div>
-<div class="ifcare"><div class="k">Good to know</div><ul><li>One-time fee for the assessment. Not a visit or booking fee.</li><li>Self-pay. It may not be covered by insurance. You get an itemized receipt.</li><li>Booking a psychiatrist is always free. You pay them after your visit.</li></ul></div>
 </div>
 <div class="panel startc"><div class="sfree"><span class="tag">One time</span><div class="big" style="font-size:34px;margin:10px 0 0">$${PRICE}</div><div class="k">Full assessment · two reports · matching</div></div>
+<ul class="perks"><li><b>5× more open slots</b> than booking without it</li><li><b>Usually seen within 48 hours</b></li></ul>
 <button class="btn big full" style="margin-top:20px" data-act="begin">Continue</button>
-<p class="fine">Save and continue anytime.</p>
+<p class="fine">Self-pay · save and continue anytime</p>
 <div class="ifcare"><div class="k">Rather skip it?</div><p style="margin:6px 0 0;font-size:14px"><button class="link" style="padding:0" data-go="needs">Book a psychiatrist for free</button></p></div></div>
 </div></div>`,
 
