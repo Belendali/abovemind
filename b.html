@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AboveMind · Version B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE simple, calm consumer health site; the patient sees only the product
+   IDEA a booking site like Zocdoc, but the search leads to one matched clinician instead of a list
+   PICTURE centered hero with one big search card; a blue band showing the results card and the matched clinician
+   COLOUR white, MedLink purple #103ea2 for actions, pale lavender fields, deep plum ink
+   TYPE Figtree throughout
+   LAYOUT home: centered hero, concern grid, steps, blue band, clinicians, FAQ, footer; flow: one 600px column */
+:root{color-scheme:light;--bg:#fcfbf8;--ink:#0b1f3a;--muted:#5b6676;--line:#e7e3db;--soft:#f4f2ed;--pale:#e6eefd;--brand:#0b1f3a;--deep:#000e22;--acc:#1f5fe0;--on:#fff;--ok:#0e8a6e;--okt:#e2f5ef;--m1:#3f9d6c;--m2:#e0a020;--m3:#cf4a3c;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:500;letter-spacing:-.035em}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid #a2bff0;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+section[id]{scroll-margin-top:84px}
+header{position:sticky;top:0;z-index:15;height:88px;margin-bottom:-88px;padding:14px 16px 0;pointer-events:none}
+.hd{pointer-events:auto;max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 10px 0 22px;border-radius:999px;position:relative;isolation:isolate}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px -12px rgba(19,53,98,.18),inset 0 1px 0 rgba(255,255,255,.8)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.logo i::after{content:"";width:13px;height:13px;border:3px solid #fff;border-radius:50%}
+.nav{display:flex;align-items:center;gap:4px;font-size:15px}
+.nav .nl{cursor:pointer;padding:9px 14px;border-radius:999px;background:none;border:0;font:inherit;color:var(--ink);display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+.nav .nl:hover,.nitem:hover>.nl,.nitem:focus-within>.nl{background:rgba(59,115,236,.08)}
+.nl svg{width:12px;height:12px;transition:transform .25s}
+.nitem{position:relative}
+.nitem:hover>.nl svg,.nitem:focus-within>.nl svg{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 14px);left:50%;width:560px;display:grid;grid-template-columns:1fr 210px;gap:8px;padding:10px;border-radius:24px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 60px -20px rgba(19,53,98,.28);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s}
+.menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.nitem:hover>.menu,.nitem:focus-within>.menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mi{display:block;padding:12px 14px;border-radius:16px;cursor:pointer;text-align:left}
+.mi:hover{background:rgba(59,115,236,.08)}
+.mi b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.mi small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+.mcard{border-radius:18px;padding:16px;background:linear-gradient(160deg,#f8f7f3,#dee9fb);display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:190px}
+.mcard .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:600}
+.mcard .t{font-size:15px;font-weight:600;line-height:1.3}
+.mcard .ln{display:flex;flex-direction:column;gap:7px}
+.mcard .ln span{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.mcard .ln em{font-style:normal}
+.mcard .ln i{display:block;height:6px;border-radius:9px;background:rgba(16,62,162,.12);overflow:hidden}
+.mcard .ln i::after{content:"";display:block;height:100%;width:var(--w);background:var(--brand);border-radius:9px}
+.mcard .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#bbd1f7,#3b73ec);display:grid;place-items:center;color:#fff;font-weight:700}
+.nav .cta{min-height:42px;margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--brand);color:var(--on);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--deep)}.btn:disabled{opacity:.35;cursor:not-allowed;background:var(--brand)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.line:hover{background:var(--soft)}
+.btn.full{width:100%}
+.link{background:none;border:0;color:var(--brand);font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+/* home */
+.hero{position:relative;overflow:hidden;background:#fdfdfc;padding:calc(88px + clamp(40px,6vw,80px)) 0 clamp(40px,5vw,72px);text-align:center}
+.hero{min-height:max(calc(100svh - 196px),520px);display:flex;flex-direction:column;justify-content:center}.hero>.wrap{width:100%}
+.ffl{margin:22px 0 0}.ffl span{display:inline-block;font-size:clamp(21px,2.1vw,25px);font-weight:700;letter-spacing:-.01em;color:var(--brand);padding:2px 6px;background:linear-gradient(transparent 55%,#dee9fb 55%,#dee9fb 92%,transparent 92%)}
+.hero .wrap>.ffl{animation-delay:.22s}.hero h1{font-size:clamp(40px,5.8vw,70px);line-height:1.05}.hero .eyebrow{margin-bottom:20px}
+.hero p.lead{font-size:19px;margin:14px auto 34px;max-width:36em;color:#314156}
+.search{position:relative;max-width:900px;margin:0 auto;text-align:left;border:2px solid transparent;border-radius:30px;padding:24px 24px 24px 28px;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),#103ea2,#92b6f3 25%,#f5f3ee 50%,#92b6f3 75%,#103ea2) border-box;animation:spinb 7s linear infinite;box-shadow:0 18px 40px -28px rgba(16,62,162,.38)}
+.search.open{z-index:21;animation-duration:2.5s}
+.scrim{position:fixed;inset:0;background:rgba(13,32,56,.42);z-index:20;display:none}.scrim.on{display:block}
+.srow{display:flex;align-items:center;gap:14px}
+.srow>svg{color:var(--ink)}
+.srow input{flex:1;min-width:0;border:0;background:transparent;font-size:21px;padding:10px 0;outline:none;color:var(--ink)}
+.srow input::placeholder{color:var(--muted)}
+.go{width:56px;height:56px;border-radius:50%;border:0;background:var(--brand);display:grid;place-items:center;cursor:pointer;flex:none}.go:hover{background:var(--deep)}.go svg{color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pill{display:flex;align-items:center;gap:8px;border:1px solid #d0d8e6;border-radius:16px;padding:0 14px;height:50px;background:#fff;cursor:pointer}
+.pill svg{width:20px;height:20px}
+button.pill{font:inherit;font-size:17px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+button.pill:hover{border-color:#bbd1f7}
+.pdd{position:relative}
+.hero .wrap>.search{z-index:5}.hero .wrap>.search.open{z-index:21}
+.pdd .pill>svg:last-child{transition:transform .2s;color:var(--muted)}
+.pdd.open .pill{border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,115,236,.12)}
+.pdd.open .pill>svg:last-child{transform:rotate(180deg)}
+.pddm{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;padding:6px;border-radius:20px;background:rgba(255,255,255,.985);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 24px 50px -22px rgba(19,53,98,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:40}
+.pdd.open .pddm{opacity:1;visibility:visible;transform:none}
+.ddo{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.ddo:hover{background:rgba(59,115,236,.07)}
+.ddo.on{background:var(--soft)}
+.ddo b{display:block;font-size:15.5px;font-weight:600}.ddo small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.ddo svg.i{width:18px;height:18px;color:var(--brand);opacity:0}.ddo.on svg.i{opacity:1}.pill select{border:0;background:transparent;appearance:none;cursor:pointer;font-size:17px;outline:none;color:var(--ink)}
+.lb{font-size:14px;color:var(--muted);margin-bottom:4px}
+.dd{display:none;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.search.open .dd{display:block}
+.pop .lb{margin:4px 0 10px}.pop .grp+.lb{margin-top:20px}
+.grp{display:flex;flex-wrap:wrap;gap:10px}
+.grp .chip{background:#fff;font-size:16px;padding:9px 18px}.grp .chip:hover{border-color:var(--brand);color:var(--brand)}
+.grp .chip i{width:7px;height:7px;border-radius:50%;background:#3b73ec;flex:none}
+.pop .none{color:var(--muted);padding:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;max-width:900px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#faf8f5;border-radius:99px;padding:9px 16px;font-size:16px;cursor:pointer}
+.chip svg{width:20px;height:20px;color:var(--brand)}
+.chip:hover{border-color:var(--brand)}
+.terms{font-size:14px;color:var(--muted);margin-top:22px}
+.sec{padding:clamp(48px,6vw,88px) 0}
+.sec h2{text-align:center;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.tile{display:grid;justify-items:center;gap:12px;background:none;border:0;cursor:pointer;text-align:center;font-size:16px}
+.tile span.b{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;color:var(--brand);background:#fff;transition:background .15s}
+.tile:hover span.b{background:var(--soft)}
+.tile span.b svg{width:44px;height:44px;stroke-width:1.5}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.step{text-align:center}
+.art{position:relative;height:270px;display:grid;place-items:center;margin-bottom:22px;border-radius:28px;overflow:hidden;
+background:radial-gradient(120% 90% at 50% 0%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(160deg,#f8f7f3,#dee9fb);border:1px solid #e2eaf7}
+.art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(16,62,162,.09) 1px,transparent 1.2px);background-size:16px 16px;-webkit-mask:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.art .num{position:absolute;top:16px;left:20px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#7fa0e6}
+.ui{position:relative;width:min(232px,80%);background:#fff;border-radius:18px;padding:14px;text-align:left;font-size:12px;line-height:1.35;color:var(--ink);
+box-shadow:0 22px 44px -22px rgba(19,53,98,.45),0 2px 6px rgba(19,53,98,.06);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.uh{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:600}
+.uh b{color:var(--ink);font-size:13px}
+.free,.okp{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pale);color:var(--brand)}
+.okp{background:var(--okt);color:var(--ok)}
+.ubar{height:4px;border-radius:9px;background:#f4f1eb;margin:8px 0 10px;overflow:hidden}.ubar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#628ff0,#103ea2)}
+.uq{margin:0 0 9px;font-weight:600;font-size:12.5px}
+.uo{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);margin-top:5px;color:#3c4e65}
+.uo.on{border-color:#628ff0;background:#faf8f5;color:var(--brand);font-weight:600}
+.rd{width:10px;height:10px;border-radius:50%;border:3px solid var(--brand);background:#fff;flex:none}
+.ur{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;align-items:center;gap:8px;margin-top:10px;font-weight:600}
+.ur em{font-style:normal;color:var(--muted);font-weight:500;font-size:11px;text-align:right}
+.um{position:relative;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--m1),var(--m2) 55%,var(--m3))}
+.um i{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2.5px solid var(--ink)}
+.ui.uv{padding:8px}
+.vid{position:relative;height:118px;border-radius:12px;background:radial-gradient(80% 90% at 50% 20%,#3a6edf,#133562);display:grid;place-items:center}
+.vav{width:56px;height:56px;border-radius:50%;background:url(img/dr-video.jpg) 50% 12%/140% auto #e6e9ef;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.vn{position:absolute;left:8px;bottom:7px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.28);padding:2px 7px;border-radius:99px}
+.self{position:absolute;right:7px;top:7px;width:34px;height:44px;border-radius:7px;background:url(img/patient-self.jpg) 50% 28%/cover #c8d9f6;border:2px solid rgba(255,255,255,.8)}
+.ctl{display:flex;justify-content:center;gap:10px;padding:9px 0 3px}
+.ctl i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--brand)}
+.ctl i svg.i{width:16px;height:16px}
+.ctl i.end{background:#e5484d}
+.fchip{position:absolute;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);
+padding:6px 11px 6px 8px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(19,53,98,.5);border:1px solid #f5f2ec}
+.fchip svg.i{width:15px;height:15px;color:var(--brand)}
+.f1{right:9%;bottom:16px}.f2{left:8%;bottom:14px}.f3{right:8%;bottom:14px}
+.f3 svg.i{color:var(--ok)}
+.step .tag2{display:inline-block;font-weight:700;color:var(--brand);background:var(--pale);border-radius:99px;padding:4px 14px;margin-bottom:10px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{color:var(--muted);max-width:22em;margin:0 auto}
+.center{text-align:center;margin-top:36px}
+.band{background:var(--brand);color:#fff}
+.bandin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.band h2{text-align:left;margin-bottom:16px}
+.band p{font-size:18px;color:#dbe6fa;max-width:30em}
+.band ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;font-size:17px}
+.band li{display:flex;gap:10px;align-items:center}
+.band li::before{content:"";width:20px;height:20px;border-radius:50%;flex:none;background:#fff;box-shadow:inset 0 0 0 6px #92b6f3}
+.mock{display:grid;gap:14px;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
+.k{font-size:14px;color:var(--muted)}
+.lvl{font-weight:700;font-size:26px;letter-spacing:-.01em}
+.meter{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--m1),var(--m2) 55%,var(--m3));margin:12px 0 6px}
+.meter i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--ink);transform:translate(-50%,-50%)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.doc{display:flex;gap:14px;align-items:center}
+.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(140deg,#628ff0,#103ea2)}
+.av.b{background:linear-gradient(140deg,#7c8cf8,#225ee0)}
+.av.lg{width:84px;height:84px;font-size:26px}
+.av.ph{object-fit:cover;object-position:50% 18%;background:#eee}
+.av.xl{width:120px;height:120px;font-size:34px;box-shadow:0 0 0 4px #fff,0 0 0 5px #dfe6f2}
+/* landing animations */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .wrap>:not(.scrim){animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>.eyebrow{animation-delay:.05s}
+.hero .wrap>h1{animation-delay:.15s}
+.hero .wrap>.lead{animation-delay:.3s}
+.hero .wrap>.search{animation:spinb 7s linear infinite,rise .9s .42s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>.search.open{animation-duration:2.5s,.9s}
+.hero .wrap>.chips{animation-delay:.56s}
+.hero .wrap>.terms{animation-delay:.66s}
+.trustin span{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.trustin span:nth-child(1){animation-delay:.75s}.trustin span:nth-child(2){animation-delay:.83s}.trustin span:nth-child(3){animation-delay:.91s}.trustin span:nth-child(4){animation-delay:.99s}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.fc.rv.in:hover,.qc.rv.in:hover{transform:translateY(-4px);transition-delay:0s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mock.in>.card{animation:floaty 6s ease-in-out infinite}
+.mock.in>.card:nth-child(2){animation-delay:-3s}
+@keyframes knob{from{left:2%}}
+.mock.in .meter i{animation:knob 1.4s .35s cubic-bezier(.2,.7,.2,1) both}
+.step.in .fchip{animation:floaty 5s ease-in-out infinite}
+.step:nth-child(2).in .fchip{animation-delay:-1.6s}.step:nth-child(3).in .fchip{animation-delay:-3.2s}
+.step:hover .ui{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.step .fchip{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.hero .wrap>*,.trustin span,.mock.in>.card,.mock.in .meter i{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
+.flow.wide{max-width:1040px}
+.btn.big{min-height:60px;padding:0 38px;font-size:18px;box-shadow:0 14px 34px -14px rgba(16,62,162,.6)}
+.cta{display:grid;justify-items:stretch;gap:12px;width:max-content;max-width:100%;margin:6px auto 0}.cta.two2{grid-template-columns:1fr 1fr}.cta.two2 .k{grid-column:1/-1}.cta.two2 .btn.line{background:#fff}.cta.two2{grid-template-columns:1.25fr 1fr;align-items:center}.btn.big.hp{min-height:64px;font-size:19px;font-weight:700;box-shadow:0 18px 40px -14px rgba(16,62,162,.75)}.btn.big.ghost{min-height:56px;font-size:17px;font-weight:500;background:rgba(255,255,255,.6);color:#314156;border:1px solid #cdd6e6;box-shadow:none}.btn.big.ghost:hover{background:#fff;border-color:#acbad3}.cta.stack{grid-template-columns:minmax(0,1fr);width:min(460px,100%);gap:12px}.cta.stack .k{margin-top:2px}.btn.cta2{flex-direction:column;gap:3px;white-space:normal;text-align:center;padding:12px 28px;line-height:1.25}.btn.cta2 .os{font-size:14px;font-weight:500}.btn.big.hp.cta2{min-height:74px;border-radius:999px}.btn.big.hp.cta2 .os{color:rgba(255,255,255,.82)}.btn.big.ghost.cta2{min-height:56px;border-radius:999px}.btn.big.ghost.cta2 .os{color:#6b7895;font-size:13.5px}
+.again{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.perks{list-style:none;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--soft);display:grid;gap:8px;font-size:14.5px;color:#314156}.perks li{display:flex;gap:10px;align-items:flex-start;line-height:1.35}.perks b{color:var(--ink);font-weight:600}.perks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-weight:700}
+.dlist{display:grid;gap:14px}.nchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.nchips .chip{background:#fff;font-size:15.5px}.nchips .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+form textarea{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;resize:vertical}
+.fit{display:inline-block;margin-left:10px;vertical-align:3px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--okt);color:var(--ok)}.dcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}.dinfo h3{margin:0 0 2px}.dinfo p{margin:8px 0 6px;color:#314156}.dinfo .k svg.i{width:16px;height:16px;vertical-align:-3px;color:var(--brand)}
+@media(max-width:640px){.cta.two2{grid-template-columns:minmax(0,1fr)}.dcard{grid-template-columns:auto minmax(0,1fr)}.dcard .btn{grid-column:1/-1}}.cta .k{text-align:center}
+.rot{display:inline-block;color:var(--brand)}.rot b{display:inline-block;font-weight:inherit;background:linear-gradient(transparent 78%,#dee9fb 78%,#dee9fb 94%,transparent 94%)}
+.hero .lead strong{color:var(--ink,#112034)}
+.hero .wrap>.cta{animation-delay:.42s}.hero .wrap>.mq{animation-delay:.56s}
+.mq{margin:56px auto 0;max-width:1100px}
+.mqlab{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.mqv{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mqt{display:flex;width:max-content;animation:mq 45s linear infinite}
+.mqv:hover .mqt{animation-play-state:paused}
+.mqg{display:flex;gap:12px;padding-right:12px}
+.mqg .chip{background:#fff;white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#92b6f3;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.num4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.num4>div{border:1px solid var(--line);border-radius:24px;padding:26px 22px;background:linear-gradient(170deg,#fcfbfa,#fff)}
+.num4 b{display:block;font-size:clamp(40px,4.6vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--brand)}
+.num4 span{display:block;margin-top:10px;color:var(--muted);font-size:15.5px}
+.crep .crow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #f6f3ee;font-size:14px}
+.crep .crow:first-of-type{margin-top:8px}.crep .crow span{color:var(--muted)}.crep .crow b{text-align:right}.crep .okc{color:var(--ok)}
+.cmpw{max-width:900px;margin:0 auto}
+.cmp.big{font-size:16.5px;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.cmp.big th,.cmp.big td{padding:16px 18px}
+.cmp.big tr.tot td{font-weight:700;border-bottom:0}.cmp.big tr.tot td.us{color:var(--brand)}
+.outc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.outc>div{border:1px solid var(--line);border-radius:18px;padding:14px 16px}.outc>div.need{background:var(--soft);border-color:#d6e2f6}
+.outc b{display:block;margin-bottom:4px}.outc p{margin:0;font-size:14.5px;color:var(--muted)}
+.tri{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two .panel b{display:block;font-size:17px;margin:4px 0}.two .panel p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:820px){.num4{grid-template-columns:repeat(2,minmax(0,1fr))}.outc,.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.mqt{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.mqg[aria-hidden]{display:none}.mqv{-webkit-mask:none;mask:none}}
+
+.ana{display:grid;gap:10px}
+.ana details{border:1px solid var(--line);border-radius:20px;background:#fff;padding:0;transition:border-color .2s}
+.ana details[open]{border-color:#c8d9f7;box-shadow:0 14px 34px -26px rgba(16,62,162,.45)}
+.ana summary{font-size:16px;align-items:center;justify-content:flex-start;gap:10px;padding:16px 20px}
+.ana details summary::after,.ana details[open] summary::after{content:none;display:none}
+.ana .an{flex:1}
+.ana .chv{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--brand);transition:transform .25s}
+.ana .chv svg.i{width:16px;height:16px}
+.ana details[open] .chv{transform:rotate(180deg)}
+.ab{padding:0 20px 20px;border-top:1px solid #f6f3ee}
+.ab p{margin:14px 0 0;color:#314156;font-size:15.5px;line-height:1.6}
+.acols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.acols>div{background:var(--soft);border-radius:16px;padding:14px 16px}
+.acols h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.acols ul,.qs{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px;color:#314156}
+.qs{margin-top:14px}
+@media(max-width:820px){.acols{grid-template-columns:minmax(0,1fr)}}
+
+.sso{display:grid;gap:10px;margin-top:22px}
+.gl{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.rmeta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
+.rside{position:sticky;top:20px}
+.rdoc{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.rdoc .av{width:60px;height:60px;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px #dfe6f2}
+.rdoc b{display:block;font-size:16px;margin:1px 0}
+.rec{background:linear-gradient(170deg,#faf9f6,#fff 60%)}
+.rh{margin:28px 0 12px;font-size:19px}.rh small{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px}
+.kf{margin:0;padding-left:18px;display:grid;gap:6px;color:#314156}
+.lv{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.lv.n{background:#e6f4ec;color:#1f7a4c}.lv.m{background:#fbf1d9;color:#946200}.lv.mo{background:#fde7d6;color:#b4500e}.lv.s{background:#fbe1de;color:#b3261e}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dc{padding:18px}.dc p{margin:0;font-size:14.5px;color:var(--muted)}.dc.top1{border-color:#b4cbf2;box-shadow:0 12px 30px -22px rgba(16,62,162,.5)}
+.tpad{padding:8px 20px}
+.sct{width:100%;border-collapse:collapse;font-size:14.5px}
+.sct th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;padding:12px 8px 8px}
+.sct td{padding:9px 8px;border-top:1px solid #f6f3ee}
+.sct td:first-child{white-space:nowrap}
+.sct th:nth-child(2),.sct td:nth-child(2){width:42%}
+.sct .num{text-align:right;font-variant-numeric:tabular-nums}
+.sct tr.grp td{padding:14px 8px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);border-top:0}
+.tk{position:relative;display:block;height:14px}.tk i{position:absolute;left:0;transform:translateX(-50%);font-style:normal;font-size:11px}.tk i:first-child{transform:none}.tk i:last-child{transform:translateX(-100%)}
+.tb{position:relative;height:8px;border-radius:9px;background:#f6f3ee}
+.tb .z{position:absolute;left:50%;right:0;top:0;bottom:0;border-radius:0 9px 9px 0;background:repeating-linear-gradient(135deg,#fbefe6 0 4px,#fff6ef 4px 8px)}
+.tb b{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#9fd3b6}
+.tb b.m{background:#e7b84a}.tb b.mo{background:#e8854a}.tb b.s{background:#d9534a}
+.sup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.sup>div{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f6f3ee;font-size:14.5px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.r2 h3{display:flex;align-items:center;gap:8px;font-size:17px}.r2 h3 svg.i{color:var(--ok);width:20px;height:20px}
+.vq{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:14.5px}.vq li{display:flex;align-items:center;gap:8px}.vq svg.i{width:17px;height:17px;color:var(--ok)}
+.rhead .btn svg.i{width:18px;height:18px}
+@media(max-width:820px){.rgrid,.r2,.dgrid,.sup{grid-template-columns:minmax(0,1fr)}.rside{position:static}.rhead{flex-direction:column;align-items:flex-start}.sct th:nth-child(2),.sct td:nth-child(2){width:30%}}
+
+.sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:8px}
+.flow.scl{min-height:calc(100vh - 70px);display:flex;flex-direction:column}.flow.scl .sgrid{margin:auto 0;padding:24px 0;align-items:center}
+.ifcare{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.ifcare .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ifcare ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.startc{position:sticky;top:84px;padding:28px;box-shadow:0 20px 50px -28px rgba(19,53,98,.35)}
+.sfree .big{font-size:17px;font-weight:600;margin:10px 0 2px}
+.acct{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.acct:hover{border-color:#bbd1f7}
+.ava{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(140deg,#628ff0,#103ea2)}
+.ava.xl2{width:64px;height:64px;font-size:22px}
+.acch{display:flex;align-items:center;gap:18px;margin:4px 0 26px}
+.agrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.acol{display:grid;gap:22px}
+.ah{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.abtn{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rr{text-align:right}.rr .link{display:block;padding:2px 0 0;font-size:14px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.mleft{display:grid;gap:22px}
+.prof{padding:28px}
+.phead{display:flex;gap:22px;align-items:center}
+.pn{font-size:28px;margin:0 0 2px}
+.pr{font-size:17px;font-weight:600;color:var(--brand);margin-bottom:2px}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pmeta span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.pmeta svg{width:15px;height:15px}
+.why{margin-top:22px;padding:16px 18px;border-radius:18px;background:linear-gradient(160deg,#f9f8f5,#f4f1eb)}
+.why .wk{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+.why p{margin:0;color:#314156}
+.rate{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:18px;border-radius:18px;background:#fcfbf9;border:1px solid var(--line)}
+.rs{text-align:center;padding-right:20px;border-right:1px solid var(--line)}
+.rs b{display:block;font-size:40px;line-height:1;font-weight:600}
+.stars{display:block;color:#f2b630;letter-spacing:2px;font-size:15px;margin:6px 0 2px}
+.rs small,.rq small{color:var(--muted);font-size:13px}
+.rq p{margin:0 0 6px;font-size:16px;line-height:1.5}
+.dl2{gap:10px 20px}
+.bookc{position:sticky;top:20px;padding:24px}
+.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bp{font-size:34px;font-weight:600;line-height:1.1;margin-top:2px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:42px;color:var(--brand)}
+.slot.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.slot:hover{border-color:var(--brand)}
+.mname{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.focus{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--brand);background:#fff;border:1.5px solid #bbd1f7;padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.focus::before{content:"";width:7px;height:7px;border-radius:50%;background:#3b73ec}
+.mt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 20px}
+.mt .lab{width:100%;font-size:14px;color:var(--muted)}
+.sc{padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;background:#fff;color:var(--ink)}
+.sc.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.sc.more{color:var(--muted);font-weight:500;border-style:dashed}
+.shead{text-align:center;max-width:640px;margin:0 auto 40px}
+.shead h2{margin-bottom:12px}
+.shead p{color:var(--muted);font-size:18px;margin:0}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fc{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px 26px 24px;border-radius:26px;background:linear-gradient(180deg,#fdfcfb,#f9f8f5);border:1px solid #f4f1eb;transition:transform .25s,box-shadow .25s,border-color .25s}
+.fc:hover{transform:translateY(-4px);border-color:#c8d9f7;box-shadow:0 18px 40px -22px rgba(16,62,162,.35)}
+.fc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#fff;box-shadow:0 6px 16px -8px rgba(16,62,162,.35),inset 0 0 0 1px #f5f2ec;color:var(--brand);margin-bottom:6px}
+.fc .ic svg{width:26px;height:26px}
+.fc b{display:block;font-size:19px;line-height:1.25}
+.fc p{color:var(--muted);margin:0;font-size:16px;line-height:1.5}
+.fc .pf{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:600;color:var(--brand);background:#f6f3ee;padding:6px 12px;border-radius:999px}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.qc{border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:20px;min-height:440px}
+.qc .tg{align-self:flex-start;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.7)}
+.qc q{display:block;font-size:20px;line-height:1.45;color:var(--ink);quotes:"\201C" "\201D"}
+.qc .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:16px}
+.qc .who i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.qc .who small{display:block;color:var(--muted);font-size:13px}
+.qa{background:#f6f3ee}.qa .tg{color:var(--brand)}.qa .who i{background:linear-gradient(135deg,#92b6f3,#134bc4)}
+.qb{background:#fdf3e3}.qb .tg{color:#9a5b00}.qb .who i{background:linear-gradient(135deg,#f5b85c,#c2700c)}
+.smid{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+.sph{border-radius:28px;background:url(img/clinician.jpg) 56% 22%/215% no-repeat;position:relative;overflow:hidden;min-height:200px}
+.sph span{position:absolute;left:14px;bottom:14px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sst{border-radius:28px;background:var(--brand);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;position:relative;overflow:hidden}
+.sst b{font-size:64px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.sst p{color:#dbe6fa;font-size:16px;margin:0}
+.sst .vs{display:flex;gap:10px;font-size:13px;color:#ccdbf6}
+.sst .vs span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+.snote{text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
+.stories{gap:20px}
+.qc{position:relative;overflow:hidden;padding:32px;min-height:420px;transition:transform .25s,box-shadow .25s}
+.qc:hover{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(19,53,98,.35)}
+.qc::after{content:"\201C";position:absolute;right:22px;top:-8px;font:700 150px/1 Georgia,serif;color:rgba(16,62,162,.08);pointer-events:none}
+.qb::after{color:rgba(154,91,0,.09)}
+.qc q{font-size:18.5px;line-height:1.55}
+.qc .who{padding-top:18px;border-top:1px solid rgba(13,32,56,.08)}
+.qa{background:linear-gradient(165deg,#f9f8f5,#f2efe9)}
+.qb{background:linear-gradient(165deg,#fff8ec,#fcecd3)}
+.smid{gap:20px}
+.sph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,32,56,0) 50%,rgba(13,32,56,.38))}
+.sph span{z-index:1}
+.sst{background:radial-gradient(120% 90% at 100% 0%,#3b73ec 0%,rgba(59,115,236,0) 60%),var(--brand)}
+.sst::before,.sst::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14);pointer-events:none}
+.sst::before{width:220px;height:220px;right:-70px;top:-90px}
+.sst::after{width:140px;height:140px;right:-30px;top:-50px}
+.sst b{font-size:76px}
+.ill{background:var(--pale);border-radius:28px;height:280px;display:grid;place-items:center;overflow:hidden}
+.ill svg{height:220px;width:auto}
+.ill svg circle:first-child{display:none}
+.faq{max-width:800px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-size:18px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--brand)}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;color:#314156}
+footer{background:#0d2038;color:#cdd6e6;font-size:15px;padding:56px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+footer b{color:#fff;display:block;margin-bottom:10px}
+footer .col span{display:block;margin-bottom:6px}
+.crisis{margin-top:36px;border-top:1px solid #273e5b;padding-top:22px;display:grid;gap:8px}
+.crisis strong{color:#fff}
+/* flow */
+/* soft animated hero background */
+.hero>.wrap{position:relative}
+.blobs{position:absolute;inset:0;pointer-events:none}.blobs i{position:absolute;border-radius:50%;filter:blur(70px)}
+.blobs i:first-child{width:560px;height:560px;left:-140px;top:-120px;background:#f4f1eb;opacity:.85;animation:blobA 9s ease-in-out infinite alternate}
+.blobs i:last-child{width:520px;height:520px;right:-140px;bottom:-180px;background:#f6f4f0;opacity:.9;animation:blobB 11s ease-in-out infinite alternate}
+@keyframes blobA{0%{transform:translate(0,0) scale(1)}35%{transform:translate(300px,140px) scale(1.2)}70%{transform:translate(520px,-20px) scale(.9)}100%{transform:translate(680px,110px) scale(1.12)}}
+@keyframes blobB{0%{transform:translate(0,0) scale(1)}35%{transform:translate(-280px,-160px) scale(.88)}70%{transform:translate(-520px,-30px) scale(1.18)}100%{transform:translate(-680px,-120px) scale(.95)}}
+/* animated border on search */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinb{to{--ang:360deg}}
+@media (prefers-reduced-motion:reduce){.blobs i,.search{animation:none!important}}
+/* pixels */
+.pxhost{position:relative;overflow:hidden}.pxhost>.wrap{position:relative}
+.pxc{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.trust{border-bottom:1px solid var(--line);background:#fff}
+.trustin{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;padding:22px 0;color:var(--muted);font-size:15px}
+.trustin span{display:flex;align-items:center;gap:8px}.trustin svg{color:var(--brand);width:20px;height:20px}
+.btn,.go,.chip,.tile span.b{position:relative;overflow:hidden;isolation:isolate;--pxc:rgba(59,115,236,.22)}
+.btn:not(.line),.go{--pxc:rgba(255,255,255,.42)}
+.btn::after,.go::after,.chip::after,.tile span.b::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;
+ background:conic-gradient(var(--pxc) 25%,transparent 0 50%,var(--pxc) 0 75%,transparent 0) 0 0/6px 6px;
+ -webkit-mask:linear-gradient(100deg,transparent 36%,#000 46%,#000 54%,transparent 64%) 100% 0/300% 100% no-repeat;
+ mask:linear-gradient(100deg,transparent 36%,#000 46%,#000 54%,transparent 64%) 100% 0/300% 100% no-repeat}
+.btn:not(:disabled):hover::after,.go:hover::after,.chip:hover::after,.tile:hover span.b::after{animation:pxs .75s steps(14) forwards}
+@keyframes pxs{from{opacity:1;-webkit-mask-position:100% 0;mask-position:100% 0}to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:reduce){.btn::after,.go::after,.chip::after,.tile span.b::after{display:none}}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#3b73ec;margin-bottom:16px}
+.chosen{display:inline-block;background:var(--soft);border-radius:999px;padding:8px 14px;font-size:17px;margin-top:6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.badge{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--pale);color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 22px}
+.stats div{background:var(--soft);border-radius:18px;padding:14px}.stats b{display:block;font-size:22px;line-height:1.2}.stats span{font-size:14px;color:var(--muted)}
+.fine{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.freetag{font-size:12px;font-weight:700;color:var(--ok);background:var(--okt);padding:2px 8px;border-radius:99px;margin-left:8px}
+.cmp{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px}
+.cmp th,.cmp td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-size:14px;color:var(--muted);font-weight:600}
+.cmp td:first-child{color:var(--muted);width:20%}
+.cmp .us{background:var(--soft);font-weight:600}.cmp th.us{color:var(--brand)}
+form select{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;background:#fff}
+.locked{opacity:.35;pointer-events:none}
+.flow{max-width:600px;margin:0 auto;padding:calc(88px + clamp(16px,3vw,36px)) 16px 72px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:28px;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:16px 0}
+body.inflow header{display:none}
+body.inflow footer{background:none;color:var(--muted);padding:0 16px 32px;font-size:13px;text-align:center}
+body.inflow .fgrid,body.inflow .crisis p+p{display:none}
+body.inflow .crisis{border:0;margin:0;padding:0}
+body.inflow .crisis strong{color:var(--ink)}
+body.inflow .flow{padding-top:clamp(12px,2.5vw,28px)}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--pale);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.back{background:none;border:0;cursor:pointer;color:var(--muted);font-weight:500;padding:8px 0}
+.opts{display:grid;gap:10px;margin:24px 0}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 18px;cursor:pointer;min-height:56px;font-size:17px;transition:border-color .15s,background .15s}
+.opt svg{color:var(--brand)}
+.opt:hover,.opt.on{border-color:var(--brand);background:var(--soft)}
+.sub{color:var(--muted);margin-top:8px}
+.panel{border:1px solid var(--line);border-radius:26px;padding:22px;background:#fff}
+.list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.list li{padding-left:28px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--pale);box-shadow:inset 0 0 0 5px var(--brand)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price strong{font-weight:700;font-size:36px;white-space:nowrap}
+.pay{display:grid;gap:10px;margin-top:20px}
+.fake{border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.black{background:#000}.black:hover{background:#222}
+.note{font-size:14px;color:var(--muted)}
+.ml{border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.mlhead{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 16px;background:var(--soft);font-size:14px;color:var(--muted)}
+.mlbody{padding:22px}
+.bubble{background:var(--soft);border-radius:14px 14px 14px 4px;padding:12px 14px;margin-bottom:16px;max-width:92%;font-size:17px}
+.res{display:grid;gap:14px;margin:20px 0}
+.drow{display:grid;grid-template-columns:110px 1fr 76px;align-items:center;gap:16px;padding:10px 0}
+.drow span{text-align:right;font-weight:600}
+.meter.sm{height:8px;margin:0}.meter.sm i{width:16px;height:16px;border-width:3px}
+.tag{display:inline-block;font-size:14px;padding:3px 10px;border-radius:99px;background:var(--okt);color:var(--ok);font-weight:600}
+form .f{display:grid;gap:6px;margin-bottom:14px}
+form label{font-size:15px;font-weight:600}
+form input[type=text],form input[type=email],form input[type=tel]{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;background:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 18px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--brand)}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:16px;margin:0}
+.sum dt{color:var(--muted)}.sum dd{margin:0;font-weight:600}
+.done{width:64px;height:64px;border-radius:50%;background:var(--pale);display:grid;place-items:center;margin-bottom:18px}
+.done::after{content:"";width:22px;height:12px;border-left:4px solid var(--brand);border-bottom:4px solid var(--brand);transform:rotate(-45deg) translate(2px,-3px)}
+.next{counter-reset:n;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.next li{counter-increment:n;padding-left:42px;position:relative}
+.next li::before{content:counter(n);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:14px}
+.info{background:var(--soft);border-radius:18px;padding:14px 16px;font-size:15px;color:#314156}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--pale);border-top-color:var(--brand);animation:sp 1s linear infinite;margin:48px auto 18px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
+@media(max-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}.startc{position:static}.agrid{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}.bookc{position:static}.phead{flex-direction:column;align-items:flex-start}.nav .hide{display:none}.steps,.bandin,.clin,.stories{grid-template-columns:minmax(0,1fr)}.qc{min-height:0}.clin::after{background:rgba(250,249,247,.9)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr)}.cmp{font-size:14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feat,.row2{grid-template-columns:minmax(0,1fr)}.srow input{font-size:18px}.go{width:48px;height:48px}.pill{flex:1}}
+
+/* ===== Version B: Calendly-inspired ===== */
+body{letter-spacing:-.005em}
+h1,h2,h3{font-weight:500}
+.sec h2,.shead h2,.band h2,.flow h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.08}
+.sec h2,.shead h2{font-size:clamp(32px,4vw,50px)}
+.eyebrow{color:var(--acc);font-size:13px;letter-spacing:.1em}
+.link{color:var(--acc)}
+:focus-visible{outline-color:#8fb0f5}
+/* buttons: squarer, navy */
+.btn{border-radius:12px}.btn.big{border-radius:14px}
+.btn.line{border:1px solid var(--ink)}
+/* header: flat cream bar above the hero, not a floating glass pill */
+header{height:72px;margin-bottom:0;padding:0;background:rgba(252,251,248,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hd{max-width:1300px;height:72px;padding:0 28px;border-radius:0}
+.hd::before{display:none}
+.hd .btn{border-radius:10px;min-height:42px}
+.nav .nl{border-radius:10px}
+.nav .nl:hover,.nitem:hover>.nl,.nitem:focus-within>.nl{background:rgba(11,31,58,.06)}
+.logo i{border-radius:10px;background:linear-gradient(140deg,#4f86f7,#1f5fe0)}
+/* hero: inset rounded gradient panel, white type */
+.hero{margin:0 12px;border-radius:32px;padding:clamp(56px,7vw,96px) 0 clamp(48px,6vw,80px);min-height:max(calc(100svh - 150px),520px);color:#fff;
+ background:radial-gradient(55% 70% at 12% 18%,#4f80ea 0%,rgba(79,128,234,0) 70%),radial-gradient(50% 60% at 88% 22%,#a99af2 0%,rgba(169,154,242,0) 70%),
+ radial-gradient(60% 60% at 78% 100%,#f4a3c6 0%,rgba(244,163,198,0) 70%),radial-gradient(55% 55% at 12% 100%,#f8bfa4 0%,rgba(248,191,164,0) 70%),
+ linear-gradient(180deg,#5d86e6 0%,#9aa4ef 55%,#eeb3cf 100%)}
+.hero .blobs{display:none}
+.hero .eyebrow{color:rgba(255,255,255,.9)}
+.hero h1{color:#fcfbf8;font-weight:500}
+.hero .rot{color:#fff}.hero .rot b{background:linear-gradient(transparent 80%,rgba(255,255,255,.38) 80%,rgba(255,255,255,.38) 93%,transparent 93%)}
+.hero .ffl span{color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 18px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero p.lead{color:rgba(255,255,255,.94)}
+.hero .cta .k{color:rgba(255,255,255,.88)}
+.btn.big.hp.cta2{background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 18px 40px -18px rgba(11,31,58,.55)}
+.btn.big.hp.cta2:hover{background:#f4f2ed}
+.btn.big.hp.cta2 .os{color:var(--acc)}
+.btn.big.ghost.cta2{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:16px}
+.btn.big.ghost.cta2:hover{background:rgba(255,255,255,.24);border-color:#fff}
+/* trust strip */
+.trust{background:transparent;border-bottom:0}
+.trustin svg{color:var(--acc)}
+/* soft sections become rounded inset panels */
+.sec[style*="--soft"]{margin:0 12px;border-radius:32px}
+.band{margin:12px;border-radius:32px;background:linear-gradient(160deg,#0b1f3a 0%,#143569 100%)}
+.band h2{color:#fff}
+/* stat tiles + story cards */
+.num4>div{background:#fff;border-color:var(--line);border-radius:20px}
+.num4 b{font-family:var(--serif);font-weight:500;color:var(--ink)}
+.sst{border-radius:24px;background:linear-gradient(160deg,#79aefc 0%,#3f74e4 55%,#173f8f 100%)}
+.stories>:nth-child(2) .sst,.sst:nth-of-type(2){background:linear-gradient(160deg,#8fdcc6 0%,#2f9a8f 55%,#145a62 100%)}
+.stories>:nth-child(3) .sst,.sst:nth-of-type(3){background:linear-gradient(160deg,#c9b2f7 0%,#8c6be0 55%,#463294 100%)}
+.sst b{font-family:var(--serif);font-weight:500}
+.cmp.big{border-radius:20px}
+.cmp .us{background:#eef3fe}
+footer{background:#071a31}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><button class="logo" data-go="home" aria-label="AboveMind home"><i></i>AboveMind</button>
+<nav class="nav" id="nav"></nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap"><div class="fgrid">
+<div class="col"><div class="logo" style="color:#fff;cursor:default"><i></i>AboveMind</div><p style="margin-top:12px;max-width:22em">Psychiatric care, assessment first.</p></div>
+<div class="col"><b>AboveMind</b><span>How it works</span><span>Pricing</span><span>Help</span></div>
+<div class="col"><b>Clinicians</b><span>Join AboveMind</span><span>Clinician log in</span></div>
+<div class="col"><b>Legal</b><span>Terms of use</span><span>Privacy policy</span><span>Telehealth consent</span></div></div>
+<div class="crisis"><p><strong>If you are in crisis or thinking about harming yourself,</strong> call or text 988, or call 911. AboveMind is not for emergencies.</p>
+<p>MaiNDS™ assessment provided by MedLink Global. AboveMind does not provide medical care; care is provided by independent licensed clinicians. Currently available in California only; more states coming soon. Demo: sample clinicians, no payments processed.</p></div></div></footer>
+<script>
+{
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const P={anx:'M3 12c1.5-3 3 3 4.5 0s3 3 4.5 0 3 3 4.5 0 3 3 4.5 0',dep:'M7 15h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 15zM9 18l-1 2M13 18l-1 2M17 18l-1 2',ptsd:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',soc:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.7-5 6-5s6 2 6 5M16 11a2.5 2.5 0 1 0 0-5M17.5 15c2.2.4 3.5 2.2 3.5 5',mood:'M3 17l5-6 4 4 5-8 4 5',sub:'M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8',unsure:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01',arr:'M5 12h14M13 6l6 6-6 6',chev:'M6 9l6 6 6-6',check:'M5 12l5 5L20 7',doc:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',pin:'M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',shield:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',vid:'M3 7h12v10H3zM15 10l6-3v10l-6-3'};
+const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+const C=[['Anxiety','anx'],['Depression','dep'],['Trauma & PTSD','ptsd'],['Social anxiety','soc'],['Mood swings','mood'],['Alcohol or drug use','sub'],['Not sure yet','unsure']];
+const FEEL=[["I've felt unhappy for a long time",'Depression'],['I worry all the time','Anxiety'],["Something happened and I can't move on",'Trauma & PTSD'],["I'm not sure what's wrong",'Not sure yet']];
+const match=v=>{v=v.trim().toLowerCase();return FEEL.map((f,k)=>k).filter(k=>(FEEL[k][0]+' '+FEEL[k][1]).toLowerCase().includes(v))};
+const ROT=['depression','anxiety','trauma & PTSD','social anxiety','alcohol use','mania','impulsivity','anger','paranoia','psychosis'];
+setInterval(()=>{const r=document.querySelector('.rot b');if(!r||document.hidden)return;const i=(+r.dataset.i+1)%ROT.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches,sw=()=>{r.textContent=ROT[i];r.dataset.i=i};if(still||!r.animate)return sw();const a=r.animate([{transform:'none',opacity:1},{transform:'translateY(-.3em)',opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{sw();a.cancel();r.animate([{transform:'translateY(.3em)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}},2300);
+const CONDS=[['Depression','Depression',1],['Anxiety','Anxiety',1],['Trauma & PTSD','Trauma & PTSD',1],['Social anxiety','Social anxiety',1],['Alcohol use','Alcohol or drug use',0],['Drug use','Alcohol or drug use',0],['Anger','Not sure yet',0],['Impulsivity','Not sure yet',0],['Mania','Mood swings',0],['Paranoia','Not sure yet',0],['Psychosis','Not sure yet',0],['Not sure yet','Not sure yet',0]];
+const cmatch=v=>{v=v.trim().toLowerCase();return CONDS.map((c,k)=>k).filter(k=>CONDS[k][0].toLowerCase().includes(v))};
+const popList=v=>{const c=cmatch(v),f=match(v);
+ if(!c.length&&!f.length)return `<div class="none">Not on the list? That's okay. Start here and the assessment will find it.</div><div class="grp"><button class="chip" data-cond="${CONDS.length-1}">Not sure yet</button></div>`;
+ return (c.length?`<div class="lb">What MaiNDS measures</div><div class="grp">${c.map(k=>`<button class="chip" data-cond="${k}">${CONDS[k][2]?'<i></i>':''}${CONDS[k][0]}</button>`).join('')}</div>`:'')
+  +(f.length?`<div class="lb">Or how you've been feeling</div><div class="grp">${f.map(k=>`<button class="chip" data-feel="${k}">${FEEL[k][0]}</button>`).join('')}</div>`:'')};
+const PLANS=['Aetna','Anthem Blue Cross','Blue Shield of California','Cigna','Health Net','Kaiser Permanente','UnitedHealthcare','Medi-Cal','Medicare'];
+const TOTAL=128,MINS=34,PRICE=40;
+const QS=[
+ ['Emotion','felt sad, empty or down for most of the day?'],
+ ['Emotion','lost interest in things you used to enjoy?'],
+ ['Emotion','felt nervous, anxious or on edge?'],
+ ['Emotion','worried so much that it was hard to stop?'],
+ ['Thought','had thoughts that kept coming back, even when you tried to push them away?'],
+ ['Behavior','done things on impulse that you later regretted?'],
+ ['Functioning','found it hard to get through work, school or chores?'],
+ ['Functioning','had trouble falling or staying asleep?'],
+ ['Thought','felt that people were watching you or talking about you?'],
+ ['Behavior','had bursts of anger that were hard to control?'],
+ ['Emotion','felt so full of energy that you barely needed sleep?'],
+ ['Functioning','pulled away from friends or family?'],
+ ['Thought','found it hard to concentrate or make decisions?'],
+ ['Behavior','used alcohol or drugs to cope with how you feel?']];
+const qAt=n=>QS[(n-1)%QS.length];
+const FREQ=['Never','Rarely','Sometimes','Often','Almost always'];
+const ANA=[
+ {n:'Emotion',l:'Moderate',c:'mo',open:1,
+  p:['Your answers show symptoms of depression and anxiety in the moderate range (T-scores 68 and 66). Over the past two weeks you described feeling down, losing interest in things you usually enjoy, and worrying in a way that is hard to switch off, on most days.',
+     'Social anxiety is mildly raised, which often goes along with low mood and worry. Traumatic stress is within the typical range, so your symptoms are less likely to be tied to a specific past event.'],
+  see:['Low energy and motivation, often worse in the morning','Trouble focusing at work or school','Worry that keeps you up at night','Pulling back from friends and plans'],
+  help:['At this level, depression and anxiety often improve with medication, talk therapy or both','Many people notice a change within 4 to 8 weeks of starting treatment','Regular sleep, daylight and movement support treatment']},
+ {n:'Thought',l:'Normal',c:'n',
+  p:['Your answers do not suggest unusual thoughts, beliefs or perceptions. Paranoid ideation, grandiose ideation and psychosis are all within the typical range.',
+     'Paranoid ideation is slightly higher than average (T 54). This is common when someone feels anxious or stressed and is not a concern on its own.']},
+ {n:'Behavior',l:'Normal',c:'n',
+  p:['Anger, impulsivity, antisocial behavior and substance use are within the typical range. Your answers about alcohol do not point to problems with drinking.',
+     'There are no signs of manic activation, such as unusually high energy, racing thoughts or needing much less sleep. This matters for treatment choice, because some medications for depression need extra care when mania is present.']},
+ {n:'Functioning',l:'Mild',c:'m',
+  p:['Your symptoms are starting to affect daily life. You reported sleeping poorly several nights a week, feeling more stressed than usual and getting less done than you would like.',
+     'Daily functioning often improves as mood and anxiety are treated. Perceived stress (moderate) and sleep problems (mild) are worth raising with your clinician, since they can be treated directly too.'],
+  see:['Falling behind on work or home tasks','Feeling tired even after a full night in bed','Less patience with people around you'],
+  help:['Treating the main symptoms usually helps sleep and focus','Simple sleep routines and stress tools your clinician can suggest']}];
+const PAY=[["I'm paying for myself",'Pay $'+PRICE+' for the assessment'],['Pay with insurance','Get an itemized receipt to submit']];
+const DDESC=['Low mood and worry on most days.','No unusual thoughts or beliefs.','No concerns with anger, impulses or substance use.','Work, sleep and daily tasks are somewhat affected.'];
+const DOM=[['Emotion','Moderate',55,'Low mood and worry are showing up most days. This is common, and it usually responds well to treatment.'],['Thought','Normal',18],['Behavior','Normal',12],['Functioning','Mild',36]];
+const NEEDS=['Low mood or depression','Anxiety or worry','Panic attacks','Trauma or PTSD','Mood swings','Sleep problems','Focus and attention','Alcohol or drug use','Something else'];
+const needTxt=()=>st.needs.map(i=>NEEDS[i]).join(', ');
+const D=[
+ {n:'Dr. Elena Park, MD',tr:[0,1,2,5,6,8],s:'Dr. Park',r:'Psychiatrist',i:'EP',c:'',cred:'Board-certified in psychiatry',focus:'Depression, anxiety, panic, sleep',lang:'English, Korean',fee:45,len:'30 min',ph:'img/dr-video.jpg',exp:'12 years in practice',edu:'MD · Residency in psychiatry',appr:'Medication management with short, structured check-ins',why:'Your results show moderate emotional symptoms, mostly low mood and worry. Dr. Park focuses on depression and anxiety in adults.',bio:'I help adults who feel stuck in low mood or constant worry. We start from your MaiNDS™ report, agree on clear goals, and adjust treatment together at each visit.',rate:'4.9',rc:38,rv:'She had already read my report, so we spent the visit on a plan instead of starting from zero. I felt listened to.',rn:'Priya K.'},
+ {n:'Jordan Reyes, PMHNP-BC',tr:[0,1,3,4,5,7,8],s:'Jordan Reyes',r:'Psychiatric nurse practitioner',i:'JR',c:'b',cred:'Board-certified PMHNP',focus:'Depression, anxiety, trauma, sleep',lang:'English, Spanish',fee:39,len:'30 min',exp:'8 years in practice',edu:'MSN · Board-certified PMHNP',appr:'Medication management and supportive check-ins',why:'Your results show moderate emotional symptoms. Jordan treats depression, anxiety and trauma, and has openings this week.',bio:'I work with adults dealing with anxiety, low mood and the after-effects of hard experiences. I keep things practical and move at your pace.',rate:'4.8',rc:24,rv:'Easy to talk to and very clear about next steps. I had a prescription the same day.',rn:'Marco D.'}];
+const st={feel:'',concern:'Not sure yet',qn:1,ans:{},acct:false,after:'checkout',paid:false,finished:false,booked:false,email:'alex.morgan@example.com',doc:0,slot:'',ins:"I'm paying for myself",name:'Alex',last:'Morgan',needs:[],note:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('newco_st')||'{}'))}catch(e){}
+const answered=()=>st.paid?Math.max(0,Math.min(st.qn,TOTAL)-1):0;
+const save=()=>{try{localStorage.setItem('newco_st',JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=()=>{const out=[],d=new Date();while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(new Date(d))}return out};
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const SLOTS=days().map((d,k)=>({d:fmt(d),t:[['9:00 AM','11:30 AM','4:00 PM'],['10:00 AM','1:30 PM'],['8:30 AM','12:00 PM','5:30 PM']][k]}));
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h;window.scrollTo(0,0)};
+const top=(pct,back)=>`<div class="top">${back==='none'?'':`<button class="back" data-act="${back}">← Back</button>`}<div class="bar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>`;
+const avatar=(d,cls)=>d.ph?`<img class="av ph ${cls}" src="${d.ph}" alt="">`:`<div class="av ${d.c} ${cls}">${d.i}</div>`;
+const docCard=(d,big)=>`<div class="doc">${avatar(d,big?'lg':'')}<div><h3 style="${big?'font-size:24px':''}">${d.n}</h3><div class="k">${d.r}</div>${big?`<div class="k">${d.cred}</div>`:''}</div></div>`;
+const opts=(arr,sel)=>arr.map(o=>`<option${o===sel?' selected':''}>${o}</option>`).join('');
+const resultCard=`<div class="card"><div class="k">Your MaiNDS™ results · Emotion</div><div class="lvl" style="margin-top:4px">Moderate</div><div class="meter"><i style="left:55%"></i></div><div class="scale"><span>Normal</span><span>Mild</span><span>Moderate</span><span>Severe</span></div></div>`;
+const cardPay=(amt,act)=>`<div class="pay"><button class="btn full black" data-act="${act}">Express checkout</button><div class="note" style="text-align:center">or pay with card</div>
+<div class="fake"><span>Card number</span><span>1234 1234 1234 1234</span></div><div class="row2"><div class="fake"><span>Expiry</span><span>MM / YY</span></div><div class="fake"><span>CVC</span><span>123</span></div></div>
+<button class="btn full" data-act="${act}">Pay $${amt}</button><p class="note" style="text-align:center">Secure payment by Stripe. You'll get an itemized receipt.</p></div>`;
+const MIC='<svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+const HANG='<svg viewBox="0 0 24 24" width="16" height="16"><path fill="#fff" d="M3 13.6c5-4.3 13-4.3 18 0l-2 2.9-3.4-1.1v-2.3a12 12 0 0 0-7.2 0v2.3L5 16.5z"/></svg>';
+const ART=[
+ `<span class="num">01</span><div class="ui">
+<div class="uh"><span>Question 3 of ${TOTAL}</span></div><div class="ubar"><i style="width:24%"></i></div>
+<p class="uq">How often have you felt down lately?</p>
+<div class="uo">Not at all</div><div class="uo on"><span class="rd"></span>Several days</div><div class="uo">Nearly every day</div></div>
+<span class="fchip f1">${ic('lock')}Private & secure</span>`,
+ `<span class="num">02</span><div class="ui">
+<div class="uh"><b>MaiNDS™ report</b><span class="okp">Complete</span></div>
+${DOM.map(([n,l,v])=>`<div class="ur"><span>${n}</span><div class="um"><i style="left:${v}%"></i></div><em>${l}</em></div>`).join('')}</div>
+<span class="fchip f2">${ic('doc')}Full clinical report</span>`,
+ `<span class="num">03</span><div class="ui uv">
+<div class="vid"><div class="vav"></div><span class="vn">Dr. Elena Park</span><span class="self"></span></div>
+<div class="ctl"><i>${MIC}</i><i>${ic('vid')}</i><i class="end">${HANG}</i></div></div>
+<span class="fchip f3">${ic('check')}Thu 11:30 AM</span>`];
+
+const V={
+home:()=>`<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i></i></div><div class="wrap">
+<div class="eyebrow">Psychiatric care, assessment first</div>
+<h1>See the right psychiatrist<br>for <span class="rot"><b data-i="0">depression</b></span></h1>
+<div class="ffl"><span>Better matched, for less.</span></div>
+<p class="lead">Take one medical-grade assessment and we send your results to a psychiatrist matched to you. Prefer to skip it? Booking a psychiatrist is always free.</p>
+<div class="cta stack"><button class="btn big hp cta2" data-act="fresh"><span class="ot">Start with assessment</span><span class="os">5× more open slots · usually seen within 48 hours</span></button><button class="btn big ghost cta2" data-go="needs">Browse psychiatrists</button><span class="k">Available in California only · more states coming soon</span></div>
+</div></section>
+<section class="trust"><div class="wrap trustin"><span>${ic('doc')}MaiNDS™ by MedLink Global</span><span>${ic('check')}Validated in Frontiers in Psychology</span><span>${ic('check')}Aligned with DSM-5</span><span>${ic('shield')}Board-certified psychiatric clinicians</span></div></section>
+<section class="sec" id="value"><div class="wrap"><div class="shead"><div class="eyebrow">Why it works</div><h2>More accurate care, for a fraction of the cost.</h2><p>One assessment covers what usually takes several clinic visits, and your psychiatrist gets the results before you meet.</p></div>
+<div class="num4"><div><b>$0</b><span>to book a psychiatrist, with or without the assessment</span></div><div><b>$${PRICE}</b><span>for the full assessment, vs $100–200 at a clinic</span></div><div><b>&lt;$50</b><span>online psychiatrist visit, paid after the visit</span></div><div><b>27</b><span>clinical and supplemental scales in one assessment</span></div></div></div></section>
+<section class="sec" id="how" style="background:var(--soft)"><div class="wrap"><h2>How it works</h2><div class="steps">
+<div class="step"><div class="art">${ART[0]}</div><span class="tag2">$${PRICE} · one time</span><h3>Take the assessment</h3><p>About ${MINS} minutes, at your own pace. You pay once, before you start.</p></div>
+<div class="step"><div class="art">${ART[1]}</div><span class="tag2">Included</span><h3>Get two reports</h3><p>A summary for you and a professional report for your psychiatrist, ready to send to any clinic.</p></div>
+<div class="step"><div class="art">${ART[2]}</div><span class="tag2">Free to book · pay after</span><h3>See your psychiatrist</h3><p>Book a video visit with the psychiatrist matched to you. Pay them after the visit.</p></div>
+</div><div class="center"><button class="btn" data-act="fresh">Start assessment</button><p class="fine">Or <button class="link" style="padding:0" data-go="needs">book a psychiatrist for free</button> without the assessment.</p></div></div></section>
+<section class="sec band"><div class="wrap bandin"><div><div class="eyebrow" style="color:#bbd1f7">Two reports, one assessment</div><h2>A report your psychiatrist can act on.</h2><p>Quick quizzes check one condition at a time. MaiNDS™ looks across emotion, behavior, thought and functioning, then turns your answers into two reports.</p>
+<ul><li>You get a clear summary in plain language</li><li>Your psychiatrist gets a professional report, like a prescribing guide</li><li>Send it to any clinic, online or in person</li></ul></div>
+<div class="mock" aria-hidden="true">${resultCard}<div class="card crep"><div class="ah"><div class="k">MaiNDS™ clinical report · For your psychiatrist</div></div>
+<div class="crow"><span>Global severity</span><b>T 66 · Moderate</b></div><div class="crow"><span>Leading scales</span><b>Depression 68 · Anxiety 66</b></div><div class="crow"><span>Risk screen</span><b class="okc">No current risk</b></div><div class="crow"><span>Treatment notes</span><b>Considerations and follow-up questions</b></div></div></div></div></section>
+<section class="sec cost" id="why"><div class="wrap"><div class="shead"><div class="eyebrow">Why AboveMind</div><h2>Professional care,<br>without the long wait.</h2><p>See a psychiatrist sooner, and make your first visit count.</p></div>
+<div class="cmpw"><table class="cmp big"><thead><tr><th></th><th>Going straight to a clinic</th><th class="us">With AboveMind</th></tr></thead><tbody>
+<tr><td>Wait time</td><td>Often weeks</td><td class="us">Usually within 48 hours</td></tr>
+<tr><td>First visit</td><td>Starts from scratch</td><td class="us">Starts with your full results</td></tr>
+<tr><td>Report</td><td>Depends on the clinic</td><td class="us">Professional report, ready to send to any clinic</td></tr>
+</tbody></table></div>
+<div class="feat" style="margin-top:28px">
+<div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span><b>Psychiatry only</b><p>Every clinician is a board-certified psychiatrist or psychiatric nurse practitioner.</p><span class="pf">Specialists</span></div>
+<div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Medical-grade assessment</b><p>MaiNDS™ is validated in peer-reviewed research and aligned with DSM-5.</p><span class="pf">Clinic-ready report</span></div>
+<div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11"/></svg></span><b>No upfront visit fee</b><p>Book now and pay your psychiatrist after the visit, in clinic or by secure link.</p><span class="pf">Pay after</span></div>
+<div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Your consent first</b><p>Your report goes to your psychiatrist only if you say yes.</p><span class="pf">You decide</span></div></div></div></section>
+<section class="sec" id="stories" style="padding-top:0"><div class="wrap"><div class="shead"><div class="eyebrow">Patient stories</div><h2>Care that starts with the full picture</h2><p>For less than going straight to a clinic.</p></div><div class="stories">
+<div class="qc qa"><span class="tg">$40 instead of $180</span><q>A clinic quoted me $180 for an evaluation. Here the assessment was $40, and my psychiatrist already knew my history when we met.</q><div class="who"><i>DL</i><div>Daniel L.<small>Patient, from Sacramento</small></div></div></div>
+<div class="smid"><div class="sph" role="img" aria-label="A clinician reviewing a MaiNDS report on a tablet"><span>MaiNDS report ready</span></div><div class="sst"><div class="vs"><span>Clinic evaluation · $100–200</span></div><div><b>$${PRICE}</b><p>for the full MaiNDS™ assessment</p></div></div></div>
+<div class="qc qb"><span class="tg">A plan in one visit</span><q>My psychiatrist had already read my report, so we didn't start from zero. We agreed on a plan in one visit. Under $90 all in.</q><div class="who"><i>MR</i><div>Maya R.<small>Patient, from Austin</small></div></div></div>
+</div><p class="snote">Sample stories for this demo. Individual results vary.</p></div></section>
+<section class="sec" id="faq" style="background:var(--soft)"><div class="wrap faq"><h2>Questions</h2>
+<details><summary>What is MaiNDS?</summary><p>MaiNDS™ is a medical-grade psychiatric assessment by MedLink Global. It measures emotion, behavior, thought and functioning with 13 clinical scales and 14 supplemental scales. It is validated in peer-reviewed research published in Frontiers in Psychology.</p></details>
+<details><summary>Do I have to take the assessment?</summary><p>No. You can book a psychiatrist for free without it. The assessment is optional. It gives your psychiatrist your full results before your first visit.</p></details>
+<details><summary>What does the $${PRICE} include?</summary><p>A one-time fee for the full MaiNDS™ assessment: a summary for you, a professional report for your psychiatrist, and matching. It is not a visit or booking fee. It's self-pay and may not be covered by insurance. You'll get an itemized receipt.</p></details>
+<details><summary>Do I pay for the visit upfront?</summary><p>No. Booking is free. You pay your psychiatrist after the visit, in clinic or by a secure link they send. Online visits are usually under $50.</p></details>
+<details><summary>Where can I see a psychiatrist?</summary><p>AboveMind is currently available in California only, with online and in-person visits. More states are coming soon.</p></details>
+<details><summary>Is my result a diagnosis?</summary><p>No. It shows how strongly symptoms are showing up. Only your psychiatrist can diagnose and prescribe.</p></details>
+<details><summary>What if I need help right now?</summary><p>Call or text 988, or call 911. AboveMind is not for emergencies.</p></details></div></section>`,
+
+scale:()=>`<div class="flow wide scl">${top(4,'home')}
+<div class="sgrid"><div class="sleft">
+<div class="eyebrow" style="margin-bottom:8px">Assessment</div>
+<h2 style="margin:0 0 18px">Get assessed, then matched${SCN[st.concern]?` for ${SCN[st.concern]}`:''}</h2>
+<div class="k">Psychiatric assessment by MedLink Global</div><div class="mname"><h3 style="font-size:34px;margin:4px 0 12px">MaiNDS™</h3></div>
+<div class="badges"><span class="badge">Medical-grade</span><span class="badge">Validated in peer-reviewed research</span><span class="badge">Aligned with DSM-5</span></div>
+<p style="font-size:17px;color:#314156">${TOTAL} questions, about ${MINS} minutes. Your results go to a psychiatrist matched to you, so your first visit starts with the full picture.</p>
+<h3 style="margin:26px 0 12px;font-size:17px">What you get</h3>
+<div class="outc"><div><b>For you</b><p>A clear summary of your results, in plain language.</p></div><div class="need"><b>For your psychiatrist</b><p>A professional report with scored scales and treatment notes. Send it to any clinic.</p></div></div>
+</div>
+<div class="panel startc"><div class="sfree"><span class="tag">One time</span><div class="big" style="font-size:34px;margin:10px 0 0">$${PRICE}</div><div class="k">Full assessment · two reports · matching</div></div>
+<ul class="perks"><li><b>5× more open slots</b> than booking without it</li><li><b>Usually seen within 48 hours</b></li></ul>
+<button class="btn big full" style="margin-top:20px" data-act="begin">Continue</button>
+<p class="fine">Self-pay · save and continue anytime</p>
+<div class="ifcare"><div class="k">Rather skip it?</div><p style="margin:6px 0 0;font-size:14px"><button class="link" style="padding:0" data-go="needs">Book a psychiatrist for free</button></p></div></div>
+</div></div>`,
+
+needs:()=>`<div class="flow">${top(15,'home')}
+<div class="k">Free to book</div><h2 style="margin:6px 0 6px">What would you like help with?</h2><p class="sub">Pick all that apply. We'll show psychiatrists who treat it, and your psychiatrist sees it before your visit.</p>
+<form id="nf"><div class="nchips">${NEEDS.map((n,i)=>`<button type="button" class="chip${st.needs.includes(i)?' on':''}" data-need="${i}">${n}</button>`).join('')}</div>
+<div class="f" style="margin-top:24px"><label for="nt">Tell us a bit more <span class="k" style="font-weight:400">(optional)</span></label><textarea id="nt" rows="4" placeholder="For example: I've felt low and tired for about two months, and it's hard to focus at work.">${esc(st.note)}</textarea></div>
+<button type="button" class="btn full" data-act="toDocs" ${st.needs.length?'':'disabled'}>See psychiatrists</button></form>
+<p class="fine">Not sure what's going on? <button class="link" style="padding:0" data-act="fresh">The MaiNDS™ assessment can help</button></p></div>`,
+
+doctors:()=>{const L=D.map((d,i)=>[d,i,st.needs.filter(k=>d.tr.includes(k)).length]).sort((a,b)=>b[2]-a[2]);
+ return `<div class="flow wide">${top(40,'toNeeds')}
+<div class="k">Free to book · pay after your visit</div><h2 style="margin:6px 0 6px">Psychiatrists for you</h2><p class="sub" style="margin:0 0 22px">For ${esc(needTxt().toLowerCase().replace('ptsd','PTSD'))} · <button class="link" style="padding:0" data-go="needs">Edit</button></p>
+<div class="dlist">${L.map(([d,i,m])=>`<div class="panel dcard">${avatar(d,'lg')}<div class="dinfo"><h3>${d.n}${m===st.needs.length?'<span class="fit">Treats all you picked</span>':''}</h3><div class="k">${d.r} · ${d.exp}</div><p>Treats ${d.focus.toLowerCase()}</p><div class="k">${ic('vid')} Video · ${d.len} · $${d.fee}, paid after your visit</div></div><button class="btn" data-pick="${i}">See times</button></div>`).join('')}</div>
+<p class="fine" style="margin-top:18px">Want your psychiatrist to start with your full results? <button class="link" style="padding:0" data-act="fresh">Add the MaiNDS™ assessment</button></p></div>`},
+
+test:()=>{const n=st.qn,[s,t]=qAt(n);
+ return `<div class="flow">${top(n/TOTAL*100,'tback')}
+<div class="ml"><div class="mlhead"><span>MaiNDS™ · ${s}</span><span>Question ${n} of ${TOTAL}</span></div><div class="mlbody">
+<div class="k" style="margin-bottom:6px">In the past two weeks, how often have you…</div><h2 style="font-size:26px;margin-bottom:20px">${t}</h2>
+<div class="opts" style="margin:0">${FREQ.map((f,i)=>`<button class="opt" data-a="${i}">${f}</button>`).join('')}</div></div></div>
+<p class="note" style="margin-top:14px">If you're thinking about harming yourself, call or text 988 now.</p>
+<p style="display:flex;gap:20px;flex-wrap:wrap"><button class="link" data-act="pause">Save and continue later</button>${n<TOTAL?'<button class="link" style="color:var(--muted);font-weight:500" data-act="skipend">Skip to last question (demo)</button>':''}</p></div>`},
+
+signup:()=>{const bk=st.after==='book';return `<div class="flow">${top(bk?90:6,'toUnlock')}
+<h2>Create your account</h2>
+<p class="sub">${bk?'Create an account to confirm your visit. Nothing to pay now.':`Your report and receipts are kept in your account. Next, you'll pay $${PRICE} for the assessment.`}</p>
+<div class="sso"><button class="btn line full" data-act="sso"><b class="gl">G</b>Continue with Google</button><button class="btn line full" data-act="sso"><svg class="apl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#000" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>Continue with Apple</button></div>
+<div class="or"><span>or with email</span></div>
+<form id="sf"><div class="f"><label for="se">Email</label><input id="se" type="email" autocomplete="off" value="${esc(st.email)}" required></div>
+<div class="f"><label for="sp">Password</label><input id="sp" type="password" autocomplete="new-password" value="demo-pass-1" required></div>
+<label class="check"><input id="sc" type="checkbox" checked required><span>I agree to the Terms of Use and Privacy Policy, and consent to AboveMind keeping my health information to provide care.</span></label>
+<button class="btn full" style="margin-top:16px">Create account and continue</button></form>
+<p class="fine">Already have an account? <button class="link" style="padding:0" data-act="sso">Log in</button></p></div>`},
+
+checkout:()=>`<div class="flow">${top(8,'toUnlock')}<h2>Checkout</h2><div class="k" style="margin-top:4px">Signed in as ${esc(st.email)}</div>
+<div class="panel" style="margin-top:20px"><div class="price"><div><h3>Full MaiNDS™ assessment</h3><div class="k">${TOTAL} questions · results · clinical report · matched psychiatrist</div></div><strong>$${PRICE}</strong></div><p class="fine" style="text-align:left;margin:10px 0 0">One-time assessment fee. Not a visit or booking fee. Self-pay.</p>${cardPay(PRICE,'pay')}</div></div>`,
+
+booking:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Booking your visit…</h3></div>`,
+
+paying:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Confirming payment…</h3></div>`,
+
+profile:()=>`<div class="flow">${top(10,'none')}
+<div class="k">Payment confirmed</div><h2 style="margin-top:6px">A few details before you continue</h2><p class="sub">Your clinical report needs these. We keep them private.</p>
+<form id="pf" style="margin-top:22px"><div class="row2"><div class="f"><label for="fn">Legal first name</label><input id="fn" type="text" autocomplete="off" value="Alex" required></div><div class="f"><label for="ln">Legal last name</label><input id="ln" type="text" autocomplete="off" value="Morgan" required></div></div>
+<div class="row2"><div class="f"><label for="dob">Date of birth</label><input id="dob" type="text" autocomplete="off" value="04/18/1996" required></div><div class="f"><label for="sx">Sex assigned at birth</label><select id="sx"><option>Female</option><option>Male</option><option>Intersex</option><option>Prefer not to say</option></select></div></div>
+<div class="f"><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="off" value="(555) 014-2290" required></div>
+<button class="btn full" style="margin-top:6px">Start assessment</button></form></div>`,
+
+finishing:()=>`<div class="flow" style="text-align:center"><div class="spin"></div><h3>Scoring your assessment…</h3><p class="sub">This takes a few seconds.</p></div>`,
+
+results:()=>{const today=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ const lv=t=>t>=70?['Severe','s']:t>=65?['Moderate','mo']:t>=60?['Mild','m']:['Normal','n'];
+ const pos=t=>Math.max(0,Math.min(100,(t-30)/60*100));
+ const bar=t=>`<div class="tb"><i class="z"></i><b class="${lv(t)[1]}" style="width:${pos(t)}%"></b></div>`;
+ const row=([n,t,pc])=>`<tr><td>${n}</td><td>${bar(t)}</td><td class="num">${t}</td><td class="num">${pc}</td><td><span class="lv ${lv(t)[1]}">${lv(t)[0]}</span></td></tr>`;
+ const grp=(g,rows)=>`<tr class="grp"><td colspan="5">${g}</td></tr>${rows.map(row).join('')}`;
+ return `<div class="flow wide"><div class="rhead"><div><div class="k">MaiNDS™ report · Assessment complete</div><h2 style="margin:6px 0 8px">Your MaiNDS™ results</h2>
+<div class="rmeta"><span>Completed ${today}</span><span>${TOTAL} items</span><span>13 clinical + 14 supplemental scales</span><span>Report ID MN-2612-0493</span></div></div>
+<button class="btn line" data-act="pdf">${ic('doc')}Download PDF</button></div>
+<div class="rgrid"><div class="rmain">
+<div class="panel"><div class="ah"><div><div class="k">Overall picture</div><div class="lvl" style="margin-top:2px">Moderate</div></div><span class="lv mo">Needs care</span></div>
+<p style="margin:10px 0 14px;color:#314156">Your answers point mainly to symptoms of depression and anxiety, at a level where treatment usually helps. Other areas look typical.</p>
+<ul class="kf"><li><b>Depression and anxiety</b> are in the moderate range, higher than about 95% of adults.</li><li><b>Sleep and stress</b> are also affected, and daily functioning is mildly impacted.</li><li><b>No signs</b> of psychosis, mania or substance-related problems.</li></ul></div>
+
+<h3 class="rh">By domain</h3>
+<div class="dgrid">${DOM.map(([n,l,p],i)=>`<div class="panel dc${i?'':' top1'}"><div class="ah"><b>${n}</b><span class="lv ${{Normal:'n',Mild:'m',Moderate:'mo',Severe:'s'}[l]}">${l}</span></div><div class="meter sm" style="margin:14px 0 10px"><i style="left:${p}%"></i></div><p>${DDESC[i]}</p></div>`).join('')}</div>
+
+<h3 class="rh">Detailed analysis <small>Tap a section to read more</small></h3>
+<div class="ana">${ANA.map(a=>`<details${a.open?' open':''}><summary><span class="an">${a.n}</span><span class="lv ${a.c}">${a.l}</span><i class="chv">${ic('chev')}</i></summary>
+<div class="ab">${a.p.map(x=>`<p>${x}</p>`).join('')}${a.see?`<div class="acols"><div><h4>What you might notice</h4><ul>${a.see.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>What usually helps</h4><ul>${a.help.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`:''}</div></details>`).join('')}
+<details><summary><span class="an">Questions to bring to your visit</span><i class="chv">${ic('chev')}</i></summary><div class="ab"><ul class="qs"><li>How long have I been feeling this way, and did low mood or worry come first?</li><li>Would medication, therapy or both fit me best?</li><li>What side effects should I watch for, and when should I expect to feel better?</li><li>What can I do about sleep and stress in the meantime?</li></ul></div></details>
+<details><summary><span class="an">How to read this report</span><i class="chv">${ic('chev')}</i></summary><div class="ab"><p><b>T-scores</b> compare your answers with a large group of adults. 50 is average. 60 to 64 is mild, 65 to 69 is moderate and 70 or above is severe.</p><p><b>Percentile</b> shows how many adults score lower than you. The 96th percentile means your score is higher than 96 out of 100 adults.</p><p>MaiNDS™ looks at many areas at once, so one high score is read together with the rest. Your clinician will confirm what it means for you.</p></div></details></div>
+
+<h3 class="rh">Clinical scales <small>T-score · 50 is average · 60+ is above typical</small></h3>
+<div class="panel tpad"><table class="sct"><thead><tr><th>Scale</th><th><span class="tk"><i>30</i><i style="left:50%">60</i><i style="left:66.7%">70</i><i style="left:100%">90</i></span></th><th class="num">T</th><th class="num">%ile</th><th>Level</th></tr></thead><tbody>
+${grp('Emotion',[['Depression',68,'96th'],['Anxiety',66,'95th'],['Social anxiety',61,'86th'],['Traumatic stress',57,'76th']])}
+${grp('Thought',[['Paranoid ideation',54,'66th'],['Grandiose ideation',46,'34th'],['Psychosis',45,'31st']])}
+${grp('Behavior',[['Anger',55,'69th'],['Alcohol use',54,'66th'],['Impulsivity',52,'58th'],['Manic activation',48,'42nd'],['Antisocial',43,'25th'],['Drug use',41,'18th']])}
+</tbody></table></div>
+
+<h3 class="rh">Supplemental scales <small>6 of 14 shown</small></h3>
+<div class="panel tpad"><div class="sup">${[['Perceived stress','Moderate','mo'],['Sleep problems','Mild','m'],['Daily functioning','Mild','m'],['Loneliness','Mild','m'],['Physical symptoms','Normal','n'],['Self-esteem','Normal','n']].map(([n,l,c])=>`<div><span>${n}</span><span class="lv ${c}">${l}</span></div>`).join('')}</div>
+<p class="fine" style="text-align:left;margin:12px 0 0">The other 8 scales and item-level answers are in your clinician's report.</p></div>
+
+<div class="r2"><div class="panel"><div class="k">Safety screen</div><h3 style="margin:4px 0 6px">${ic('check')} No current risk indicated</h3><p class="fine" style="text-align:left;margin:0">If that changes, call or text 988 anytime. It's free and confidential.</p></div>
+<div class="panel"><div class="k">Response quality</div><ul class="vq"><li>${ic('check')}Consistent answers</li><li>${ic('check')}Rare responses within range</li><li>${ic('check')}Completion time typical (${MINS} min)</li></ul></div></div>
+<p class="note" style="margin-top:18px">MaiNDS™ is a screening and assessment tool, not a diagnosis. A licensed clinician reviews your results with you before any treatment. Sample data shown in this demo.</p>
+</div>
+
+<aside class="rside"><div class="panel rec"><div class="k">Recommended care</div><h3 style="margin:4px 0 14px">Psychiatric video visit</h3>
+<dl class="sum"><dt>Level of care</dt><dd>Outpatient</dd><dt>Focus</dt><dd>Depression, anxiety</dd><dt>Timing</dt><dd>Within the next 2 weeks</dd><dt>Format</dt><dd>Video visit · 30 min</dd><dt>Visit fee</dt><dd>Under $50 · pay after</dd></dl>
+<div class="rdoc">${avatar(D[st.doc],'')}<div><div class="k">Your matched clinician</div><b>${D[st.doc].n}</b><div class="k">${D[st.doc].r} · ${D[st.doc].exp}</div></div></div>
+<button class="btn full" style="margin-top:16px" data-go="match">Next: book your clinician</button>
+<button class="btn line full" style="margin-top:10px" data-go="account">Finish for now</button>
+<p class="fine">Your report is saved in your dashboard, so you can book anytime. Your clinician sees the full report only if you agree.</p></div></aside>
+</div></div>`},
+
+account:()=>{const d=D[st.doc],today=fmt(new Date());
+ const visit=st.booked?`<div class="k">Upcoming visit</div><div style="margin:12px 0 14px">${docCard(d)}</div><dl class="sum"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd>${st.finished?`<dt>Report</dt><dd>Shared with ${d.s}</dd>`:st.needs.length?`<dt>Reason</dt><dd>${esc(needTxt())}</dd>`:''}</dl><div class="abtn"><button class="btn" disabled>Join video visit</button><button class="link" data-go="match">Reschedule</button></div><p class="fine" style="text-align:left">The join button opens 10 minutes before your visit.</p><div class="again"><span>Need another visit?</span><button class="link" style="padding:0" data-act="again">Book another visit</button></div>`
+  :st.finished?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Book your first visit</h3><p style="margin:0 0 16px;color:#314156">You've been matched with ${d.s} based on your MaiNDS™ results.</p><button class="btn" data-go="match">See your clinician</button>`
+  :st.paid?`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Finish your assessment</h3><p style="margin:0 0 16px;color:#314156">You're on question ${Math.min(st.qn,TOTAL)} of ${TOTAL}. About ${Math.max(1,Math.round((TOTAL-st.qn)/TOTAL*MINS))} min left. Pick up right where you stopped.</p><button class="btn" data-act="resume">Continue assessment</button>`
+  :`<div class="k">Next step</div><h3 style="margin:6px 0 6px">Book a psychiatrist</h3><p style="margin:0 0 16px;color:#314156">Booking is free. Add the MaiNDS™ assessment ($${PRICE}) if you'd like your psychiatrist to start with your full results.</p><div class="abtn"><button class="btn" data-go="needs">Browse psychiatrists</button><button class="btn line" data-act="fresh">Start assessment</button></div>`;
+ const report=st.finished?`<div class="ah"><div><div class="k">MaiNDS™ report · Completed ${today}</div><h3 style="margin:4px 0 0">Your results</h3></div><span class="tag">${st.booked?'Shared with '+d.s:'Private to you'}</span></div>
+<div style="margin-top:14px">${DOM.map(([n,l,p])=>`<div class="drow"><b>${n}</b><div class="meter sm"><i style="left:${p}%"></i></div><span>${l}</span></div>`).join('')}</div>
+<div class="abtn"><button class="btn line" data-go="results">View results</button><button class="btn line" data-act="pdf">Download report (PDF)</button></div>`
+  :!st.paid?`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 6px">Not started</h3><p style="margin:0 0 16px;color:#314156">Optional · $${PRICE} one time. Your psychiatrist gets your full results before your next visit.</p><button class="btn line" data-act="fresh">Start assessment</button>`
+  :`<div class="k">MaiNDS™ report</div><h3 style="margin:4px 0 10px">In progress</h3><div class="bar"><i style="width:${Math.round(answered()/TOTAL*100)}%"></i></div><p class="fine" style="text-align:left">${answered()} of ${TOTAL} answered · your answers are saved</p>`;
+ return `<div class="flow wide"><div class="acch"><span class="ava xl2">${ini()}</span><div style="flex:1"><div class="k">My dashboard</div><h2 style="margin:0">Hi, ${esc(st.name)}</h2><div class="k">${esc(st.name+' '+(st.last||''))} · ${esc(st.email)}</div></div><button class="link" data-act="logout">Log out</button></div>
+<div class="agrid"><div class="acol"><div class="panel">${visit}</div><div class="panel">${report}</div></div>
+<div class="acol"><div class="panel"><h3 style="margin:0 0 4px">Receipts</h3><p class="fine" style="text-align:left;margin:0 0 6px">Itemized receipts for your records.</p>
+${st.paid?`<div class="rrow"><div><b>MaiNDS™ assessment</b><div class="k">${today} · Card ending 4242</div></div><div class="rr"><b>$${PRICE}</b><button class="link" data-act="pdf">Receipt</button></div></div>`:'<div class="rrow"><span class="k">No payments yet</span></div>'}
+</div>
+<div class="panel"><div class="ah"><h3 style="margin:0">Account details</h3><button class="link">Edit</button></div>
+<dl class="sum" style="margin-top:12px"><dt>Name</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>Email</dt><dd>${esc(st.email)}</dd><dt>State</dt><dd>California</dd><dt>Coverage</dt><dd>Self-pay</dd><dt>Payment</dt><dd>${st.paid?'Card ending 4242':'Not added yet'}</dd></dl></div></div></div></div>`},
+
+match:()=>{const d=D[st.doc];
+ const stars='<span class="stars">'+'★★★★★'+'</span>';
+ return `<div class="flow wide">${st.finished?'':top(60,'toDocs')}<div class="k">${st.finished?'Matched to your MaiNDS™ results':'Free to book · pay after your visit'}</div><h2 style="margin:6px 0 22px">${st.finished?'Your clinician':d.n}</h2>
+<div class="mgrid"><div class="mleft">
+<div class="panel prof"><div class="phead">${avatar(d,'xl')}<div><h3 class="pn">${d.n}</h3><div class="pr">${d.r}</div><div class="k">${d.cred}</div><div class="pmeta"><span>${ic('vid')} Video visits</span><span>Psychiatry</span><span>${d.exp}</span></div></div></div>
+${st.finished?`<div class="why"><div class="wk">Why we matched you</div><p>${d.why}</p></div>`:''}
+<div class="rate"><div class="rs"><b>${d.rate}</b>${stars}<small>${d.rc} reviews</small></div><div class="rq"><p>“${d.rv}”</p><small>${d.rn} · Verified patient</small></div></div></div>
+<div class="panel"><h3 style="margin:0 0 8px">About</h3><p style="margin:0 0 18px;color:#314156">${d.bio}</p>
+<dl class="sum dl2"><dt>Treats</dt><dd>${d.focus}</dd><dt>Approach</dt><dd>${d.appr}</dd><dt>Languages</dt><dd>${d.lang}</dd><dt>Education</dt><dd>${d.edu}</dd><dt>Experience</dt><dd>${d.exp}</dd></dl></div>
+</div>
+<div class="panel bookc"><div class="bh"><div><div class="k">Video visit · ${d.len}</div><div class="bp">$${d.fee}</div></div><span class="tag">Openings this week</span></div>
+<h3 style="margin:18px 0 2px">Choose a time</h3><div class="k">Pacific time</div>
+${SLOTS.map(s=>`<div style="margin-top:12px"><div class="k">${s.d}</div><div class="slots" style="margin-top:6px">${s.t.map(t=>{const id=s.d+' · '+t;return `<button class="slot${st.slot===id?' on':''}" data-slot="${id}">${t}</button>`}).join('')}</div></div>`).join('')}
+<button class="btn full" style="margin-top:22px" data-go="book" ${st.slot?'':'disabled'}>Continue</button>
+<p class="fine">Book free · Pay after your visit · Free to reschedule up to 24h before</p>
+<p style="text-align:center;margin:6px 0 0">${st.finished?`<button class="link" data-act="swap">${st.doc?'Back to '+D[0].s:'Not the right fit? See another clinician'}</button>`:'<button class="link" data-go="doctors">See all psychiatrists</button>'}</p></div>
+</div></div>`},
+
+book:()=>{const d=D[st.doc];
+ return `<div class="flow">${top(90,'toMatch')}<h2>Confirm your visit</h2>
+<div class="panel" style="margin:20px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>Patient</dt><dd>${esc(st.name+' '+(st.last||''))}</dd><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · ${d.len}</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd>${!st.finished&&st.needs.length?`<dt>Reason</dt><dd>${esc(needTxt())}${st.note?`<div class="k" style="font-weight:400;margin-top:4px">“${esc(st.note)}”</div>`:''}</dd>`:''}</dl></div>
+<div class="info" style="margin-bottom:16px">No payment now. You pay ${d.s} after your visit, at the clinic or by a secure link they send.</div>
+${st.finished?`<label class="check"><input id="ok" type="checkbox" checked><span>Share my MaiNDS™ report with ${d.s} so they can prepare for my visit.</span></label>`:''}
+<div id="payb" style="margin-top:18px"><button class="btn full" data-act="book">Book visit</button><p class="fine">Free to cancel or reschedule up to 24h before.</p></div></div>`},
+
+done:()=>{const d=D[st.doc];
+ return `<div class="flow"><div class="done"></div><h2>You're booked, ${esc(st.name)}</h2><p class="sub">We sent a confirmation to your email. Nothing to pay until after your visit.</p>
+<div class="panel" style="margin:22px 0">${docCard(d)}<dl class="sum" style="margin-top:14px"><dt>When</dt><dd>${st.slot}</dd><dt>Where</dt><dd>Video visit · link in your email</dd><dt>Visit fee</dt><dd>$${d.fee} · pay after your visit</dd></dl></div>
+<h3>What happens next</h3><ol class="next"><li>${st.finished?`${d.s} reads your MaiNDS™ report before the visit.`:`${d.s} sees what you shared about ${esc(needTxt().toLowerCase().replace('ptsd','PTSD'))} before the visit.`}</li><li>Join from the link in your email. Check your camera a few minutes early.</li><li>If medication is prescribed, it's sent to the pharmacy you choose.</li></ol>
+<div class="info" style="margin-top:22px">Need to reschedule or cancel? Call the practice at (555) 013-4400 or reply to your confirmation email.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="account">Go to my dashboard</button>${st.finished?'<button class="btn line" data-go="results">View my results</button>':'<button class="btn line" data-act="fresh">Add the MaiNDS™ assessment</button>'}</div></div>`}
+};
+
+let pxStop=null;
+const initPx=()=>{if(pxStop){pxStop();pxStop=null}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const stops=[...document.querySelectorAll('.pxhost')].map(host=>{
+  const cv=document.createElement('canvas');cv.className='pxc';cv.setAttribute('aria-hidden','true');host.prepend(cv);
+  const cx=cv.getContext('2d'),S=14,cells=new Map();let W=0,H=0,raf=0,last=0;
+  const size=()=>{const d=devicePixelRatio||1;W=host.clientWidth;H=host.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+  size();const ro=new ResizeObserver(size);ro.observe(host);
+  const COL=host.dataset.px==='dark'?['255,255,255','221,214,254','167,139,250']:['76,29,149','124,58,237','167,139,250','196,181,253'];
+  const tick=t=>{const dt=Math.min(t-last,50);last=t;cx.clearRect(0,0,W,H);
+   for(const [k,v] of cells){v.l-=dt/v.d;if(v.l<=0){cells.delete(k);continue}const [i,j]=k.split(',').map(Number);
+    cx.fillStyle=`rgba(${v.c},${(v.l*v.a).toFixed(3)})`;cx.fillRect(i*S+1,j*S+1,S-2,S-2)}
+   raf=cells.size?requestAnimationFrame(tick):0};
+  const move=e=>{const r=host.getBoundingClientRect(),gx=Math.floor((e.clientX-r.left)/S),gy=Math.floor((e.clientY-r.top)/S);
+   for(let n=0;n<4;n++){const dx=Math.round((Math.random()-.5)*5),dy=Math.round((Math.random()-.5)*5);
+    cells.set((gx+dx)+','+(gy+dy),{l:1,a:.35+Math.random()*.35,c:COL[Math.random()*COL.length|0],d:500+Math.random()*700})}
+   if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  host.addEventListener('pointermove',move);
+  return()=>{host.removeEventListener('pointermove',move);ro.disconnect();cancelAnimationFrame(raf)}});
+ pxStop=()=>stops.forEach(f=>f())};
+const ini=()=>((st.name||'A')[0]+(st.last||'')[0]||'').toUpperCase();
+const NAVHI=()=>NAVH.replace('<button class="btn cta" data-act="fresh">Get started</button>',`<button class="acct" data-go="account"><span class="ava">${ini()}</span>${esc(st.name)}</button>`);
+const NAVH='<button class="nl hide" data-scroll="how">How it works</button><button class="nl hide" data-scroll="why">Why AboveMind</button><button class="nl hide" data-scroll="stories">Stories</button><button class="nl hide" data-scroll="faq">FAQ</button><button class="btn cta" data-act="fresh">Get started</button>',NAVF='<button class="nl" >Help</button><button class="btn line cta" data-go="home">Exit</button>';
+const initReveal=()=>{
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+  const b=el.querySelector&&el.querySelector('.sst b[data-n]');if(b&&!b.dataset.done){b.dataset.done=1;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(48*(1-Math.pow(1-k,3)))+'h';if(k<1)requestAnimationFrame(tick)};b.textContent='0h';requestAnimationFrame(tick)}
+ }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+ ['#value .num4>div','#how h2','#how .step','#how .center','.bandin>div','#why .shead','#why .cmpw','#why .fc','#stories .shead','#stories .stories>*','#stories .snote','#faq h2','#faq details'].forEach(sel=>
+  document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*0.09).toFixed(2)+'s');io.observe(el)}));
+};
+const signupDone=()=>{st.acct=true;go(st.after||'checkout')};
+const render=()=>{
+ let h=location.hash.slice(1);if(!V[h]||h==='paying'||h==='finishing')h='home';
+ if(h==='test'&&!st.paid)h='scale';
+ if(h==='doctors'&&!st.needs.length)h='needs';
+ if(h==='book'&&!st.slot)st.slot=SLOTS[0].d+' · '+SLOTS[0].t[1];
+ app.innerHTML=V[h]();if(h==='home')initReveal();
+ save();nav.innerHTML=(h==='home'||h==='account')?(st.acct?NAVHI():NAVH):NAVF;document.body.classList.toggle('inflow',h!=='home'&&h!=='account');
+ const pf=document.getElementById('pf');
+ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();st.name=document.getElementById('fn').value.trim()||'there';st.last=document.getElementById('ln').value.trim();st.qn=1;go('test')});
+ const sf=document.getElementById('sf');
+ if(sf)sf.addEventListener('submit',e=>{e.preventDefault();st.email=document.getElementById('se').value.trim()||st.email;signupDone()});
+ const nt=document.getElementById('nt');if(nt)nt.addEventListener('input',()=>{st.note=nt.value;save()});
+ const ok=document.getElementById('ok');
+ if(ok){const pb=document.getElementById('payb');ok.addEventListener('change',()=>pb.classList.toggle('locked',!ok.checked))}
+ const hc=document.getElementById('hc');if(hc){const sb=document.getElementById('sb'),sc=document.getElementById('scrim'),pop=document.getElementById('pop');
+  const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o)};
+  sb.addEventListener('focusin',e=>open(e.target===hc||!!e.target.closest('.dd')));sc.addEventListener('click',()=>open(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);document.querySelectorAll('.pdd.open').forEach(d=>d.classList.remove('open'))}});
+  hc.addEventListener('input',()=>{pop.innerHTML=popList(hc.value)});
+  hc.addEventListener('keydown',e=>{if(e.key==='Enter')startFrom(hc.value)});}
+ initPx();
+};
+const show=v=>{app.innerHTML=V[v]();window.scrollTo(0,0)};
+const SC={'Anxiety':['Anxiety','Social anxiety','Traumatic stress'],'Depression':['Depression','Anxiety','Traumatic stress'],'Trauma & PTSD':['Traumatic stress','Depression','Anxiety'],'Social anxiety':['Social anxiety','Anxiety','Depression'],'Mood swings':['Manic activation','Depression','Impulsivity'],'Mania':['Manic activation','Grandiose ideation','Impulsivity'],'Alcohol or drug use':['Alcohol use','Drug use','Impulsivity'],'Alcohol use':['Alcohol use','Drug use','Impulsivity'],'Drug use':['Drug use','Alcohol use','Impulsivity'],'Anger':['Anger','Impulsivity','Antisocial'],'Impulsivity':['Impulsivity','Anger','Drug use'],'Paranoia':['Paranoid ideation','Psychosis','Anxiety'],'Psychosis':['Psychosis','Paranoid ideation','Manic activation']};
+const SCF={'Anxiety':'Anxiety','Depression':'Depression','Trauma & PTSD':'Trauma & PTSD','Social anxiety':'Social anxiety','Mood swings':'Mood','Mania':'Mania','Alcohol or drug use':'Substance use','Alcohol use':'Alcohol use','Drug use':'Drug use','Anger':'Anger','Impulsivity':'Impulsivity','Paranoia':'Paranoia','Psychosis':'Psychosis'};
+const SCN={'Anxiety':'anxiety','Depression':'depression','Trauma & PTSD':'trauma & PTSD','Social anxiety':'social anxiety','Mood swings':'mood swings','Mania':'mania','Alcohol or drug use':'alcohol or drug use','Alcohol use':'alcohol use','Drug use':'drug use','Anger':'anger','Impulsivity':'impulsivity','Paranoia':'paranoia','Psychosis':'psychosis'};
+const toScale=(feel,concern)=>{st.feel=feel;st.concern=concern;st.qn=1;go('scale')};
+const startFrom=v=>{v=v.trim();if(!v){toScale('','Not sure yet');return}const cm=cmatch(v);if(cm.length){toScale('',CONDS[cm[0]][0]);return}const m=match(v);toScale(v,m.length?FEEL[m[0]][1]:'Not sure yet')};
+
+document.addEventListener('click',e=>{
+ document.querySelectorAll('.pdd.open').forEach(d=>{if(!d.contains(e.target))d.classList.remove('open')});
+ const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
+ if(ds.scroll){const el=document.getElementById(ds.scroll);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(ds.go){go(ds.go);return}
+ if(ds.ins){st.ins=ds.ins;const dd=t.closest('.pdd');dd.querySelector('.pill span').textContent=ds.ins;dd.querySelectorAll('.ddo').forEach(o=>o.classList.toggle('on',o===t));dd.classList.remove('open');save();return}
+ if(ds.feel){const f=FEEL[+ds.feel];toScale(f[0],f[1]);return}
+ if(ds.cond){const c=CONDS[+ds.cond];toScale('',c[0]);st.concern=c[0];return}
+ if(ds.concern){toScale('',ds.concern);return}
+ if(ds.need!==undefined){const k=+ds.need;st.needs=st.needs.includes(k)?st.needs.filter(x=>x!==k):[...st.needs,k].sort((a,b)=>a-b);t.classList.toggle('on');document.querySelector('[data-act="toDocs"]').disabled=!st.needs.length;save();return}
+ if(ds.pick!==undefined){st.doc=+ds.pick;st.slot='';go('match');return}
+ if(ds.a!==undefined){st.ans[st.qn]=+ds.a;t.classList.add('on');setTimeout(()=>{
+   if(st.qn>=TOTAL){st.finished=true;show('finishing');setTimeout(()=>go('results'),1400);return}
+   st.qn++;render();window.scrollTo(0,0)},180);return}
+ if(ds.slot){st.slot=ds.slot;render();return}
+ switch(ds.act){
+  case 'fresh':{const hc=document.getElementById('hc');if(hc)hc.value='';toScale('','Not sure yet');break}
+  case 'start':startFrom(document.getElementById('hc')?.value||'');break;
+  case 'begin':if(st.finished)go('results');else if(st.paid)go('test');else if(st.acct)go('checkout');else{st.after='checkout';go('signup')}break;
+  case 'tback':if(st.qn>1){st.qn--;render()}else go('account');break;
+  case 'toDocs':go('doctors');break;
+  case 'toNeeds':go('needs');break;
+  case 'again':st.slot='';go(st.finished?'match':'needs');break;
+  case 'home':go('home');break;
+  case 'dd':t.closest('.pdd').classList.toggle('open');break;
+  case 'toUnlock':go(st.after==='book'?'book':'scale');break;
+  case 'sso':signupDone();break;
+  case 'none':break;
+  case 'pause':go('account');break;
+  case 'skipend':st.qn=TOTAL;render();break;
+  case 'pay':show('paying');setTimeout(()=>{st.paid=true;go('profile')},1100);break;
+  case 'book':{const ok=document.getElementById('ok');if(ok&&!ok.checked)break;if(!st.acct){st.after='book';go('signup');break}show('booking');setTimeout(()=>{st.booked=true;go('done')},1100);break}
+  case 'resume':go(st.paid?'test':'scale');break;
+  case 'pdf':t.textContent='Downloading… (demo)';setTimeout(()=>render(),1200);break;
+  case 'logout':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,ans:{},acct:false,paid:false,finished:false,booked:false,doc:0,slot:'',needs:[],note:''});go('home');break;
+  case 'swap':st.doc=st.doc?0:1;st.slot='';render();break;
+  case 'toMatch':go('match');break;
+  case 'restart':Object.assign(st,{feel:'',concern:'Not sure yet',qn:1,ans:{},acct:false,paid:false,finished:false,booked:false,doc:0,slot:'',needs:[],note:''});go('home');break;
+ }
+});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
