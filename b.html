@@ -537,6 +537,7 @@ header{height:72px;margin-bottom:0;padding:0;background:rgba(252,251,248,.94);-w
 @keyframes bGlowB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40vw,-26vh) scale(.9)}100%{transform:translate(-68vw,-6vh) scale(1.2)}}
 @keyframes bGlowC{0%{transform:translate(-30%,-20%) scale(.9)}50%{transform:translate(-80%,10%) scale(1.15)}100%{transform:translate(10%,-35%) scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(11,31,58,.14),rgba(11,31,58,.04) 50%,rgba(11,31,58,.1));pointer-events:none;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(img/hero-clinician.jpg) center 30%/cover no-repeat;opacity:.22;mix-blend-mode:luminosity;pointer-events:none;z-index:0}
 .hero>.wrap{z-index:1}
 @media (prefers-reduced-motion:reduce){.hero .blobs::after{animation:none}}
 .hero .eyebrow{color:rgba(255,255,255,.9)}
