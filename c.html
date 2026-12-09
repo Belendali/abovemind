@@ -31,6 +31,7 @@ header{position:sticky;top:0;z-index:15;height:88px;margin-bottom:-88px;padding:
 .hd{pointer-events:auto;max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 10px 0 22px;border-radius:999px;position:relative;isolation:isolate}
 .hd::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px -12px rgba(76,56,41,.18),inset 0 1px 0 rgba(255,255,255,.8)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
+.logo .lm{height:26px;width:auto;display:block;flex:none}
 .logo i{width:34px;height:34px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
 .logo i::after{content:"";width:13px;height:13px;border:3px solid #fff;border-radius:50%}
 .nav{display:flex;align-items:center;gap:4px;font-size:15px}
@@ -514,17 +515,17 @@ h1 em,h2 em{font-style:italic}
 .link{color:var(--ink)}
 :focus-visible{outline-color:#f7a26a}
 .btn{border-radius:999px}
-/* header: white pills floating over the video */
-header{height:76px;margin-bottom:-76px;padding:14px 16px 0}
-.hd{max-width:none;height:48px;padding:0;border-radius:0}
-.hd::before{display:none}
-.logo{background:#fff;border-radius:14px;padding:6px 14px 6px 8px;font-size:17px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px -10px rgba(0,0,0,.35)}
-.logo i{width:28px;height:28px;background:var(--acc)}
-.logo i::after{width:10px;height:10px;border-width:2.5px}
-.nav{gap:6px}
-.nav .nl{background:#fff;border-radius:12px;padding:8px 14px;font-size:14.5px;box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}
-.nav .nl:hover,.nitem:hover>.nl,.nitem:focus-within>.nl{background:#f1ede6}
-.hd .btn{min-height:40px;border-radius:12px;background:var(--acc);padding:0 18px}
+/* header: one centered frosted-glass group: logo + Log in + Get started */
+header{height:78px;margin-bottom:-78px;padding:14px 16px 0}
+.hd{max-width:max-content;height:auto;margin:0 auto;padding:5px;gap:5px;justify-content:center;border-radius:18px}
+.hd::before{display:block;border-radius:inherit;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.38);box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+.logo{background:#fff;border-radius:13px;height:40px;padding:0 14px 0 10px;font-size:16.5px;gap:8px}
+.logo .lm{height:22px}
+.nav{gap:5px}
+.nav .nl{background:#fff;border-radius:13px;height:40px;padding:0 16px;font-size:14.5px}
+.nav .nl:hover{background:#f1ede6}
+.nav:has(.acct) .lgin{display:none}
+.hd .btn{min-height:40px;border-radius:13px;background:var(--acc);padding:0 18px}
 .hd .btn:hover{background:#d95a10}
 .hd .btn.line{background:#fff;color:var(--ink);border:0}
 /* hero: full-bleed video */
@@ -589,11 +590,11 @@ footer{background:#17110c}
 </style>
 </head>
 <body>
-<header><div class="wrap hd"><button class="logo" data-go="home" aria-label="AboveMind home"><i></i>AboveMind</button>
+<header><div class="wrap hd"><button class="logo" data-go="home" aria-label="AboveMind home"><img class="lm" src="img/logo-c.png" alt="">AboveMind</button>
 <nav class="nav" id="nav"></nav></div></header>
 <main id="app"></main>
 <footer><div class="wrap"><div class="fgrid">
-<div class="col"><div class="logo" style="color:#fff;cursor:default"><i></i>AboveMind</div><p style="margin-top:12px;max-width:22em">Psychiatric care, assessment first.</p></div>
+<div class="col"><div class="logo" style="color:#fff;cursor:default"><img class="lm" src="img/logo-c-w.png" alt="">AboveMind</div><p style="margin-top:12px;max-width:22em">Psychiatric care, assessment first.</p></div>
 <div class="col"><b>AboveMind</b><span>How it works</span><span>Pricing</span><span>Help</span></div>
 <div class="col"><b>Clinicians</b><span>Join AboveMind</span><span>Clinician log in</span></div>
 <div class="col"><b>Legal</b><span>Terms of use</span><span>Privacy policy</span><span>Telehealth consent</span></div></div>
@@ -923,7 +924,7 @@ const initPx=()=>{if(pxStop){pxStop();pxStop=null}
  pxStop=()=>stops.forEach(f=>f())};
 const ini=()=>((st.name||'A')[0]+(st.last||'')[0]||'').toUpperCase();
 const NAVHI=()=>NAVH.replace('<button class="btn cta" data-act="fresh">Get started</button>',`<button class="acct" data-go="account"><span class="ava">${ini()}</span>${esc(st.name)}</button>`);
-const NAVH='<button class="nl hide" data-scroll="how">How it works</button><button class="nl hide" data-scroll="why">Why AboveMind</button><button class="nl hide" data-scroll="stories">Stories</button><button class="nl hide" data-scroll="faq">FAQ</button><button class="btn cta" data-act="fresh">Get started</button>',NAVF='<button class="nl" >Help</button><button class="btn line cta" data-go="home">Exit</button>';
+const NAVH='<button class="nl lgin" onclick="st.acct=true;go(\'account\')">Log in</button><button class="nl hide" data-scroll="how">How it works</button><button class="nl hide" data-scroll="why">Why AboveMind</button><button class="nl hide" data-scroll="stories">Stories</button><button class="nl hide" data-scroll="faq">FAQ</button><button class="btn cta" data-act="fresh">Get started</button>',NAVF='<button class="nl" >Help</button><button class="btn line cta" data-go="home">Exit</button>';
 const initReveal=()=>{
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
